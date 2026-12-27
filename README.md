@@ -23,7 +23,7 @@ Adı *word* ile *durak*tan gelir: kelimenin durağı.
 - Kelime en erken 10 dakikada bir ve yalnız sen kısa bir ara verdiğinde değişir. Yazarken değişmez.
 - Yazdığın yerden odağı almaz. Tek istisna, yanıt yazmak için karttaki kutuya kendin tıklamandır; kart kapanınca kaldığın yere dönersin.
 - Oyun, film ya da sunum tam ekrandayken gizlenir; bitince geri gelir.
-- Günde en çok 3 yeni kelime gelir (1, 2, 3 ya da 5 seçebilirsin). Yanıtlaman gereken 5 kelime varsa yenisi gelmez. Birkaç gün ara verirsen birikenler günlere yayılır.
+- Günde en çok 3 yeni kelime gelir (1, 2, 3 ya da 5 seçebilirsin). O gün daha fazlasını istersen "Bir kelime daha" diyebilirsin, en çok 5 kez. Yanıtlaman gereken 5 kelime varsa yenisi kendiliğinden gelmez. Birkaç gün ara verirsen birikenler günlere yayılır.
 
 ## Bir kelimeyi nasıl öğretir
 
@@ -74,7 +74,7 @@ Program ücretli bir kod imzalama sertifikasıyla imzalanmadı. Bu yüzden:
 
 ## Gizlilik
 
-Wordurak internete bağlanmaz, hesap istemez, başka programlarda yazdıklarını okumaz. Windows'tan yalnız şunları öğrenir: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, öndeki pencerenin tam ekran olup olmadığı ve köşede başka bir küçük pencere durup durmadığı.
+Wordurak internete bağlanmaz, hesap istemez, başka programlarda yazdıklarını okumaz. Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez.
 
 İlerlemen yalnız kendi bilgisayarında, `%AppData%\Wordurak` klasöründedir.
 
