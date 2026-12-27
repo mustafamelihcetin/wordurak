@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Wordurak/Wordurak.csproj" />
+  <Project Path="tests/Wordurak.Tests/Wordurak.Tests.csproj" />
+</Solution>

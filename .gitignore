@@ -1,0 +1,43 @@
+# Derleme çıktıları
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.zip
+*.sha256
+
+# Kullanıcının kendi verisi: depoya asla girmez
+progress*.json
+settings*.json
+last-error*.txt
+*.bak
+*.tmp
+*.log
+*.dmp
+
+# Gizli bilgi ve imza anahtarları
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+*.pem
+*.key
+secrets.json
+
+# Kişiye özel düzenleyici ve araç dosyaları
+.vs/
+.vscode/
+.idea/
+.claude/
+.serena/
+CLAUDE.md
+*.user
+*.suo
+*.DotSettings.user
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store

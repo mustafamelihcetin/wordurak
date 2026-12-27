@@ -1,0 +1,59 @@
+namespace Wordurak.Core;
+
+/// <summary>Diske yazılan her şey. Zamanlar UTC'dir; gün sınırı hesaplanırken yerel saate çevrilir.</summary>
+public sealed class Progress
+{
+    public const int CurrentVersion = 2;
+
+    /// <summary>Okunan dosyada yoksa 0 kalır; kayıt sırasında <see cref="CurrentVersion"/> yazılır.</summary>
+    public int Version { get; set; }
+
+    /// <summary>Yola girmiş kelimeler.</summary>
+    public Dictionary<string, WordProgress> Words { get; init; } = [];
+
+    /// <summary>Şeritte duran ve henüz sonuçlanmamış kelime. Sonuçlanınca boşalır.</summary>
+    public string? CurrentWord { get; set; }
+    public DateTimeOffset CurrentSince { get; set; }
+
+    /// <summary>Son alıştırma yapılan yerel gün ve o gün yapılan alıştırma sayısı.</summary>
+    public DateOnly PracticedOn { get; set; }
+    public int PracticedCount { get; set; }
+
+    /// <summary>İlk açılıştaki "Nereden başlayalım?" sorusu gösterildi.</summary>
+    public bool LevelAsked { get; set; }
+
+    /// <summary>"Bugün gizle" denen yerel gün.</summary>
+    public DateOnly? HiddenOn { get; set; }
+
+    public Settings Settings { get; set; } = new();
+}
+
+public sealed class WordProgress
+{
+    /// <summary>1 Tahmin, 2 Kur, 3 Yaz, 4 Çekim, 5 Eş, 6 Yaz, 7 Yoklama.</summary>
+    public int Step { get; set; } = 1;
+
+    /// <summary>Tanıtıldığı an. Seviye ölçümünde bilinen kelime hiç tanıtılmadığı için boştur.</summary>
+    public DateTimeOffset? Introduced { get; set; }
+    public DateTimeOffset LastShown { get; set; }
+    public DateTimeOffset Due { get; set; }
+
+    public bool Learned { get; set; }
+
+    /// <summary>Son yoklama da bilindi: bir daha gelmez.</summary>
+    public bool Finished { get; set; }
+
+    // Yarım kalan alıştırma. Diske yazılır; yoksa kartı ya da programı kapatmak ilk denemeyi geri verirdi.
+
+    /// <summary>"Bunu biliyorum" sınavı sürüyor.</summary>
+    public bool Exam { get; set; }
+
+    /// <summary>İlk denemede yazılan yanlış yanıt.</summary>
+    public string? WrongTry { get; set; }
+
+    /// <summary>"Bu da olabilir" hakkı kullanıldı.</summary>
+    public bool SimilarForgiven { get; set; }
+
+    /// <summary>Kart kapanırken kutuda kalan yarım yazı.</summary>
+    public string? Draft { get; set; }
+}

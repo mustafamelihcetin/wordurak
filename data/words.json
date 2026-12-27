@@ -1,0 +1,7629 @@
+{
+ "version": 2,
+ "variants": {
+  "behavior": [
+   "behaviour"
+  ],
+  "favor": [
+   "favour"
+  ],
+  "neighbor": [
+   "neighbour"
+  ],
+  "neighbors": [
+   "neighbours"
+  ],
+  "recognize": [
+   "recognise"
+  ],
+  "recognized": [
+   "recognised"
+  ],
+  "apologize": [
+   "apologise"
+  ],
+  "apologized": [
+   "apologised"
+  ]
+ },
+ "words": [
+  {
+   "word": "discuss",
+   "rank": 605,
+   "pos": "v",
+   "tr": "konuşmak, görüşmek",
+   "note": "\"discuss about\" denmez: discuss the plan.",
+   "examples": [
+    {
+     "en": "We need to [discuss] the plan.",
+     "tr": "Planı konuşmamız gerekiyor."
+    },
+    {
+     "en": "They [discussed] it over lunch.",
+     "tr": "Bunu öğle yemeğinde görüştüler."
+    }
+   ],
+   "similar": [
+    "argue",
+    "negotiate"
+   ],
+   "wrong": [
+    "merak etmek",
+    "kurmak"
+   ]
+  },
+  {
+   "word": "suppose",
+   "rank": 610,
+   "pos": "v",
+   "tr": "sanmak, varsaymak",
+   "note": "\"I suppose\" emin olmadan katılmaktır: \"sanırım öyle\".",
+   "examples": [
+    {
+     "en": "I [suppose] you're right.",
+     "tr": "Sanırım haklısın."
+    },
+    {
+     "en": "I [suppose] we can wait a bit.",
+     "tr": "Sanırım biraz bekleyebiliriz."
+    }
+   ],
+   "similar": [
+    "assume",
+    "estimate",
+    "guess"
+   ],
+   "wrong": [
+    "gözden geçirmek",
+    "kaçırmak; özlemek"
+   ]
+  },
+  {
+   "word": "apply",
+   "rank": 611,
+   "pos": "v",
+   "tr": "başvurmak",
+   "note": "İşe başvurmak: apply for a job. Bir kuruma başvurmak: apply to a school.",
+   "examples": [
+    {
+     "en": "She [applied] for the job.",
+     "tr": "İşe başvurdu."
+    },
+    {
+     "en": "You can [apply] online.",
+     "tr": "İnternetten başvurabilirsin."
+    }
+   ],
+   "pair": {
+    "en": "She wants to apply [for] the job.",
+    "tr": "İşe başvurmak istiyor."
+   },
+   "similar": [],
+   "wrong": [
+    "içermek",
+    "endişelenmek"
+   ]
+  },
+  {
+   "word": "pretty",
+   "rank": 637,
+   "pos": "adv",
+   "tr": "oldukça",
+   "note": "Sıfattan önce \"oldukça\" demektir: pretty good. Tek başına \"güzel, şirin\".",
+   "examples": [
+    {
+     "en": "The test was [pretty] hard.",
+     "tr": "Sınav oldukça zordu."
+    },
+    {
+     "en": "I'm [pretty] sure he left.",
+     "tr": "Gittiğinden oldukça eminim."
+    }
+   ],
+   "similar": [
+    "completely",
+    "extremely",
+    "nearly",
+    "slightly"
+   ],
+   "wrong": [
+    "aniden",
+    "ayrı, uzakta"
+   ]
+  },
+  {
+   "word": "affect",
+   "rank": 639,
+   "pos": "v",
+   "tr": "etkilemek",
+   "note": "affect fiildir, effect isimdir: It affects me. / It has an effect.",
+   "examples": [
+    {
+     "en": "Sleep [affects] your mood.",
+     "tr": "Uyku ruh hâlini etkiler."
+    },
+    {
+     "en": "The rain didn't [affect] our plans.",
+     "tr": "Yağmur planlarımızı etkilemedi."
+    }
+   ],
+   "pair": {
+    "en": "The noise had an [effect] on my sleep.",
+    "tr": "Gürültünün uykuma etkisi oldu."
+   },
+   "similar": [],
+   "wrong": [
+    "fark etmek",
+    "endişelenmek"
+   ]
+  },
+  {
+   "word": "recent",
+   "rank": 641,
+   "pos": "adj",
+   "tr": "yakın zamanda olan, son",
+   "note": "Zarfı recently: I saw him recently.",
+   "examples": [
+    {
+     "en": "This is a [recent] photo.",
+     "tr": "Bu yakın zamanda çekilmiş bir fotoğraf."
+    },
+    {
+     "en": "In [recent] years, prices have gone up.",
+     "tr": "Son yıllarda fiyatlar yükseldi."
+    }
+   ],
+   "similar": [
+    "currently",
+    "previous",
+    "previously"
+   ],
+   "wrong": [
+    "çeşitli",
+    "uygun"
+   ]
+  },
+  {
+   "word": "miss",
+   "rank": 645,
+   "pos": "v",
+   "tr": "kaçırmak; özlemek",
+   "note": "Kişiyi özlemekte ek yok: I miss you. (\"miss to you\" denmez)",
+   "examples": [
+    {
+     "en": "I [missed] the bus.",
+     "tr": "Otobüsü kaçırdım."
+    },
+    {
+     "en": "I [miss] my old friends.",
+     "tr": "Eski arkadaşlarımı özlüyorum."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "konuşmak, görüşmek",
+    "(bedeni) uymak, sığmak"
+   ]
+  },
+  {
+   "word": "worry",
+   "rank": 653,
+   "pos": "v",
+   "tr": "endişelenmek",
+   "note": "worry about: Don't worry about me.",
+   "examples": [
+    {
+     "en": "Don't [worry] about it.",
+     "tr": "Bunun için endişelenme."
+    },
+    {
+     "en": "She [worries] about her exams.",
+     "tr": "Sınavları için endişeleniyor."
+    }
+   ],
+   "pair": {
+    "en": "Don't worry [about] the money.",
+    "tr": "Para için endişelenme."
+   },
+   "similar": [
+    "complain",
+    "struggle",
+    "suffer"
+   ],
+   "wrong": [
+    "içermek",
+    "kaçırmak; özlemek"
+   ]
+  },
+  {
+   "word": "contain",
+   "rank": 663,
+   "pos": "v",
+   "tr": "içermek",
+   "note": "-ing ile kullanılmaz: It contains milk. (\"is containing\" denmez)",
+   "examples": [
+    {
+     "en": "This drink [contains] sugar.",
+     "tr": "Bu içecek şeker içeriyor."
+    },
+    {
+     "en": "The box [contained] old letters.",
+     "tr": "Kutuda eski mektuplar vardı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "fark etmek",
+    "sanmak, varsaymak"
+   ]
+  },
+  {
+   "word": "notice",
+   "rank": 664,
+   "pos": "v",
+   "tr": "fark etmek",
+   "note": "Gözüne çarpmak. Tanımak için recognize kullanılır.",
+   "examples": [
+    {
+     "en": "Did you [notice] the smell?",
+     "tr": "Kokuyu fark ettin mi?"
+    },
+    {
+     "en": "Nobody [noticed] my new haircut.",
+     "tr": "Yeni saç kesimimi kimse fark etmedi."
+    }
+   ],
+   "similar": [
+    "explore",
+    "observe",
+    "recognize"
+   ],
+   "wrong": [
+    "endişelenmek",
+    "etkilemek"
+   ]
+  },
+  {
+   "word": "wonder",
+   "rank": 665,
+   "pos": "v",
+   "tr": "merak etmek",
+   "note": "Ardından düz cümle gelir: I wonder where he is. (\"where is he\" değil)",
+   "examples": [
+    {
+     "en": "I [wonder] where he is.",
+     "tr": "Nerede olduğunu merak ediyorum."
+    },
+    {
+     "en": "She [wondered] why it was so quiet.",
+     "tr": "Neden bu kadar sessiz olduğunu merak etti."
+    }
+   ],
+   "pair": {
+    "en": "I wonder where he [is].",
+    "tr": "Nerede olduğunu merak ediyorum."
+   },
+   "similar": [],
+   "wrong": [
+    "gözden geçirmek",
+    "endişelenmek"
+   ]
+  },
+  {
+   "word": "necessary",
+   "rank": 676,
+   "pos": "adj",
+   "tr": "gerekli",
+   "note": "Bir c, iki s: neCeSSary.",
+   "examples": [
+    {
+     "en": "Is it really [necessary]?",
+     "tr": "Bu gerçekten gerekli mi?"
+    },
+    {
+     "en": "Bring only the [necessary] documents.",
+     "tr": "Yalnız gerekli belgeleri getir."
+    }
+   ],
+   "similar": [
+    "appropriate",
+    "essential",
+    "sufficient"
+   ],
+   "wrong": [
+    "çeşitli",
+    "parlak"
+   ]
+  },
+  {
+   "word": "various",
+   "rank": 682,
+   "pos": "adj",
+   "tr": "çeşitli",
+   "note": "Ardından çoğul isim gelir: various reasons.",
+   "examples": [
+    {
+     "en": "We tried [various] methods.",
+     "tr": "Çeşitli yöntemler denedik."
+    },
+    {
+     "en": "People left for [various] reasons.",
+     "tr": "İnsanlar çeşitli nedenlerle ayrıldı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "önceki",
+    "tanıdık"
+   ]
+  },
+  {
+   "word": "skill",
+   "rank": 685,
+   "pos": "n",
+   "tr": "beceri",
+   "note": "Birlikte: computer skills, social skills.",
+   "examples": [
+    {
+     "en": "Cooking is a useful [skill].",
+     "tr": "Yemek yapmak yararlı bir beceridir."
+    },
+    {
+     "en": "You need good computer [skills].",
+     "tr": "İyi bilgisayar becerilerin olmalı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "açıklama",
+    "avantaj"
+   ]
+  },
+  {
+   "word": "attempt",
+   "rank": 686,
+   "pos": "n",
+   "tr": "girişim, deneme",
+   "note": "Birlikte: make an attempt. İlk denemede: on the first attempt.",
+   "examples": [
+    {
+     "en": "It was my first [attempt].",
+     "tr": "Bu ilk denememdi."
+    },
+    {
+     "en": "He passed on his second [attempt].",
+     "tr": "İkinci denemesinde geçti."
+    }
+   ],
+   "similar": [
+    "intention",
+    "purpose"
+   ],
+   "wrong": [
+    "çevre, ortam",
+    "gelir"
+   ]
+  },
+  {
+   "word": "establish",
+   "rank": 696,
+   "pos": "v",
+   "tr": "kurmak",
+   "note": "Resmî bir sözcük: şirket, okul, kural kurmak. Günlük dilde: set up.",
+   "examples": [
+    {
+     "en": "They [established] the company in 1990.",
+     "tr": "Şirketi 1990'da kurdular."
+    },
+    {
+     "en": "The school was [established] by a teacher.",
+     "tr": "Okul bir öğretmen tarafından kuruldu."
+    }
+   ],
+   "similar": [
+    "appoint",
+    "launch"
+   ],
+   "wrong": [
+    "belirlemek",
+    "içermek"
+   ]
+  },
+  {
+   "word": "indeed",
+   "rank": 697,
+   "pos": "adv",
+   "tr": "gerçekten de",
+   "note": "Söyleneni güçlendirir: Thank you very much indeed.",
+   "examples": [
+    {
+     "en": "It was [indeed] a mistake.",
+     "tr": "Gerçekten de bir hataydı."
+    },
+    {
+     "en": "Thank you very much [indeed].",
+     "tr": "Gerçekten çok teşekkür ederim."
+    }
+   ],
+   "similar": [
+    "apparently",
+    "basically",
+    "obviously",
+    "possibly",
+    "surely"
+   ],
+   "wrong": [
+    "sonunda, eninde sonunda",
+    "tamamen"
+   ]
+  },
+  {
+   "word": "fit",
+   "rank": 700,
+   "pos": "v",
+   "tr": "(bedeni) uymak, sığmak",
+   "note": "Beden uyması fit, yakışması suit: It fits me. / It suits you.",
+   "examples": [
+    {
+     "en": "These shoes don't [fit] me.",
+     "tr": "Bu ayakkabılar bana uymuyor."
+    },
+    {
+     "en": "The sofa won't [fit] in the car.",
+     "tr": "Kanepe arabaya sığmaz."
+    }
+   ],
+   "similar": [
+    "appropriate",
+    "reasonable",
+    "suitable"
+   ],
+   "wrong": [
+    "içermek",
+    "bağlı olmak"
+   ]
+  },
+  {
+   "word": "behavior",
+   "rank": 706,
+   "pos": "n",
+   "tr": "davranış",
+   "note": "Amerikan yazımı behavior, İngiliz yazımı behaviour.",
+   "examples": [
+    {
+     "en": "His [behavior] surprised us.",
+     "tr": "Davranışı bizi şaşırttı."
+    },
+    {
+     "en": "Good [behavior] was rewarded.",
+     "tr": "İyi davranış ödüllendirildi."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "açıklama",
+    "hasar, zarar"
+   ]
+  },
+  {
+   "word": "determine",
+   "rank": 708,
+   "pos": "v",
+   "tr": "belirlemek",
+   "note": "\"Belirlemek\" yanında determined \"kararlı\" demektir.",
+   "examples": [
+    {
+     "en": "Price [determines] what people buy.",
+     "tr": "İnsanların ne alacağını fiyat belirler."
+    },
+    {
+     "en": "We couldn't [determine] the cause.",
+     "tr": "Nedeni belirleyemedik."
+    }
+   ],
+   "similar": [
+    "define",
+    "identify",
+    "recognize"
+   ],
+   "wrong": [
+    "kanıtlamak",
+    "meydana gelmek"
+   ]
+  },
+  {
+   "word": "fail",
+   "rank": 711,
+   "pos": "v",
+   "tr": "başarısız olmak",
+   "note": "Sınavda ek almaz: fail an exam. (\"fail from\" denmez)",
+   "examples": [
+    {
+     "en": "The plan [failed].",
+     "tr": "Plan başarısız oldu."
+    },
+    {
+     "en": "He [failed] his driving test.",
+     "tr": "Ehliyet sınavında başarısız oldu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kurmak",
+    "kanıtlamak"
+   ]
+  },
+  {
+   "word": "environment",
+   "rank": 712,
+   "pos": "n",
+   "tr": "çevre, ortam",
+   "note": "Ortadaki n yazılır ama zor duyulur: enviroNment.",
+   "examples": [
+    {
+     "en": "We must protect the [environment].",
+     "tr": "Çevreyi korumalıyız."
+    },
+    {
+     "en": "I like a quiet work [environment].",
+     "tr": "Sessiz bir çalışma ortamını severim."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "beceri",
+    "davranış"
+   ]
+  },
+  {
+   "word": "occur",
+   "rank": 718,
+   "pos": "v",
+   "tr": "meydana gelmek",
+   "note": "Geçmişte çift r: occurred. happen'dan daha resmîdir.",
+   "examples": [
+    {
+     "en": "The accident [occurred] at night.",
+     "tr": "Kaza gece meydana geldi."
+    },
+    {
+     "en": "This problem rarely [occurs].",
+     "tr": "Bu sorun nadiren meydana gelir."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "başarısız olmak",
+    "fark etmek"
+   ]
+  },
+  {
+   "word": "significant",
+   "rank": 720,
+   "pos": "adj",
+   "tr": "önemli, kayda değer",
+   "note": "important'tan farkı: \"hissedilir ölçüde büyük\" anlamı taşır.",
+   "examples": [
+    {
+     "en": "There was a [significant] change.",
+     "tr": "Önemli bir değişiklik oldu."
+    },
+    {
+     "en": "We saved a [significant] amount of money.",
+     "tr": "Kayda değer miktarda para biriktirdik."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "yıllık",
+    "eşit"
+   ]
+  },
+  {
+   "word": "lack",
+   "rank": 729,
+   "pos": "n",
+   "tr": "eksiklik",
+   "note": "a lack of: a lack of time. Fiilken ek almaz: I lack time.",
+   "examples": [
+    {
+     "en": "The problem is a [lack] of time.",
+     "tr": "Sorun zaman eksikliği."
+    },
+    {
+     "en": "He failed because of a [lack] of sleep.",
+     "tr": "Uykusuzluk yüzünden başarısız oldu."
+    }
+   ],
+   "pair": {
+    "en": "We have a lack [of] time.",
+    "tr": "Zamanımız az."
+   },
+   "similar": [],
+   "wrong": [
+    "gelir",
+    "şüphe"
+   ]
+  },
+  {
+   "word": "review",
+   "rank": 730,
+   "pos": "v",
+   "tr": "gözden geçirmek",
+   "note": "Tekrar gözden geçirmek. Film, ürün değerlendirmesi de review'dur.",
+   "examples": [
+    {
+     "en": "Please [review] the report.",
+     "tr": "Lütfen raporu gözden geçir."
+    },
+    {
+     "en": "I [reviewed] my notes before the exam.",
+     "tr": "Sınavdan önce notlarımı gözden geçirdim."
+    }
+   ],
+   "similar": [
+    "observe"
+   ],
+   "wrong": [
+    "başarmak, ulaşmak",
+    "(bedeni) uymak, sığmak"
+   ]
+  },
+  {
+   "word": "depend",
+   "rank": 731,
+   "pos": "v",
+   "tr": "bağlı olmak",
+   "note": "depend on: It depends on you. (\"depend to\" denmez)",
+   "examples": [
+    {
+     "en": "It [depends] on the weather.",
+     "tr": "Havaya bağlı."
+    },
+    {
+     "en": "Prices [depend] on the season.",
+     "tr": "Fiyatlar mevsime bağlı."
+    }
+   ],
+   "pair": {
+    "en": "It depends [on] the price.",
+    "tr": "Fiyata bağlı."
+   },
+   "similar": [],
+   "wrong": [
+    "başarmak, ulaşmak",
+    "yayımlamak; serbest bırakmak"
+   ]
+  },
+  {
+   "word": "recognize",
+   "rank": 733,
+   "pos": "v",
+   "tr": "tanımak",
+   "note": "Daha önce gördüğünü tanımak. Yeni tanışmak: meet.",
+   "examples": [
+    {
+     "en": "I didn't [recognize] your voice.",
+     "tr": "Sesini tanımadım."
+    },
+    {
+     "en": "She [recognized] him from the photo.",
+     "tr": "Onu fotoğraftan tanıdı."
+    }
+   ],
+   "similar": [
+    "acknowledge",
+    "define",
+    "determine",
+    "explore",
+    "identify",
+    "notice",
+    "observe",
+    "recall",
+    "remind"
+   ],
+   "wrong": [
+    "kurmak",
+    "gözden geçirmek"
+   ]
+  },
+  {
+   "word": "purpose",
+   "rank": 735,
+   "pos": "n",
+   "tr": "amaç",
+   "note": "on purpose: bilerek. He did it on purpose.",
+   "examples": [
+    {
+     "en": "What is the [purpose] of this meeting?",
+     "tr": "Bu toplantının amacı ne?"
+    },
+    {
+     "en": "This tool has only one [purpose].",
+     "tr": "Bu aletin tek bir amacı var."
+    }
+   ],
+   "pair": {
+    "en": "He broke it [on] purpose.",
+    "tr": "Onu bilerek kırdı."
+   },
+   "similar": [
+    "attempt",
+    "intention"
+   ],
+   "wrong": [
+    "anlaşma",
+    "sonuç"
+   ]
+  },
+  {
+   "word": "gain",
+   "rank": 737,
+   "pos": "v",
+   "tr": "kazanmak, elde etmek",
+   "note": "Deneyim, kilo gain; para earn; maç win.",
+   "examples": [
+    {
+     "en": "You will [gain] experience here.",
+     "tr": "Burada deneyim kazanacaksın."
+    },
+    {
+     "en": "He [gained] five kilos last winter.",
+     "tr": "Geçen kış beş kilo aldı."
+    }
+   ],
+   "similar": [
+    "achieve",
+    "acquire",
+    "earn",
+    "overcome",
+    "succeed"
+   ],
+   "wrong": [
+    "(bedeni) uymak, sığmak",
+    "yayımlamak; serbest bırakmak"
+   ]
+  },
+  {
+   "word": "argue",
+   "rank": 740,
+   "pos": "v",
+   "tr": "tartışmak",
+   "note": "\"Tartışmak\" ama kavga tonunda. Sakin konuşma: discuss.",
+   "examples": [
+    {
+     "en": "They always [argue] about money.",
+     "tr": "Hep para yüzünden tartışırlar."
+    },
+    {
+     "en": "I don't want to [argue] with you.",
+     "tr": "Seninle tartışmak istemiyorum."
+    }
+   ],
+   "similar": [
+    "discuss",
+    "negotiate"
+   ],
+   "wrong": [
+    "başarısız olmak",
+    "kurmak"
+   ]
+  },
+  {
+   "word": "achieve",
+   "rank": 746,
+   "pos": "v",
+   "tr": "başarmak, ulaşmak",
+   "note": "Emekle ulaşmak: achieve a goal. Yazılışta i önce: achIEve.",
+   "examples": [
+    {
+     "en": "She [achieved] her goal.",
+     "tr": "Hedefine ulaştı."
+    },
+    {
+     "en": "You can [achieve] a lot in a year.",
+     "tr": "Bir yılda çok şey başarabilirsin."
+    }
+   ],
+   "similar": [
+    "acquire",
+    "earn",
+    "gain",
+    "overcome",
+    "succeed"
+   ],
+   "wrong": [
+    "başarısız olmak",
+    "tanımak"
+   ]
+  },
+  {
+   "word": "prove",
+   "rank": 748,
+   "pos": "v",
+   "tr": "kanıtlamak",
+   "note": "İsmi proof: Do you have proof?",
+   "examples": [
+    {
+     "en": "Can you [prove] it?",
+     "tr": "Bunu kanıtlayabilir misin?"
+    },
+    {
+     "en": "He [proved] that he was right.",
+     "tr": "Haklı olduğunu kanıtladı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kazanmak, elde etmek",
+    "yayımlamak; serbest bırakmak"
+   ]
+  },
+  {
+   "word": "nearly",
+   "rank": 768,
+   "pos": "adv",
+   "tr": "neredeyse",
+   "note": "near \"yakın\", nearly \"neredeyse\" demektir.",
+   "examples": [
+    {
+     "en": "I [nearly] forgot your birthday.",
+     "tr": "Neredeyse doğum gününü unutuyordum."
+    },
+    {
+     "en": "It's [nearly] midnight.",
+     "tr": "Neredeyse gece yarısı."
+    }
+   ],
+   "similar": [
+    "completely",
+    "extremely",
+    "pretty",
+    "slightly"
+   ],
+   "wrong": [
+    "ileride, önde",
+    "görünüşe göre"
+   ]
+  },
+  {
+   "word": "statement",
+   "rank": 769,
+   "pos": "n",
+   "tr": "açıklama",
+   "note": "Birlikte: make a statement.",
+   "examples": [
+    {
+     "en": "The company made a [statement].",
+     "tr": "Şirket bir açıklama yaptı."
+    },
+    {
+     "en": "His [statement] was very short.",
+     "tr": "Açıklaması çok kısaydı."
+    }
+   ],
+   "similar": [
+    "agreement",
+    "conclusion",
+    "solution"
+   ],
+   "wrong": [
+    "amaç",
+    "eksiklik"
+   ]
+  },
+  {
+   "word": "despite",
+   "rank": 771,
+   "pos": "prep",
+   "tr": "-e rağmen",
+   "note": "Ardından isim gelir, of gelmez: despite the rain.",
+   "examples": [
+    {
+     "en": "We went out [despite] the rain.",
+     "tr": "Yağmura rağmen dışarı çıktık."
+    },
+    {
+     "en": "[Despite] his age, he runs every day.",
+     "tr": "Yaşına rağmen her gün koşuyor."
+    }
+   ],
+   "pair": {
+    "en": "We went out despite the [rain].",
+    "tr": "Yağmura rağmen dışarı çıktık."
+   },
+   "similar": [],
+   "wrong": [
+    "hariç, dışında",
+    "boyunca"
+   ]
+  },
+  {
+   "word": "introduce",
+   "rank": 772,
+   "pos": "v",
+   "tr": "tanıtmak, tanıştırmak",
+   "note": "introduce someone to someone: Introduce me to her.",
+   "examples": [
+    {
+     "en": "Let me [introduce] my brother.",
+     "tr": "Kardeşimi tanıştırayım."
+    },
+    {
+     "en": "She [introduced] herself to the class.",
+     "tr": "Kendini sınıfa tanıttı."
+    }
+   ],
+   "pair": {
+    "en": "Let me introduce you [to] my sister.",
+    "tr": "Seni kız kardeşimle tanıştırayım."
+   },
+   "similar": [],
+   "wrong": [
+    "davranmak",
+    "yayımlamak; serbest bırakmak"
+   ]
+  },
+  {
+   "word": "advantage",
+   "rank": 773,
+   "pos": "n",
+   "tr": "avantaj",
+   "note": "take advantage of: bir şeyden yararlanmak.",
+   "examples": [
+    {
+     "en": "Being tall is an [advantage] in basketball.",
+     "tr": "Uzun olmak basketbolda avantajdır."
+    },
+    {
+     "en": "Living here has many [advantages].",
+     "tr": "Burada yaşamanın birçok avantajı var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "yetenek",
+    "beceri"
+   ]
+  },
+  {
+   "word": "seek",
+   "rank": 778,
+   "pos": "v",
+   "tr": "aramak",
+   "note": "Geçmişi sought. Günlük dilde look for denir.",
+   "examples": [
+    {
+     "en": "They are [seeking] a new manager.",
+     "tr": "Yeni bir müdür arıyorlar."
+    },
+    {
+     "en": "You should [seek] professional help.",
+     "tr": "Profesyonel yardım aramalısın."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sağlamak",
+    "tanıtmak, tanıştırmak"
+   ]
+  },
+  {
+   "word": "ability",
+   "rank": 779,
+   "pos": "n",
+   "tr": "yetenek",
+   "note": "Ardından to gelir: the ability to learn.",
+   "examples": [
+    {
+     "en": "He has the [ability] to stay calm.",
+     "tr": "Sakin kalma yeteneği var."
+    },
+    {
+     "en": "She lost the [ability] to walk.",
+     "tr": "Yürüme yetisini kaybetti."
+    }
+   ],
+   "pair": {
+    "en": "She has the ability [to] learn fast.",
+    "tr": "Hızlı öğrenme yeteneği var."
+   },
+   "similar": [],
+   "wrong": [
+    "girişim, deneme",
+    "şüphe"
+   ]
+  },
+  {
+   "word": "agreement",
+   "rank": 785,
+   "pos": "n",
+   "tr": "anlaşma",
+   "note": "Birlikte: reach an agreement.",
+   "examples": [
+    {
+     "en": "We finally reached an [agreement].",
+     "tr": "Sonunda bir anlaşmaya vardık."
+    },
+    {
+     "en": "Both sides signed the [agreement].",
+     "tr": "İki taraf da anlaşmayı imzaladı."
+    }
+   ],
+   "similar": [
+    "conclusion",
+    "solution",
+    "statement"
+   ],
+   "wrong": [
+    "avantaj",
+    "girişim, deneme"
+   ]
+  },
+  {
+   "word": "release",
+   "rank": 786,
+   "pos": "v",
+   "tr": "yayımlamak; serbest bırakmak",
+   "note": "Hem yayımlamak hem serbest bırakmak: release a song / a prisoner.",
+   "examples": [
+    {
+     "en": "The band [released] a new song.",
+     "tr": "Grup yeni bir şarkı yayımladı."
+    },
+    {
+     "en": "The police [released] him yesterday.",
+     "tr": "Polis onu dün serbest bıraktı."
+    }
+   ],
+   "similar": [
+    "import",
+    "launch",
+    "supply"
+   ],
+   "wrong": [
+    "tanımak",
+    "tanıtmak, tanıştırmak"
+   ]
+  },
+  {
+   "word": "solution",
+   "rank": 788,
+   "pos": "n",
+   "tr": "çözüm",
+   "note": "solution to: a solution to the problem. (\"of\" değil)",
+   "examples": [
+    {
+     "en": "There is a simple [solution].",
+     "tr": "Basit bir çözüm var."
+    },
+    {
+     "en": "We found a [solution] together.",
+     "tr": "Birlikte bir çözüm bulduk."
+    }
+   ],
+   "pair": {
+    "en": "I have a solution [to] this problem.",
+    "tr": "Bu soruna bir çözümüm var."
+   },
+   "similar": [
+    "agreement",
+    "conclusion",
+    "statement"
+   ],
+   "wrong": [
+    "şüphe",
+    "yetenek"
+   ]
+  },
+  {
+   "word": "treat",
+   "rank": 804,
+   "pos": "v",
+   "tr": "davranmak",
+   "note": "Hastayı tedavi etmek de treat'tir: treat a patient.",
+   "examples": [
+    {
+     "en": "He [treats] everyone well.",
+     "tr": "Herkese iyi davranır."
+    },
+    {
+     "en": "Don't [treat] me like a child.",
+     "tr": "Bana çocuk gibi davranma."
+    }
+   ],
+   "similar": [
+    "behave"
+   ],
+   "wrong": [
+    "tanıtmak, tanıştırmak",
+    "acı çekmek, sıkıntı yaşamak"
+   ]
+  },
+  {
+   "word": "identify",
+   "rank": 805,
+   "pos": "v",
+   "tr": "kimliğini belirlemek, saptamak",
+   "note": "identity \"kimlik\", identify \"kimliğini saptamak\".",
+   "examples": [
+    {
+     "en": "Can you [identify] this bird?",
+     "tr": "Bu kuşun ne olduğunu söyleyebilir misin?"
+    },
+    {
+     "en": "We [identified] the problem quickly.",
+     "tr": "Sorunu çabucak saptadık."
+    }
+   ],
+   "similar": [
+    "define",
+    "determine",
+    "recognize"
+   ],
+   "wrong": [
+    "kanıtlamak",
+    "davranmak"
+   ]
+  },
+  {
+   "word": "loss",
+   "rank": 806,
+   "pos": "n",
+   "tr": "kayıp",
+   "note": "loss isim, lose fiil: a big loss / Don't lose it.",
+   "examples": [
+    {
+     "en": "The [loss] of data was serious.",
+     "tr": "Veri kaybı ciddiydi."
+    },
+    {
+     "en": "The company reported a big [loss].",
+     "tr": "Şirket büyük bir zarar açıkladı."
+    }
+   ],
+   "similar": [
+    "damage",
+    "destroy",
+    "fault",
+    "injury"
+   ],
+   "wrong": [
+    "beceri",
+    "girişim, deneme"
+   ]
+  },
+  {
+   "word": "supply",
+   "rank": 814,
+   "pos": "v",
+   "tr": "sağlamak",
+   "note": "supply someone with something: They supplied us with water.",
+   "examples": [
+    {
+     "en": "The farm [supplies] milk to the city.",
+     "tr": "Çiftlik şehre süt sağlıyor."
+    },
+    {
+     "en": "They [supplied] us with food.",
+     "tr": "Bize yiyecek sağladılar."
+    }
+   ],
+   "pair": {
+    "en": "They supplied us [with] water.",
+    "tr": "Bize su sağladılar."
+   },
+   "similar": [
+    "ensure",
+    "import",
+    "launch",
+    "release"
+   ],
+   "wrong": [
+    "aramak",
+    "atmak"
+   ]
+  },
+  {
+   "word": "worth",
+   "rank": 816,
+   "pos": "adj",
+   "tr": "değer",
+   "note": "Ardından -ing gelir: worth seeing. (\"worth to see\" denmez)",
+   "examples": [
+    {
+     "en": "This book is [worth] reading.",
+     "tr": "Bu kitap okumaya değer."
+    },
+    {
+     "en": "The house is [worth] a lot of money.",
+     "tr": "Ev çok para eder."
+    }
+   ],
+   "pair": {
+    "en": "This film is worth [seeing].",
+    "tr": "Bu film görmeye değer.",
+    "hint": "see"
+   },
+   "similar": [],
+   "wrong": [
+    "önemli, kayda değer",
+    "yıllık"
+   ]
+  },
+  {
+   "word": "indicate",
+   "rank": 819,
+   "pos": "v",
+   "tr": "göstermek",
+   "note": "Yazıda ve raporda show yerine kullanılır.",
+   "examples": [
+    {
+     "en": "The light [indicates] that it's on.",
+     "tr": "Işık açık olduğunu gösterir."
+    },
+    {
+     "en": "Studies [indicate] a clear link.",
+     "tr": "Araştırmalar açık bir bağ gösteriyor."
+    }
+   ],
+   "similar": [
+    "demonstrate",
+    "display",
+    "expose",
+    "reveal"
+   ],
+   "wrong": [
+    "davranmak",
+    "sağlamak"
+   ]
+  },
+  {
+   "word": "attend",
+   "rank": 820,
+   "pos": "v",
+   "tr": "katılmak",
+   "note": "Toplantıya katılmakta ek yok: attend a meeting. (\"attend to\" ilgilenmektir)",
+   "examples": [
+    {
+     "en": "I can't [attend] the meeting.",
+     "tr": "Toplantıya katılamam."
+    },
+    {
+     "en": "Hundreds of people [attended] the wedding.",
+     "tr": "Düğüne yüzlerce kişi katıldı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kimliğini belirlemek, saptamak",
+    "acı çekmek, sıkıntı yaşamak"
+   ]
+  },
+  {
+   "word": "beyond",
+   "rank": 826,
+   "pos": "prep",
+   "tr": "ötesinde",
+   "note": "beyond my control: elimde değil.",
+   "examples": [
+    {
+     "en": "The village is [beyond] the hills.",
+     "tr": "Köy tepelerin ötesinde."
+    },
+    {
+     "en": "This is [beyond] my control.",
+     "tr": "Bu benim kontrolümün dışında."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "boyunca",
+    "hariç, dışında"
+   ]
+  },
+  {
+   "word": "suffer",
+   "rank": 838,
+   "pos": "v",
+   "tr": "acı çekmek, sıkıntı yaşamak",
+   "note": "suffer from: suffer from headaches.",
+   "examples": [
+    {
+     "en": "He [suffers] from headaches.",
+     "tr": "Baş ağrılarından muzdarip."
+    },
+    {
+     "en": "Many people [suffered] during the war.",
+     "tr": "Savaş sırasında birçok insan acı çekti."
+    }
+   ],
+   "pair": {
+    "en": "He suffers [from] headaches.",
+    "tr": "Baş ağrısı çekiyor."
+   },
+   "similar": [
+    "complain",
+    "struggle",
+    "worry"
+   ],
+   "wrong": [
+    "önermek",
+    "aramak"
+   ]
+  },
+  {
+   "word": "except",
+   "rank": 841,
+   "pos": "prep",
+   "tr": "hariç, dışında",
+   "note": "except hariç, accept kabul etmek. Yazılışları karışır.",
+   "examples": [
+    {
+     "en": "Everyone came [except] Ali.",
+     "tr": "Ali dışında herkes geldi."
+    },
+    {
+     "en": "We're open every day [except] Sunday.",
+     "tr": "Pazar hariç her gün açığız."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ötesinde",
+    "-e rağmen"
+   ]
+  },
+  {
+   "word": "tend",
+   "rank": 843,
+   "pos": "v",
+   "tr": "eğiliminde olmak",
+   "note": "tend to + fiil: I tend to forget.",
+   "examples": [
+    {
+     "en": "I [tend] to wake up early.",
+     "tr": "Genelde erken uyanırım."
+    },
+    {
+     "en": "People [tend] to forget names.",
+     "tr": "İnsanlar isimleri unutma eğilimindedir."
+    }
+   ],
+   "pair": {
+    "en": "I tend [to] forget names.",
+    "tr": "İsimleri unutma eğilimindeyim."
+   },
+   "similar": [],
+   "wrong": [
+    "davranmak",
+    "korumak"
+   ]
+  },
+  {
+   "word": "avoid",
+   "rank": 851,
+   "pos": "v",
+   "tr": "kaçınmak",
+   "note": "Ardından -ing gelir: avoid eating sugar. (\"avoid to eat\" denmez)",
+   "examples": [
+    {
+     "en": "Try to [avoid] sugar.",
+     "tr": "Şekerden kaçınmaya çalış."
+    },
+    {
+     "en": "He [avoided] my question.",
+     "tr": "Sorumu geçiştirdi."
+    }
+   ],
+   "pair": {
+    "en": "Avoid [eating] late at night.",
+    "tr": "Gece geç saatte yemekten kaçın.",
+    "hint": "eat"
+   },
+   "similar": [
+    "abandon",
+    "disappear",
+    "escape"
+   ],
+   "wrong": [
+    "önermek",
+    "davranmak"
+   ]
+  },
+  {
+   "word": "throw",
+   "rank": 853,
+   "pos": "v",
+   "tr": "atmak",
+   "note": "threw, thrown. Çöpe atmak: throw away.",
+   "examples": [
+    {
+     "en": "[Throw] the ball to me.",
+     "tr": "Topu bana at."
+    },
+    {
+     "en": "She [threw] away the old shoes.",
+     "tr": "Eski ayakkabıları attı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kastetmek, değinmek",
+    "acı çekmek, sıkıntı yaşamak"
+   ]
+  },
+  {
+   "word": "refer",
+   "rank": 866,
+   "pos": "v",
+   "tr": "kastetmek, değinmek",
+   "note": "refer to: Who are you referring to? Çift r: referred.",
+   "examples": [
+    {
+     "en": "Who are you [referring] to?",
+     "tr": "Kimi kastediyorsun?"
+    },
+    {
+     "en": "She often [refers] to her childhood.",
+     "tr": "Sık sık çocukluğuna değinir."
+    }
+   ],
+   "pair": {
+    "en": "Who are you referring [to]?",
+    "tr": "Kimden söz ediyorsun?"
+   },
+   "similar": [],
+   "wrong": [
+    "önermek",
+    "kaçınmak"
+   ]
+  },
+  {
+   "word": "assume",
+   "rank": 870,
+   "pos": "v",
+   "tr": "varsaymak",
+   "note": "Kanıtsız doğru saymak: I assumed you knew.",
+   "examples": [
+    {
+     "en": "I [assumed] you knew.",
+     "tr": "Bildiğini varsaydım."
+    },
+    {
+     "en": "Don't [assume] anything.",
+     "tr": "Hiçbir şeyi varsayma."
+    }
+   ],
+   "similar": [
+    "estimate",
+    "guess",
+    "suppose"
+   ],
+   "wrong": [
+    "kastetmek, değinmek",
+    "korumak"
+   ]
+  },
+  {
+   "word": "doubt",
+   "rank": 874,
+   "pos": "n",
+   "tr": "şüphe",
+   "note": "b okunmaz: \"daut\".",
+   "examples": [
+    {
+     "en": "I have no [doubt] about it.",
+     "tr": "Bundan hiç şüphem yok."
+    },
+    {
+     "en": "There is some [doubt] about the date.",
+     "tr": "Tarih konusunda biraz şüphe var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "hasar, zarar",
+    "yetenek"
+   ]
+  },
+  {
+   "word": "propose",
+   "rank": 877,
+   "pos": "v",
+   "tr": "önermek",
+   "note": "suggest'ten resmîdir; \"evlenme teklif etmek\" de demektir.",
+   "examples": [
+    {
+     "en": "He [proposed] a new idea.",
+     "tr": "Yeni bir fikir önerdi."
+    },
+    {
+     "en": "I [propose] that we start early.",
+     "tr": "Erken başlamamızı öneriyorum."
+    }
+   ],
+   "similar": [
+    "insist",
+    "recommend",
+    "urge"
+   ],
+   "wrong": [
+    "göstermek",
+    "eğiliminde olmak"
+   ]
+  },
+  {
+   "word": "obviously",
+   "rank": 886,
+   "pos": "adv",
+   "tr": "açıkça, belli ki",
+   "note": "Yanıt olarak kaba kaçabilir: \"Belli zaten!\"",
+   "examples": [
+    {
+     "en": "He was [obviously] tired.",
+     "tr": "Yorgun olduğu belliydi."
+    },
+    {
+     "en": "[Obviously], we need more time.",
+     "tr": "Belli ki daha fazla zamana ihtiyacımız var."
+    }
+   ],
+   "similar": [
+    "apparently",
+    "basically",
+    "indeed",
+    "possibly",
+    "surely"
+   ],
+   "wrong": [
+    "biraz, hafifçe",
+    "şu anda"
+   ]
+  },
+  {
+   "word": "throughout",
+   "rank": 897,
+   "pos": "prep",
+   "tr": "boyunca",
+   "note": "Hem zaman hem yer: throughout the day / the country.",
+   "examples": [
+    {
+     "en": "It rained [throughout] the day.",
+     "tr": "Gün boyunca yağmur yağdı."
+    },
+    {
+     "en": "She smiled [throughout] the interview.",
+     "tr": "Görüşme boyunca gülümsedi."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "hariç, dışında",
+    "-e rağmen"
+   ]
+  },
+  {
+   "word": "guess",
+   "rank": 901,
+   "pos": "v",
+   "tr": "tahmin etmek",
+   "note": "Yanıtta: I guess so. \"Sanırım öyle.\"",
+   "examples": [
+    {
+     "en": "[Guess] who called me!",
+     "tr": "Tahmin et beni kim aradı!"
+    },
+    {
+     "en": "I [guessed] the right answer.",
+     "tr": "Doğru yanıtı tahmin ettim."
+    }
+   ],
+   "similar": [
+    "assume",
+    "estimate",
+    "suppose"
+   ],
+   "wrong": [
+    "tanımlamak",
+    "önermek"
+   ]
+  },
+  {
+   "word": "protect",
+   "rank": 903,
+   "pos": "v",
+   "tr": "korumak",
+   "note": "protect from: protect your skin from the sun.",
+   "examples": [
+    {
+     "en": "Sunglasses [protect] your eyes.",
+     "tr": "Güneş gözlüğü gözlerini korur."
+    },
+    {
+     "en": "A mother [protects] her children.",
+     "tr": "Anne çocuklarını korur."
+    }
+   ],
+   "pair": {
+    "en": "A hat protects you [from] the sun.",
+    "tr": "Şapka seni güneşten korur."
+   },
+   "similar": [
+    "prevent"
+   ],
+   "wrong": [
+    "yansıtmak",
+    "sürdürmek; bakımını yapmak"
+   ]
+  },
+  {
+   "word": "damage",
+   "rank": 908,
+   "pos": "n",
+   "tr": "hasar, zarar",
+   "note": "Sayılmaz: a lot of damage. (\"many damages\" denmez)",
+   "examples": [
+    {
+     "en": "The storm caused a lot of [damage].",
+     "tr": "Fırtına çok hasara yol açtı."
+    },
+    {
+     "en": "Is there any [damage] to the car?",
+     "tr": "Arabada hasar var mı?"
+    }
+   ],
+   "similar": [
+    "destroy",
+    "fault",
+    "injury",
+    "loss"
+   ],
+   "wrong": [
+    "sorumluluk",
+    "açıklama"
+   ]
+  },
+  {
+   "word": "encourage",
+   "rank": 912,
+   "pos": "v",
+   "tr": "cesaretlendirmek, teşvik etmek",
+   "note": "encourage someone to do: She encouraged me to try.",
+   "examples": [
+    {
+     "en": "My teacher [encouraged] me.",
+     "tr": "Öğretmenim beni cesaretlendirdi."
+    },
+    {
+     "en": "Parents should [encourage] reading.",
+     "tr": "Ebeveynler okumayı teşvik etmeli."
+    }
+   ],
+   "pair": {
+    "en": "She encouraged me [to] try again.",
+    "tr": "Yeniden denemem için beni cesaretlendirdi."
+   },
+   "similar": [
+    "convince",
+    "persuade"
+   ],
+   "wrong": [
+    "eğiliminde olmak",
+    "atmak"
+   ]
+  },
+  {
+   "word": "reflect",
+   "rank": 916,
+   "pos": "v",
+   "tr": "yansıtmak",
+   "note": "reflect on: üzerinde düşünmek.",
+   "examples": [
+    {
+     "en": "The lake [reflects] the mountains.",
+     "tr": "Göl dağları yansıtıyor."
+    },
+    {
+     "en": "His work [reflects] his character.",
+     "tr": "İşi karakterini yansıtıyor."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "tanımlamak",
+    "atmak"
+   ]
+  },
+  {
+   "word": "income",
+   "rank": 920,
+   "pos": "n",
+   "tr": "gelir",
+   "note": "Birlikte: a low income, a second income.",
+   "examples": [
+    {
+     "en": "Her [income] is higher than mine.",
+     "tr": "Onun geliri benimkinden yüksek."
+    },
+    {
+     "en": "They live on a small [income].",
+     "tr": "Küçük bir gelirle yaşıyorlar."
+    }
+   ],
+   "similar": [
+    "debt",
+    "expense",
+    "rent",
+    "salary"
+   ],
+   "wrong": [
+    "şüphe",
+    "gerçek"
+   ]
+  },
+  {
+   "word": "previous",
+   "rank": 922,
+   "pos": "adj",
+   "tr": "önceki",
+   "note": "the previous day: bir önceki gün. Zarfı previously.",
+   "examples": [
+    {
+     "en": "I liked the [previous] version.",
+     "tr": "Önceki sürümü beğenmiştim."
+    },
+    {
+     "en": "She left her [previous] job in May.",
+     "tr": "Önceki işinden mayısta ayrıldı."
+    }
+   ],
+   "similar": [
+    "currently",
+    "previously",
+    "recent"
+   ],
+   "wrong": [
+    "değer",
+    "kısa"
+   ]
+  },
+  {
+   "word": "earn",
+   "rank": 926,
+   "pos": "v",
+   "tr": "(para) kazanmak",
+   "note": "Emek karşılığı kazanmak earn; oyun, ödül kazanmak win.",
+   "examples": [
+    {
+     "en": "How much do you [earn]?",
+     "tr": "Ne kadar kazanıyorsun?"
+    },
+    {
+     "en": "He [earns] money by teaching.",
+     "tr": "Öğretmenlik yaparak para kazanıyor."
+    }
+   ],
+   "similar": [
+    "achieve",
+    "acquire",
+    "gain",
+    "overcome",
+    "succeed"
+   ],
+   "wrong": [
+    "uzatmak",
+    "tanımlamak"
+   ]
+  },
+  {
+   "word": "define",
+   "rank": 930,
+   "pos": "v",
+   "tr": "tanımlamak",
+   "note": "İsmi definition: tanım.",
+   "examples": [
+    {
+     "en": "How do you [define] success?",
+     "tr": "Başarıyı nasıl tanımlarsın?"
+    },
+    {
+     "en": "The contract [defines] our duties.",
+     "tr": "Sözleşme görevlerimizi tanımlıyor."
+    }
+   ],
+   "similar": [
+    "determine",
+    "identify",
+    "recognize"
+   ],
+   "wrong": [
+    "yansıtmak",
+    "uzatmak"
+   ]
+  },
+  {
+   "word": "conclusion",
+   "rank": 931,
+   "pos": "n",
+   "tr": "sonuç",
+   "note": "Birlikte: come to a conclusion.",
+   "examples": [
+    {
+     "en": "We came to the same [conclusion].",
+     "tr": "Aynı sonuca vardık."
+    },
+    {
+     "en": "Don't jump to [conclusions].",
+     "tr": "Hemen sonuç çıkarma."
+    }
+   ],
+   "pair": {
+    "en": "We came [to] the same conclusion.",
+    "tr": "Aynı sonuca vardık."
+   },
+   "similar": [
+    "agreement",
+    "consequence",
+    "solution",
+    "statement",
+    "threat"
+   ],
+   "wrong": [
+    "ağırlık, kilo",
+    "gerçek"
+   ]
+  },
+  {
+   "word": "maintain",
+   "rank": 943,
+   "pos": "v",
+   "tr": "sürdürmek; bakımını yapmak",
+   "note": "Hem sürdürmek hem bakımını yapmak: maintain a car.",
+   "examples": [
+    {
+     "en": "It's hard to [maintain] this speed.",
+     "tr": "Bu hızı sürdürmek zor."
+    },
+    {
+     "en": "The roads are well [maintained].",
+     "tr": "Yollar bakımlı."
+    }
+   ],
+   "similar": [
+    "enable",
+    "ensure"
+   ],
+   "wrong": [
+    "korumak",
+    "tanımlamak"
+   ]
+  },
+  {
+   "word": "prefer",
+   "rank": 949,
+   "pos": "v",
+   "tr": "tercih etmek",
+   "note": "prefer A to B: I prefer tea to coffee. (\"than\" değil)",
+   "examples": [
+    {
+     "en": "I [prefer] tea to coffee.",
+     "tr": "Çayı kahveye tercih ederim."
+    },
+    {
+     "en": "She [prefers] to work alone.",
+     "tr": "Yalnız çalışmayı tercih eder."
+    }
+   ],
+   "pair": {
+    "en": "I prefer tea [to] coffee.",
+    "tr": "Çayı kahveye tercih ederim."
+   },
+   "similar": [],
+   "wrong": [
+    "tavsiye etmek",
+    "tanımlamak"
+   ]
+  },
+  {
+   "word": "extend",
+   "rank": 950,
+   "pos": "v",
+   "tr": "uzatmak",
+   "note": "Süreyi, vadeyi uzatmak. Fiziksel uzatma çoğu kez lengthen.",
+   "examples": [
+    {
+     "en": "They [extended] the deadline.",
+     "tr": "Son tarihi uzattılar."
+    },
+    {
+     "en": "Can I [extend] my stay?",
+     "tr": "Kalışımı uzatabilir miyim?"
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "tercih etmek",
+    "tahmin etmek (hesapla)"
+   ]
+  },
+  {
+   "word": "variety",
+   "rank": 954,
+   "pos": "n",
+   "tr": "çeşitlilik",
+   "note": "a variety of + çoğul: a variety of colors.",
+   "examples": [
+    {
+     "en": "The menu has a lot of [variety].",
+     "tr": "Menüde çok çeşit var."
+    },
+    {
+     "en": "We sell a [variety] of shoes.",
+     "tr": "Çeşit çeşit ayakkabı satıyoruz."
+    }
+   ],
+   "pair": {
+    "en": "They sell a variety [of] cakes.",
+    "tr": "Çeşit çeşit pasta satıyorlar."
+   },
+   "similar": [],
+   "wrong": [
+    "rica, talep",
+    "kayıp"
+   ]
+  },
+  {
+   "word": "completely",
+   "rank": 960,
+   "pos": "adv",
+   "tr": "tamamen",
+   "note": "Yazılışta -tely: complete + ly.",
+   "examples": [
+    {
+     "en": "I [completely] forgot.",
+     "tr": "Tamamen unuttum."
+    },
+    {
+     "en": "The room was [completely] dark.",
+     "tr": "Oda tamamen karanlıktı."
+    }
+   ],
+   "similar": [
+    "extremely",
+    "nearly",
+    "pretty",
+    "slightly"
+   ],
+   "wrong": [
+    "gerçekten de",
+    "ne yazık ki"
+   ]
+  },
+  {
+   "word": "responsibility",
+   "rank": 962,
+   "pos": "n",
+   "tr": "sorumluluk",
+   "note": "Birlikte: take responsibility for. Sıfatı responsible for.",
+   "examples": [
+    {
+     "en": "It's a big [responsibility].",
+     "tr": "Bu büyük bir sorumluluk."
+    },
+    {
+     "en": "Nobody took [responsibility] for the error.",
+     "tr": "Hatanın sorumluluğunu kimse almadı."
+    }
+   ],
+   "pair": {
+    "en": "I am responsible [for] the keys.",
+    "tr": "Anahtarlardan ben sorumluyum."
+   },
+   "similar": [],
+   "wrong": [
+    "rica, talep",
+    "çeşitlilik"
+   ]
+  },
+  {
+   "word": "ahead",
+   "rank": 974,
+   "pos": "adv",
+   "tr": "ileride, önde",
+   "note": "Go ahead: \"Buyur, devam et.\"",
+   "examples": [
+    {
+     "en": "There is traffic [ahead].",
+     "tr": "İleride trafik var."
+    },
+    {
+     "en": "Our team is two points [ahead].",
+     "tr": "Takımımız iki sayı önde."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ne yazık ki",
+    "görünüşe göre"
+   ]
+  },
+  {
+   "word": "weight",
+   "rank": 978,
+   "pos": "n",
+   "tr": "ağırlık, kilo",
+   "note": "Birlikte: lose weight, gain weight. Fiili weigh.",
+   "examples": [
+    {
+     "en": "What is the [weight] of this box?",
+     "tr": "Bu kutunun ağırlığı ne?"
+    },
+    {
+     "en": "He lost a lot of [weight].",
+     "tr": "Çok kilo verdi."
+    }
+   ],
+   "pair": {
+    "en": "I want to [lose] some weight.",
+    "tr": "Biraz kilo vermek istiyorum."
+   },
+   "similar": [],
+   "wrong": [
+    "yüzey",
+    "hasar, zarar"
+   ]
+  },
+  {
+   "word": "immediately",
+   "rank": 988,
+   "pos": "adv",
+   "tr": "hemen",
+   "note": "Günlük dilde right away da denir.",
+   "examples": [
+    {
+     "en": "Call me [immediately].",
+     "tr": "Beni hemen ara."
+    },
+    {
+     "en": "She answered [immediately].",
+     "tr": "Hemen yanıtladı."
+    }
+   ],
+   "similar": [
+    "eventually",
+    "rapidly",
+    "suddenly"
+   ],
+   "wrong": [
+    "açıkça, belli ki",
+    "gerçekten de"
+   ]
+  },
+  {
+   "word": "replace",
+   "rank": 994,
+   "pos": "v",
+   "tr": "yerine koymak, değiştirmek",
+   "note": "replace A with B: Replace sugar with honey.",
+   "examples": [
+    {
+     "en": "I need to [replace] the battery.",
+     "tr": "Pili değiştirmem gerekiyor."
+    },
+    {
+     "en": "Nobody can [replace] you.",
+     "tr": "Kimse senin yerini tutamaz."
+    }
+   ],
+   "pair": {
+    "en": "Replace the sugar [with] honey.",
+    "tr": "Şekerin yerine bal koy."
+   },
+   "similar": [],
+   "wrong": [
+    "çıkarmak, kaldırmak",
+    "tercih etmek"
+   ]
+  },
+  {
+   "word": "suddenly",
+   "rank": 997,
+   "pos": "adv",
+   "tr": "aniden",
+   "note": "Yazılışta çift d: suDDenly.",
+   "examples": [
+    {
+     "en": "[Suddenly], the lights went out.",
+     "tr": "Aniden ışıklar söndü."
+    },
+    {
+     "en": "The car stopped [suddenly].",
+     "tr": "Araba aniden durdu."
+    }
+   ],
+   "similar": [
+    "eventually",
+    "immediately",
+    "rapidly"
+   ],
+   "wrong": [
+    "gerçekten de",
+    "neredeyse"
+   ]
+  },
+  {
+   "word": "estimate",
+   "rank": 999,
+   "pos": "v",
+   "tr": "tahmin etmek (hesapla)",
+   "note": "guess'ten farkı: bir hesaba dayanır.",
+   "examples": [
+    {
+     "en": "We [estimate] the cost at $500.",
+     "tr": "Maliyeti 500 dolar olarak tahmin ediyoruz."
+    },
+    {
+     "en": "It's hard to [estimate] the time.",
+     "tr": "Süreyi kestirmek zor."
+    }
+   ],
+   "similar": [
+    "assume",
+    "guess",
+    "suppose"
+   ],
+   "wrong": [
+    "tavsiye etmek",
+    "güvenmek"
+   ]
+  },
+  {
+   "word": "purchase",
+   "rank": 1002,
+   "pos": "v",
+   "tr": "satın almak",
+   "note": "buy'ın resmî hâli. Konuşurken buy de.",
+   "examples": [
+    {
+     "en": "You can [purchase] tickets here.",
+     "tr": "Biletleri buradan satın alabilirsiniz."
+    },
+    {
+     "en": "He [purchased] a second-hand car.",
+     "tr": "İkinci el bir araba satın aldı."
+    }
+   ],
+   "similar": [
+    "borrow",
+    "hire",
+    "owe"
+   ],
+   "wrong": [
+    "sürdürmek; bakımını yapmak",
+    "uzatmak"
+   ]
+  },
+  {
+   "word": "announce",
+   "rank": 1004,
+   "pos": "v",
+   "tr": "duyurmak",
+   "note": "Kişiden önce to gelir: announce it to everyone.",
+   "examples": [
+    {
+     "en": "They [announced] the winner.",
+     "tr": "Kazananı duyurdular."
+    },
+    {
+     "en": "She [announced] that she was leaving.",
+     "tr": "Ayrılacağını duyurdu."
+    }
+   ],
+   "pair": {
+    "en": "He announced it [to] everyone.",
+    "tr": "Bunu herkese duyurdu."
+   },
+   "similar": [],
+   "wrong": [
+    "güvenmek",
+    "(para) kazanmak"
+   ]
+  },
+  {
+   "word": "unless",
+   "rank": 1005,
+   "pos": "conj",
+   "tr": "-medikçe, -mezse",
+   "note": "Zaten olumsuzdur: unless you come. (\"unless you don't come\" ters anlam verir)",
+   "examples": [
+    {
+     "en": "I won't go [unless] you come.",
+     "tr": "Sen gelmezsen gitmem."
+    },
+    {
+     "en": "Don't call [unless] it's urgent.",
+     "tr": "Acil olmadıkça arama."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "tamamen",
+    "aniden"
+   ]
+  },
+  {
+   "word": "recommend",
+   "rank": 1007,
+   "pos": "v",
+   "tr": "tavsiye etmek",
+   "note": "Kişi to ile gelir: recommend it to me. (\"recommend me it\" denmez)",
+   "examples": [
+    {
+     "en": "Can you [recommend] a good book?",
+     "tr": "İyi bir kitap tavsiye edebilir misin?"
+    },
+    {
+     "en": "The doctor [recommended] rest.",
+     "tr": "Doktor dinlenmeyi tavsiye etti."
+    }
+   ],
+   "pair": {
+    "en": "Can you recommend a book [to] me?",
+    "tr": "Bana bir kitap tavsiye eder misin?"
+   },
+   "similar": [
+    "insist",
+    "propose",
+    "urge"
+   ],
+   "wrong": [
+    "uzatmak",
+    "yerine koymak, değiştirmek"
+   ]
+  },
+  {
+   "word": "request",
+   "rank": 1011,
+   "pos": "n",
+   "tr": "rica, talep",
+   "note": "ask'tan resmîdir: make a request.",
+   "examples": [
+    {
+     "en": "I have a small [request].",
+     "tr": "Küçük bir ricam var."
+    },
+    {
+     "en": "They refused our [request].",
+     "tr": "Talebimizi reddettiler."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kenar",
+    "mesafe"
+   ]
+  },
+  {
+   "word": "appropriate",
+   "rank": 1019,
+   "pos": "adj",
+   "tr": "uygun",
+   "note": "appropriate for: appropriate for children. Olumsuzu inappropriate.",
+   "examples": [
+    {
+     "en": "Wear [appropriate] clothes.",
+     "tr": "Uygun giysiler giy."
+    },
+    {
+     "en": "This film isn't [appropriate] for kids.",
+     "tr": "Bu film çocuklar için uygun değil."
+    }
+   ],
+   "pair": {
+    "en": "This isn't appropriate [for] children.",
+    "tr": "Bu çocuklar için uygun değil."
+   },
+   "similar": [
+    "essential",
+    "fit",
+    "necessary",
+    "reasonable",
+    "sufficient",
+    "suitable"
+   ],
+   "wrong": [
+    "parlak",
+    "önemli, kayda değer"
+   ]
+  },
+  {
+   "word": "prevent",
+   "rank": 1026,
+   "pos": "v",
+   "tr": "önlemek",
+   "note": "prevent someone from doing: It prevented me from sleeping.",
+   "examples": [
+    {
+     "en": "Washing your hands [prevents] illness.",
+     "tr": "El yıkamak hastalığı önler."
+    },
+    {
+     "en": "We couldn't [prevent] the accident.",
+     "tr": "Kazayı önleyemedik."
+    }
+   ],
+   "pair": {
+    "en": "The noise prevented me [from] sleeping.",
+    "tr": "Gürültü uyumamı engelledi."
+   },
+   "similar": [
+    "protect"
+   ],
+   "wrong": [
+    "uzatmak",
+    "başa çıkmak, halletmek"
+   ]
+  },
+  {
+   "word": "admit",
+   "rank": 1034,
+   "pos": "v",
+   "tr": "itiraf etmek, kabul etmek",
+   "note": "Ardından -ing gelir: He admitted lying. Çift t: admitted.",
+   "examples": [
+    {
+     "en": "He [admitted] his mistake.",
+     "tr": "Hatasını kabul etti."
+    },
+    {
+     "en": "I [admit] that I was wrong.",
+     "tr": "Yanıldığımı kabul ediyorum."
+    }
+   ],
+   "pair": {
+    "en": "He admitted [lying] to her.",
+    "tr": "Ona yalan söylediğini itiraf etti.",
+    "hint": "lie"
+   },
+   "similar": [
+    "acknowledge",
+    "approve",
+    "confirm",
+    "permit"
+   ],
+   "wrong": [
+    "gözlemlemek",
+    "önlemek"
+   ]
+  },
+  {
+   "word": "aware",
+   "rank": 1039,
+   "pos": "adj",
+   "tr": "farkında",
+   "note": "aware of: Are you aware of it?",
+   "examples": [
+    {
+     "en": "Are you [aware] of the risks?",
+     "tr": "Risklerin farkında mısın?"
+    },
+    {
+     "en": "I wasn't [aware] of the change.",
+     "tr": "Değişikliğin farkında değildim."
+    }
+   ],
+   "pair": {
+    "en": "I wasn't aware [of] the problem.",
+    "tr": "Sorunun farkında değildim."
+   },
+   "similar": [],
+   "wrong": [
+    "eşit",
+    "uygun"
+   ]
+  },
+  {
+   "word": "handle",
+   "rank": 1041,
+   "pos": "v",
+   "tr": "başa çıkmak, halletmek",
+   "note": "Hem başa çıkmak hem elle tutmak: Handle with care.",
+   "examples": [
+    {
+     "en": "I can [handle] it.",
+     "tr": "Bunu halledebilirim."
+    },
+    {
+     "en": "She [handled] the problem well.",
+     "tr": "Sorunla iyi başa çıktı."
+    }
+   ],
+   "pair": {
+    "en": "Please handle it [with] care.",
+    "tr": "Lütfen dikkatli tut."
+   },
+   "similar": [],
+   "wrong": [
+    "tavsiye etmek",
+    "çıkarmak, kaldırmak"
+   ]
+  },
+  {
+   "word": "remove",
+   "rank": 1053,
+   "pos": "v",
+   "tr": "çıkarmak, kaldırmak",
+   "note": "delete dosyayı siler; remove yerinden çıkarır.",
+   "examples": [
+    {
+     "en": "[Remove] your shoes, please.",
+     "tr": "Ayakkabılarını çıkar lütfen."
+    },
+    {
+     "en": "They [removed] the old sign.",
+     "tr": "Eski tabelayı kaldırdılar."
+    }
+   ],
+   "similar": [
+    "lift"
+   ],
+   "wrong": [
+    "ortaya çıkarmak, açıklamak",
+    "güvenmek"
+   ]
+  },
+  {
+   "word": "otherwise",
+   "rank": 1056,
+   "pos": "adv",
+   "tr": "yoksa, aksi hâlde",
+   "note": "\"Yoksa\" anlamında cümle başında durur: Hurry, otherwise...",
+   "examples": [
+    {
+     "en": "Hurry up, [otherwise] we'll be late.",
+     "tr": "Acele et, yoksa geç kalacağız."
+    },
+    {
+     "en": "Write it down, [otherwise] you'll forget.",
+     "tr": "Bir yere yaz, yoksa unutursun."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "tamamen",
+    "sonunda, eninde sonunda"
+   ]
+  },
+  {
+   "word": "trust",
+   "rank": 1075,
+   "pos": "v",
+   "tr": "güvenmek",
+   "note": "Doğrudan alır: I trust you. (\"trust to you\" denmez)",
+   "examples": [
+    {
+     "en": "You can [trust] me.",
+     "tr": "Bana güvenebilirsin."
+    },
+    {
+     "en": "I don't [trust] that website.",
+     "tr": "O siteye güvenmiyorum."
+    }
+   ],
+   "similar": [
+    "belief",
+    "confidence",
+    "rely"
+   ],
+   "wrong": [
+    "ortaya çıkarmak, açıklamak",
+    "uyarmak"
+   ]
+  },
+  {
+   "word": "fair",
+   "rank": 1080,
+   "pos": "adj",
+   "tr": "adil",
+   "note": "It's not fair! \"Haksızlık bu!\" Panayır anlamı da vardır.",
+   "examples": [
+    {
+     "en": "That's not [fair]!",
+     "tr": "Bu adil değil!"
+    },
+    {
+     "en": "The teacher was always [fair].",
+     "tr": "Öğretmen her zaman adildi."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gerekli",
+    "farkında"
+   ]
+  },
+  {
+   "word": "observe",
+   "rank": 1098,
+   "pos": "v",
+   "tr": "gözlemlemek",
+   "note": "watch'tan farkı: dikkatle, inceleyerek izlemek.",
+   "examples": [
+    {
+     "en": "We [observed] the stars.",
+     "tr": "Yıldızları gözlemledik."
+    },
+    {
+     "en": "She likes to [observe] people.",
+     "tr": "İnsanları gözlemlemeyi sever."
+    }
+   ],
+   "similar": [
+    "explore",
+    "notice",
+    "recognize",
+    "review"
+   ],
+   "wrong": [
+    "ortaya çıkarmak, açıklamak",
+    "sağlamak, garantiye almak"
+   ]
+  },
+  {
+   "word": "truth",
+   "rank": 1102,
+   "pos": "n",
+   "tr": "gerçek",
+   "note": "the ile kullanılır: Tell the truth. (\"say the truth\" değil)",
+   "examples": [
+    {
+     "en": "Tell me the [truth].",
+     "tr": "Bana gerçeği söyle."
+    },
+    {
+     "en": "Nobody knows the [truth].",
+     "tr": "Gerçeği kimse bilmiyor."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sonuç",
+    "komşu"
+   ]
+  },
+  {
+   "word": "display",
+   "rank": 1109,
+   "pos": "v",
+   "tr": "sergilemek, göstermek",
+   "note": "on display: sergide.",
+   "examples": [
+    {
+     "en": "The shop [displays] new toys.",
+     "tr": "Dükkân yeni oyuncakları sergiliyor."
+    },
+    {
+     "en": "The screen [displays] the time.",
+     "tr": "Ekran saati gösteriyor."
+    }
+   ],
+   "pair": {
+    "en": "The paintings are [on] display.",
+    "tr": "Tablolar sergide."
+   },
+   "similar": [
+    "demonstrate",
+    "expose",
+    "indicate",
+    "reveal"
+   ],
+   "wrong": [
+    "itiraf etmek, kabul etmek",
+    "kaldırmak"
+   ]
+  },
+  {
+   "word": "slightly",
+   "rank": 1112,
+   "pos": "adv",
+   "tr": "biraz, hafifçe",
+   "note": "a little ile aynı işi görür, biraz daha yazı dilidir.",
+   "examples": [
+    {
+     "en": "I feel [slightly] better.",
+     "tr": "Biraz daha iyi hissediyorum."
+    },
+    {
+     "en": "The door was [slightly] open.",
+     "tr": "Kapı hafifçe açıktı."
+    }
+   ],
+   "similar": [
+    "completely",
+    "extremely",
+    "nearly",
+    "pretty"
+   ],
+   "wrong": [
+    "temelde, aslında",
+    "aniden"
+   ]
+  },
+  {
+   "word": "apart",
+   "rank": 1121,
+   "pos": "adv",
+   "tr": "ayrı, uzakta",
+   "note": "apart from: -den başka, dışında.",
+   "examples": [
+    {
+     "en": "They live far [apart].",
+     "tr": "Birbirlerinden uzakta yaşıyorlar."
+    },
+    {
+     "en": "The houses are ten metres [apart].",
+     "tr": "Evlerin arasında on metre var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "şu anda",
+    "ileride, önde"
+   ]
+  },
+  {
+   "word": "reveal",
+   "rank": 1124,
+   "pos": "v",
+   "tr": "ortaya çıkarmak, açıklamak",
+   "note": "Gizli olanı açığa çıkarmak. Yalnız göstermek: show.",
+   "examples": [
+    {
+     "en": "He [revealed] the secret.",
+     "tr": "Sırrı açıkladı."
+    },
+    {
+     "en": "The report [revealed] many mistakes.",
+     "tr": "Rapor birçok hatayı ortaya çıkardı."
+    }
+   ],
+   "similar": [
+    "demonstrate",
+    "display",
+    "expose",
+    "indicate"
+   ],
+   "wrong": [
+    "başa çıkmak, halletmek",
+    "çıkarmak, kaldırmak"
+   ]
+  },
+  {
+   "word": "decline",
+   "rank": 1129,
+   "pos": "v",
+   "tr": "azalmak; geri çevirmek",
+   "note": "Teklifi kibarca geri çevirmek de decline'dır; refuse daha serttir.",
+   "examples": [
+    {
+     "en": "Sales [declined] last year.",
+     "tr": "Satışlar geçen yıl azaldı."
+    },
+    {
+     "en": "She politely [declined] the offer.",
+     "tr": "Teklifi kibarca geri çevirdi."
+    }
+   ],
+   "similar": [
+    "decrease",
+    "deny",
+    "refuse",
+    "reject"
+   ],
+   "wrong": [
+    "tatmin etmek, memnun etmek",
+    "gözlemlemek"
+   ]
+  },
+  {
+   "word": "launch",
+   "rank": 1131,
+   "pos": "v",
+   "tr": "piyasaya sürmek, başlatmak",
+   "note": "lunch (öğle yemeği) ile karıştırma: lAUnch.",
+   "examples": [
+    {
+     "en": "They [launched] a new phone.",
+     "tr": "Yeni bir telefon piyasaya sürdüler."
+    },
+    {
+     "en": "We will [launch] the project in May.",
+     "tr": "Projeyi mayısta başlatacağız."
+    }
+   ],
+   "similar": [
+    "appoint",
+    "establish",
+    "import",
+    "release",
+    "supply"
+   ],
+   "wrong": [
+    "sağlamak, garantiye almak",
+    "zorlanmak, mücadele etmek"
+   ]
+  },
+  {
+   "word": "warn",
+   "rank": 1132,
+   "pos": "v",
+   "tr": "uyarmak",
+   "note": "warn about ya da warn against: He warned me about the dog.",
+   "examples": [
+    {
+     "en": "I [warned] you!",
+     "tr": "Seni uyarmıştım!"
+    },
+    {
+     "en": "The sign [warns] drivers about ice.",
+     "tr": "Tabela sürücüleri buza karşı uyarıyor."
+    }
+   ],
+   "pair": {
+    "en": "She warned me [about] the dog.",
+    "tr": "Köpek konusunda beni uyardı."
+   },
+   "similar": [],
+   "wrong": [
+    "onaylamak, doğrulamak",
+    "tatmin etmek, memnun etmek"
+   ]
+  },
+  {
+   "word": "favor",
+   "rank": 1134,
+   "pos": "n",
+   "tr": "iyilik",
+   "note": "Do me a favor: \"Bana bir iyilik yap.\" (make değil do)",
+   "examples": [
+    {
+     "en": "Can you do me a [favor]?",
+     "tr": "Bana bir iyilik yapar mısın?"
+    },
+    {
+     "en": "He asked for a small [favor].",
+     "tr": "Küçük bir iyilik istedi."
+    }
+   ],
+   "pair": {
+    "en": "Can you [do] me a favor?",
+    "tr": "Bana bir iyilik yapar mısın?"
+   },
+   "similar": [],
+   "wrong": [
+    "sonuç",
+    "kenar"
+   ]
+  },
+  {
+   "word": "eventually",
+   "rank": 1140,
+   "pos": "adv",
+   "tr": "sonunda, eninde sonunda",
+   "note": "\"Eventüel, belki\" değil: \"sonunda\" demektir.",
+   "examples": [
+    {
+     "en": "[Eventually], he agreed.",
+     "tr": "Sonunda kabul etti."
+    },
+    {
+     "en": "You will [eventually] get used to it.",
+     "tr": "Eninde sonunda buna alışırsın."
+    }
+   ],
+   "similar": [
+    "currently",
+    "immediately",
+    "rapidly",
+    "suddenly"
+   ],
+   "wrong": [
+    "görünüşe göre",
+    "biraz, hafifçe"
+   ]
+  },
+  {
+   "word": "distance",
+   "rank": 1145,
+   "pos": "n",
+   "tr": "mesafe",
+   "note": "in the distance: uzakta.",
+   "examples": [
+    {
+     "en": "The [distance] is about five miles.",
+     "tr": "Mesafe yaklaşık beş mil."
+    },
+    {
+     "en": "Keep a safe [distance] from the fire.",
+     "tr": "Ateşle güvenli bir mesafe bırak."
+    }
+   ],
+   "pair": {
+    "en": "I saw a light [in] the distance.",
+    "tr": "Uzakta bir ışık gördüm."
+   },
+   "similar": [],
+   "wrong": [
+    "kenar",
+    "iş arkadaşı"
+   ]
+  },
+  {
+   "word": "pain",
+   "rank": 1150,
+   "pos": "n",
+   "tr": "ağrı, acı",
+   "note": "I have a pain in my leg. Ağrıyor: It hurts.",
+   "examples": [
+    {
+     "en": "I have a [pain] in my back.",
+     "tr": "Sırtımda bir ağrı var."
+    },
+    {
+     "en": "The [pain] went away slowly.",
+     "tr": "Ağrı yavaşça geçti."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sonuç",
+    "mesafe"
+   ]
+  },
+  {
+   "word": "mistake",
+   "rank": 1152,
+   "pos": "n",
+   "tr": "hata",
+   "note": "make a mistake. (\"do a mistake\" denmez)",
+   "examples": [
+    {
+     "en": "Everyone makes [mistakes].",
+     "tr": "Herkes hata yapar."
+    },
+    {
+     "en": "I took your coat by [mistake].",
+     "tr": "Paltonu yanlışlıkla aldım."
+    }
+   ],
+   "pair": {
+    "en": "You [made] a mistake.",
+    "tr": "Bir hata yaptın."
+   },
+   "similar": [],
+   "wrong": [
+    "gerçek",
+    "kenar"
+   ]
+  },
+  {
+   "word": "ensure",
+   "rank": 1153,
+   "pos": "v",
+   "tr": "sağlamak, garantiye almak",
+   "note": "Garantiye almak ensure; sigortalamak insure.",
+   "examples": [
+    {
+     "en": "Please [ensure] the door is locked.",
+     "tr": "Lütfen kapının kilitli olduğundan emin ol."
+    },
+    {
+     "en": "This rule [ensures] safety.",
+     "tr": "Bu kural güvenliği sağlar."
+    }
+   ],
+   "similar": [
+    "enable",
+    "maintain",
+    "supply"
+   ],
+   "wrong": [
+    "sergilemek, göstermek",
+    "yayılmak"
+   ]
+  },
+  {
+   "word": "satisfy",
+   "rank": 1154,
+   "pos": "v",
+   "tr": "tatmin etmek, memnun etmek",
+   "note": "Memnun: satisfied with. I'm satisfied with it.",
+   "examples": [
+    {
+     "en": "The answer didn't [satisfy] her.",
+     "tr": "Yanıt onu tatmin etmedi."
+    },
+    {
+     "en": "It's hard to [satisfy] everyone.",
+     "tr": "Herkesi memnun etmek zor."
+    }
+   ],
+   "pair": {
+    "en": "I'm satisfied [with] the result.",
+    "tr": "Sonuçtan memnunum."
+   },
+   "similar": [],
+   "wrong": [
+    "zorlanmak, mücadele etmek",
+    "çevrelemek"
+   ]
+  },
+  {
+   "word": "surface",
+   "rank": 1161,
+   "pos": "n",
+   "tr": "yüzey",
+   "note": "İkinci hece \"fıs\" okunur: \"sörfıs\".",
+   "examples": [
+    {
+     "en": "The [surface] of the table is wet.",
+     "tr": "Masanın yüzeyi ıslak."
+    },
+    {
+     "en": "Leaves floated on the [surface].",
+     "tr": "Yapraklar yüzeyde yüzüyordu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "izleyici, dinleyici",
+    "iyilik"
+   ]
+  },
+  {
+   "word": "edge",
+   "rank": 1164,
+   "pos": "n",
+   "tr": "kenar",
+   "note": "Masanın kenarı edge, yolun yanı side, köşe corner.",
+   "examples": [
+    {
+     "en": "Don't stand near the [edge].",
+     "tr": "Kenarın yakınında durma."
+    },
+    {
+     "en": "He sat on the [edge] of the bed.",
+     "tr": "Yatağın kenarına oturdu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sonuç",
+    "iyilik"
+   ]
+  },
+  {
+   "word": "audience",
+   "rank": 1166,
+   "pos": "n",
+   "tr": "izleyici, dinleyici",
+   "note": "Salondaki izleyici. TV izleyicisi: viewers.",
+   "examples": [
+    {
+     "en": "The [audience] laughed loudly.",
+     "tr": "İzleyiciler yüksek sesle güldü."
+    },
+    {
+     "en": "She spoke to a large [audience].",
+     "tr": "Kalabalık bir dinleyici kitlesine konuştu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gerçek",
+    "kalabalık"
+   ]
+  },
+  {
+   "word": "lift",
+   "rank": 1167,
+   "pos": "v",
+   "tr": "kaldırmak",
+   "note": "İngiltere'de lift \"asansör\"dür; Amerika'da elevator.",
+   "examples": [
+    {
+     "en": "Can you [lift] this box?",
+     "tr": "Bu kutuyu kaldırabilir misin?"
+    },
+    {
+     "en": "He [lifted] the child onto his shoulders.",
+     "tr": "Çocuğu omuzlarına kaldırdı."
+    }
+   ],
+   "similar": [
+    "remove"
+   ],
+   "wrong": [
+    "hayatta kalmak",
+    "uyarmak"
+   ]
+  },
+  {
+   "word": "struggle",
+   "rank": 1171,
+   "pos": "v",
+   "tr": "zorlanmak, mücadele etmek",
+   "note": "struggle with: I struggle with spelling.",
+   "examples": [
+    {
+     "en": "I [struggle] with math.",
+     "tr": "Matematikte zorlanıyorum."
+    },
+    {
+     "en": "They [struggled] to pay the rent.",
+     "tr": "Kirayı ödemekte zorlandılar."
+    }
+   ],
+   "pair": {
+    "en": "He struggles [with] spelling.",
+    "tr": "Yazımda zorlanıyor."
+   },
+   "similar": [
+    "complain",
+    "suffer",
+    "worry"
+   ],
+   "wrong": [
+    "çözmek",
+    "kaldırmak"
+   ]
+  },
+  {
+   "word": "surround",
+   "rank": 1174,
+   "pos": "v",
+   "tr": "çevrelemek",
+   "note": "surrounded by: surrounded by trees.",
+   "examples": [
+    {
+     "en": "Trees [surround] the house.",
+     "tr": "Ağaçlar evi çevreliyor."
+    },
+    {
+     "en": "The police [surrounded] the building.",
+     "tr": "Polis binayı kuşattı."
+    }
+   ],
+   "pair": {
+    "en": "The house is surrounded [by] trees.",
+    "tr": "Ev ağaçlarla çevrili."
+   },
+   "similar": [],
+   "wrong": [
+    "hayatta kalmak",
+    "çözmek"
+   ]
+  },
+  {
+   "word": "annual",
+   "rank": 1177,
+   "pos": "adj",
+   "tr": "yıllık",
+   "note": "Yılda bir olan. Zarfı annually.",
+   "examples": [
+    {
+     "en": "This is our [annual] meeting.",
+     "tr": "Bu bizim yıllık toplantımız."
+    },
+    {
+     "en": "The [annual] fee is low.",
+     "tr": "Yıllık ücret düşük."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "adil",
+    "parlak"
+   ]
+  },
+  {
+   "word": "entire",
+   "rank": 1185,
+   "pos": "adj",
+   "tr": "bütün, tüm",
+   "note": "the entire day = the whole day.",
+   "examples": [
+    {
+     "en": "I slept the [entire] day.",
+     "tr": "Bütün gün uyudum."
+    },
+    {
+     "en": "The [entire] team was sick.",
+     "tr": "Takımın tamamı hastaydı."
+    }
+   ],
+   "similar": [
+    "enormous",
+    "plenty",
+    "vast"
+   ],
+   "wrong": [
+    "tanıdık",
+    "önceki"
+   ]
+  },
+  {
+   "word": "crowd",
+   "rank": 1187,
+   "pos": "n",
+   "tr": "kalabalık",
+   "note": "Kalabalık (sıfat) crowded: The bus is crowded.",
+   "examples": [
+    {
+     "en": "I lost him in the [crowd].",
+     "tr": "Onu kalabalıkta kaybettim."
+    },
+    {
+     "en": "A [crowd] gathered outside.",
+     "tr": "Dışarıda bir kalabalık toplandı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gerçek",
+    "dip, alt"
+   ]
+  },
+  {
+   "word": "spread",
+   "rank": 1197,
+   "pos": "v",
+   "tr": "yayılmak",
+   "note": "Geçmişi de spread. Ekmeğe sürmek de spread'dir.",
+   "examples": [
+    {
+     "en": "The news [spread] quickly.",
+     "tr": "Haber hızla yayıldı."
+    },
+    {
+     "en": "The fire is [spreading].",
+     "tr": "Yangın yayılıyor."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "reddetmek",
+    "tatmin etmek, memnun etmek"
+   ]
+  },
+  {
+   "word": "confirm",
+   "rank": 1206,
+   "pos": "v",
+   "tr": "onaylamak, doğrulamak",
+   "note": "Birlikte: confirm a reservation.",
+   "examples": [
+    {
+     "en": "Please [confirm] your address.",
+     "tr": "Lütfen adresinizi onaylayın."
+    },
+    {
+     "en": "The test [confirmed] the result.",
+     "tr": "Test sonucu doğruladı."
+    }
+   ],
+   "similar": [
+    "acknowledge",
+    "admit",
+    "approve",
+    "permit"
+   ],
+   "wrong": [
+    "reddetmek",
+    "tatmin etmek, memnun etmek"
+   ]
+  },
+  {
+   "word": "refuse",
+   "rank": 1209,
+   "pos": "v",
+   "tr": "reddetmek",
+   "note": "refuse to do: He refused to go. Kişiyi, öneriyi geri çevirmek: reject.",
+   "examples": [
+    {
+     "en": "He [refused] to help.",
+     "tr": "Yardım etmeyi reddetti."
+    },
+    {
+     "en": "I can't [refuse] such an offer.",
+     "tr": "Böyle bir teklifi reddedemem."
+    }
+   ],
+   "pair": {
+    "en": "She refused [to] answer.",
+    "tr": "Yanıtlamayı reddetti."
+   },
+   "similar": [
+    "decline",
+    "deny",
+    "reject"
+   ],
+   "wrong": [
+    "katkıda bulunmak",
+    "hayatta kalmak"
+   ]
+  },
+  {
+   "word": "survive",
+   "rank": 1218,
+   "pos": "v",
+   "tr": "hayatta kalmak",
+   "note": "Doğrudan alır: survive an accident. (\"survive from\" denmez)",
+   "examples": [
+    {
+     "en": "Only two people [survived].",
+     "tr": "Yalnızca iki kişi hayatta kaldı."
+    },
+    {
+     "en": "Plants can't [survive] without water.",
+     "tr": "Bitkiler susuz yaşayamaz."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "onaylamak, doğrulamak",
+    "zorlanmak, mücadele etmek"
+   ]
+  },
+  {
+   "word": "solve",
+   "rank": 1221,
+   "pos": "v",
+   "tr": "çözmek",
+   "note": "solve a problem, ama answer a question.",
+   "examples": [
+    {
+     "en": "We [solved] the puzzle.",
+     "tr": "Bulmacayı çözdük."
+    },
+    {
+     "en": "Money won't [solve] everything.",
+     "tr": "Para her şeyi çözmez."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "benimsemek; evlat edinmek",
+    "hayatta kalmak"
+   ]
+  },
+  {
+   "word": "neighbor",
+   "rank": 1222,
+   "pos": "n",
+   "tr": "komşu",
+   "note": "gh okunmaz: \"neybır\". İngiliz yazımı neighbour.",
+   "examples": [
+    {
+     "en": "My [neighbor] has two dogs.",
+     "tr": "Komşumun iki köpeği var."
+    },
+    {
+     "en": "The [neighbors] complained about the noise.",
+     "tr": "Komşular gürültüden şikâyet etti."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sonuç",
+    "izleyici, dinleyici"
+   ]
+  },
+  {
+   "word": "improvement",
+   "rank": 1226,
+   "pos": "n",
+   "tr": "gelişme, iyileşme",
+   "note": "improvement in: an improvement in sales.",
+   "examples": [
+    {
+     "en": "I can see a big [improvement].",
+     "tr": "Büyük bir gelişme görüyorum."
+    },
+    {
+     "en": "There is still room for [improvement].",
+     "tr": "Hâlâ geliştirilecek yanlar var."
+    }
+   ],
+   "pair": {
+    "en": "There's an improvement [in] your writing.",
+    "tr": "Yazında bir gelişme var."
+   },
+   "similar": [],
+   "wrong": [
+    "dip, alt",
+    "sonuç"
+   ]
+  },
+  {
+   "word": "consequence",
+   "rank": 1228,
+   "pos": "n",
+   "tr": "sonuç",
+   "note": "Çoğu kez olumsuz sonuç. Nötr sonuç: result.",
+   "examples": [
+    {
+     "en": "Every choice has [consequences].",
+     "tr": "Her seçimin sonuçları vardır."
+    },
+    {
+     "en": "He lost his job as a [consequence].",
+     "tr": "Bunun sonucunda işini kaybetti."
+    }
+   ],
+   "similar": [
+    "conclusion",
+    "threat"
+   ],
+   "wrong": [
+    "iş arkadaşı",
+    "hata"
+   ]
+  },
+  {
+   "word": "contribute",
+   "rank": 1238,
+   "pos": "v",
+   "tr": "katkıda bulunmak",
+   "note": "contribute to: contribute to the project.",
+   "examples": [
+    {
+     "en": "Everyone [contributed] to the project.",
+     "tr": "Herkes projeye katkıda bulundu."
+    },
+    {
+     "en": "Stress can [contribute] to illness.",
+     "tr": "Stres hastalığa katkıda bulunabilir."
+    }
+   ],
+   "pair": {
+    "en": "Everyone contributed [to] the meal.",
+    "tr": "Yemeğe herkes katkıda bulundu."
+   },
+   "similar": [],
+   "wrong": [
+    "göstermek",
+    "onaylamak, doğrulamak"
+   ]
+  },
+  {
+   "word": "bottom",
+   "rank": 1242,
+   "pos": "n",
+   "tr": "dip, alt",
+   "note": "at the bottom of: sayfanın, çantanın dibinde.",
+   "examples": [
+    {
+     "en": "The keys are at the [bottom] of my bag.",
+     "tr": "Anahtarlar çantamın dibinde."
+    },
+    {
+     "en": "Sign at the [bottom] of the page.",
+     "tr": "Sayfanın altını imzala."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gecikme",
+    "güvenlik"
+   ]
+  },
+  {
+   "word": "adopt",
+   "rank": 1243,
+   "pos": "v",
+   "tr": "benimsemek; evlat edinmek",
+   "note": "adapt (uyarlamak) ile karıştırma.",
+   "examples": [
+    {
+     "en": "They [adopted] a new system.",
+     "tr": "Yeni bir sistem benimsediler."
+    },
+    {
+     "en": "She [adopted] a little girl.",
+     "tr": "Küçük bir kızı evlat edindi."
+    }
+   ],
+   "similar": [
+    "acquire"
+   ],
+   "wrong": [
+    "birleştirmek",
+    "saklamak, saklanmak"
+   ]
+  },
+  {
+   "word": "combine",
+   "rank": 1244,
+   "pos": "v",
+   "tr": "birleştirmek",
+   "note": "combine A with B.",
+   "examples": [
+    {
+     "en": "[Combine] the eggs and the sugar.",
+     "tr": "Yumurtayla şekeri karıştır."
+    },
+    {
+     "en": "She [combines] work and travel.",
+     "tr": "İşle seyahati birleştiriyor."
+    }
+   ],
+   "pair": {
+    "en": "Combine the flour [with] the eggs.",
+    "tr": "Unu yumurtayla karıştır."
+   },
+   "similar": [
+    "attach",
+    "gather"
+   ],
+   "wrong": [
+    "reddetmek",
+    "değerini bilmek, minnettar olmak"
+   ]
+  },
+  {
+   "word": "waste",
+   "rank": 1246,
+   "pos": "v",
+   "tr": "boşa harcamak",
+   "note": "a waste of time: zaman kaybı.",
+   "examples": [
+    {
+     "en": "Don't [waste] water.",
+     "tr": "Suyu boşa harcama."
+    },
+    {
+     "en": "I [wasted] my whole morning.",
+     "tr": "Bütün sabahımı boşa harcadım."
+    }
+   ],
+   "pair": {
+    "en": "That was a waste [of] time.",
+    "tr": "Bu zaman kaybıydı."
+   },
+   "similar": [],
+   "wrong": [
+    "toplamak, toplanmak",
+    "düzenlemek, ayarlamak"
+   ]
+  },
+  {
+   "word": "hide",
+   "rank": 1247,
+   "pos": "v",
+   "tr": "saklamak, saklanmak",
+   "note": "hid, hidden. Saklanmak için ayrıca \"myself\" gerekmez.",
+   "examples": [
+    {
+     "en": "Where did you [hide] the present?",
+     "tr": "Hediyeyi nereye sakladın?"
+    },
+    {
+     "en": "The cat likes to [hide] under the bed.",
+     "tr": "Kedi yatağın altına saklanmayı sever."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "onaylamak, doğrulamak",
+    "boşa harcamak"
+   ]
+  },
+  {
+   "word": "colleague",
+   "rank": 1251,
+   "pos": "n",
+   "tr": "iş arkadaşı",
+   "note": "İş arkadaşı. Okul arkadaşı: classmate.",
+   "examples": [
+    {
+     "en": "She is a [colleague] of mine.",
+     "tr": "O benim iş arkadaşım."
+    },
+    {
+     "en": "I had lunch with my [colleagues].",
+     "tr": "İş arkadaşlarımla öğle yemeği yedim."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kenar",
+    "güç"
+   ]
+  },
+  {
+   "word": "equal",
+   "rank": 1254,
+   "pos": "adj",
+   "tr": "eşit",
+   "note": "equal to: Two plus two is equal to four.",
+   "examples": [
+    {
+     "en": "Cut it into two [equal] parts.",
+     "tr": "Onu iki eşit parçaya böl."
+    },
+    {
+     "en": "All people are [equal].",
+     "tr": "Bütün insanlar eşittir."
+    }
+   ],
+   "pair": {
+    "en": "Two plus two is equal [to] four.",
+    "tr": "İki artı iki dörde eşittir."
+   },
+   "similar": [],
+   "wrong": [
+    "parlak",
+    "tanıdık"
+   ]
+  },
+  {
+   "word": "extremely",
+   "rank": 1257,
+   "pos": "adv",
+   "tr": "son derece",
+   "note": "very'den güçlü: extremely tired.",
+   "examples": [
+    {
+     "en": "It was [extremely] cold.",
+     "tr": "Hava son derece soğuktu."
+    },
+    {
+     "en": "She is [extremely] careful.",
+     "tr": "Son derece dikkatlidir."
+    }
+   ],
+   "similar": [
+    "completely",
+    "nearly",
+    "pretty",
+    "slightly"
+   ],
+   "wrong": [
+    "yoksa, aksi hâlde",
+    "sonunda, eninde sonunda"
+   ]
+  },
+  {
+   "word": "strength",
+   "rank": 1263,
+   "pos": "n",
+   "tr": "güç",
+   "note": "Sıfatı strong. Güçlü yanlar: strengths.",
+   "examples": [
+    {
+     "en": "He doesn't know his own [strength].",
+     "tr": "Kendi gücünü bilmiyor."
+    },
+    {
+     "en": "I have no [strength] left.",
+     "tr": "Hiç gücüm kalmadı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gelişme, iyileşme",
+    "sonuç"
+   ]
+  },
+  {
+   "word": "arrange",
+   "rank": 1266,
+   "pos": "v",
+   "tr": "düzenlemek, ayarlamak",
+   "note": "arrange to meet: buluşma ayarlamak.",
+   "examples": [
+    {
+     "en": "I'll [arrange] a meeting.",
+     "tr": "Bir toplantı ayarlayacağım."
+    },
+    {
+     "en": "She [arranged] the books by color.",
+     "tr": "Kitapları renge göre dizdi."
+    }
+   ],
+   "pair": {
+    "en": "We arranged [to] meet at noon.",
+    "tr": "Öğlen buluşmak üzere sözleştik."
+   },
+   "similar": [],
+   "wrong": [
+    "bölmek",
+    "yerleşmek; çözüme bağlamak"
+   ]
+  },
+  {
+   "word": "unfortunately",
+   "rank": 1269,
+   "pos": "adv",
+   "tr": "ne yazık ki",
+   "note": "Cümle başında virgülle: Unfortunately, ...",
+   "examples": [
+    {
+     "en": "[Unfortunately], we lost.",
+     "tr": "Ne yazık ki kaybettik."
+    },
+    {
+     "en": "The hotel is [unfortunately] full.",
+     "tr": "Otel ne yazık ki dolu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ayrı, uzakta",
+    "belki, muhtemelen"
+   ]
+  },
+  {
+   "word": "brief",
+   "rank": 1270,
+   "pos": "adj",
+   "tr": "kısa",
+   "note": "in brief: kısaca.",
+   "examples": [
+    {
+     "en": "He gave a [brief] speech.",
+     "tr": "Kısa bir konuşma yaptı."
+    },
+    {
+     "en": "Please be [brief].",
+     "tr": "Lütfen kısa kes."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "çok gerekli, temel",
+    "zor, sert"
+   ]
+  },
+  {
+   "word": "demonstrate",
+   "rank": 1272,
+   "pos": "v",
+   "tr": "göstermek",
+   "note": "Uygulayarak göstermek. \"Gösteri yapmak\" da demektir.",
+   "examples": [
+    {
+     "en": "She [demonstrated] how it works.",
+     "tr": "Nasıl çalıştığını gösterdi."
+    },
+    {
+     "en": "The results [demonstrate] our success.",
+     "tr": "Sonuçlar başarımızı gösteriyor."
+    }
+   ],
+   "similar": [
+    "display",
+    "expose",
+    "indicate",
+    "reveal"
+   ],
+   "wrong": [
+    "toplamak, toplanmak",
+    "birleştirmek"
+   ]
+  },
+  {
+   "word": "appreciate",
+   "rank": 1274,
+   "pos": "v",
+   "tr": "değerini bilmek, minnettar olmak",
+   "note": "I'd appreciate it if...: çok kibar bir ricadır.",
+   "examples": [
+    {
+     "en": "I really [appreciate] your help.",
+     "tr": "Yardımın için gerçekten minnettarım."
+    },
+    {
+     "en": "She doesn't [appreciate] good food.",
+     "tr": "İyi yemeğin değerini bilmiyor."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "saklamak, saklanmak",
+    "toplamak, toplanmak"
+   ]
+  },
+  {
+   "word": "apparently",
+   "rank": 1277,
+   "pos": "adv",
+   "tr": "görünüşe göre",
+   "note": "Başkasından duyduğunu aktarırken: \"-miş\".",
+   "examples": [
+    {
+     "en": "[Apparently], he quit his job.",
+     "tr": "Görünüşe göre işi bırakmış."
+    },
+    {
+     "en": "She was [apparently] very upset.",
+     "tr": "Anlaşılan çok üzgünmüş."
+    }
+   ],
+   "similar": [
+    "basically",
+    "indeed",
+    "obviously",
+    "possibly",
+    "surely"
+   ],
+   "wrong": [
+    "bu arada",
+    "tamamen"
+   ]
+  },
+  {
+   "word": "gather",
+   "rank": 1286,
+   "pos": "v",
+   "tr": "toplamak, toplanmak",
+   "note": "İnsan toplanır, bilgi toplanır; pul biriktirmek collect.",
+   "examples": [
+    {
+     "en": "The family [gathered] around the table.",
+     "tr": "Aile masanın etrafında toplandı."
+    },
+    {
+     "en": "We need to [gather] more information.",
+     "tr": "Daha çok bilgi toplamalıyız."
+    }
+   ],
+   "similar": [
+    "attach",
+    "combine"
+   ],
+   "wrong": [
+    "benimsemek; evlat edinmek",
+    "bölmek"
+   ]
+  },
+  {
+   "word": "essential",
+   "rank": 1290,
+   "pos": "adj",
+   "tr": "çok gerekli, temel",
+   "note": "necessary'den güçlü: onsuz olmaz.",
+   "examples": [
+    {
+     "en": "Water is [essential] for life.",
+     "tr": "Su yaşam için gereklidir."
+    },
+    {
+     "en": "Pack only the [essential] items.",
+     "tr": "Yalnız çok gerekli şeyleri al."
+    }
+   ],
+   "similar": [
+    "appropriate",
+    "necessary",
+    "sufficient"
+   ],
+   "wrong": [
+    "eşit",
+    "adil"
+   ]
+  },
+  {
+   "word": "currently",
+   "rank": 1293,
+   "pos": "adv",
+   "tr": "şu anda",
+   "note": "actually (aslında) ile karıştırma: currently \"şu anda\".",
+   "examples": [
+    {
+     "en": "I am [currently] looking for work.",
+     "tr": "Şu anda iş arıyorum."
+    },
+    {
+     "en": "The site is [currently] closed.",
+     "tr": "Site şu anda kapalı."
+    }
+   ],
+   "similar": [
+    "eventually",
+    "previous",
+    "previously",
+    "recent"
+   ],
+   "wrong": [
+    "belki, muhtemelen",
+    "biraz, hafifçe"
+   ]
+  },
+  {
+   "word": "employ",
+   "rank": 1294,
+   "pos": "v",
+   "tr": "işe almak, istihdam etmek",
+   "note": "employer işveren, employee çalışan.",
+   "examples": [
+    {
+     "en": "The factory [employs] 200 people.",
+     "tr": "Fabrika 200 kişi istihdam ediyor."
+    },
+    {
+     "en": "They [employed] a new driver.",
+     "tr": "Yeni bir şoför işe aldılar."
+    }
+   ],
+   "similar": [
+    "hire"
+   ],
+   "wrong": [
+    "toplamak, toplanmak",
+    "genişlemek, büyümek"
+   ]
+  },
+  {
+   "word": "attract",
+   "rank": 1298,
+   "pos": "v",
+   "tr": "çekmek, cezbetmek",
+   "note": "attracted to: birinden hoşlanmak.",
+   "examples": [
+    {
+     "en": "Flowers [attract] bees.",
+     "tr": "Çiçekler arıları çeker."
+    },
+    {
+     "en": "The show [attracted] many visitors.",
+     "tr": "Gösteri çok ziyaretçi çekti."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "bölmek",
+    "olanak sağlamak"
+   ]
+  },
+  {
+   "word": "settle",
+   "rank": 1303,
+   "pos": "v",
+   "tr": "yerleşmek; çözüme bağlamak",
+   "note": "settle down: yerleşik düzene geçmek.",
+   "examples": [
+    {
+     "en": "They [settled] in Canada.",
+     "tr": "Kanada'ya yerleştiler."
+    },
+    {
+     "en": "We [settled] the argument quickly.",
+     "tr": "Tartışmayı çabuk çözdük."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "göstermek",
+    "işe almak, istihdam etmek"
+   ]
+  },
+  {
+   "word": "delay",
+   "rank": 1310,
+   "pos": "n",
+   "tr": "gecikme",
+   "note": "Fiili de delay: The flight was delayed.",
+   "examples": [
+    {
+     "en": "Sorry for the [delay].",
+     "tr": "Gecikme için özür dilerim."
+    },
+    {
+     "en": "There was a two-hour [delay].",
+     "tr": "İki saatlik bir gecikme oldu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "güç",
+    "sigorta"
+   ]
+  },
+  {
+   "word": "safety",
+   "rank": 1311,
+   "pos": "n",
+   "tr": "güvenlik",
+   "note": "safety kazadan korunma, security saldırıdan korunma.",
+   "examples": [
+    {
+     "en": "[Safety] comes first.",
+     "tr": "Önce güvenlik gelir."
+    },
+    {
+     "en": "Wear a helmet for your [safety].",
+     "tr": "Güvenliğin için kask tak."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gecikme",
+    "zıt; karşı"
+   ]
+  },
+  {
+   "word": "insurance",
+   "rank": 1314,
+   "pos": "n",
+   "tr": "sigorta",
+   "note": "Birlikte: health insurance, car insurance.",
+   "examples": [
+    {
+     "en": "Do you have health [insurance]?",
+     "tr": "Sağlık sigortan var mı?"
+    },
+    {
+     "en": "The [insurance] paid for the repairs.",
+     "tr": "Onarımları sigorta karşıladı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kalabalık",
+    "zıt; karşı"
+   ]
+  },
+  {
+   "word": "divide",
+   "rank": 1316,
+   "pos": "v",
+   "tr": "bölmek",
+   "note": "divide into: divide into two parts.",
+   "examples": [
+    {
+     "en": "[Divide] the class into groups.",
+     "tr": "Sınıfı gruplara böl."
+    },
+    {
+     "en": "We [divided] the money equally.",
+     "tr": "Parayı eşit böldük."
+    }
+   ],
+   "pair": {
+    "en": "Divide the cake [into] six pieces.",
+    "tr": "Pastayı altı parçaya böl."
+   },
+   "similar": [],
+   "wrong": [
+    "çekmek, cezbetmek",
+    "ikna etmek"
+   ]
+  },
+  {
+   "word": "length",
+   "rank": 1317,
+   "pos": "n",
+   "tr": "uzunluk",
+   "note": "long > length, strong > strength, wide > width.",
+   "examples": [
+    {
+     "en": "Measure the [length] of the room.",
+     "tr": "Odanın uzunluğunu ölç."
+    },
+    {
+     "en": "The [length] of the film was a problem.",
+     "tr": "Filmin uzunluğu sorundu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "gelişme, iyileşme",
+    "özel gün, vesile"
+   ]
+  },
+  {
+   "word": "expand",
+   "rank": 1321,
+   "pos": "v",
+   "tr": "genişlemek, büyümek",
+   "note": "Yayılıp büyümek expand; süre uzatmak extend.",
+   "examples": [
+    {
+     "en": "The company is [expanding].",
+     "tr": "Şirket büyüyor."
+    },
+    {
+     "en": "Metal [expands] when it gets hot.",
+     "tr": "Metal ısınınca genleşir."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "işe almak, istihdam etmek",
+    "bölmek"
+   ]
+  },
+  {
+   "word": "commit",
+   "rank": 1322,
+   "pos": "v",
+   "tr": "(suç) işlemek; adamak",
+   "note": "commit a crime: \"make\" ya da \"do\" kullanılmaz. Çift t: committed.",
+   "examples": [
+    {
+     "en": "He [committed] a crime.",
+     "tr": "Bir suç işledi."
+    },
+    {
+     "en": "She [committed] herself to her work.",
+     "tr": "Kendini işine adadı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "genişlemek, büyümek",
+    "ikna etmek"
+   ]
+  },
+  {
+   "word": "award",
+   "rank": 1341,
+   "pos": "n",
+   "tr": "ödül",
+   "note": "award başarıya verilir; reward iyiliğe karşılıktır.",
+   "examples": [
+    {
+     "en": "She won an [award] for her book.",
+     "tr": "Kitabıyla ödül kazandı."
+    },
+    {
+     "en": "The [award] goes to our team.",
+     "tr": "Ödül takımımıza gidiyor."
+    }
+   ],
+   "similar": [
+    "reward"
+   ],
+   "wrong": [
+    "zıt; karşı",
+    "sigorta"
+   ]
+  },
+  {
+   "word": "possibly",
+   "rank": 1347,
+   "pos": "adv",
+   "tr": "belki, muhtemelen",
+   "note": "probably daha olası, possibly daha belirsiz.",
+   "examples": [
+    {
+     "en": "This is [possibly] the best answer.",
+     "tr": "Bu belki de en iyi yanıt."
+    },
+    {
+     "en": "He could [possibly] be late.",
+     "tr": "Gecikebilir."
+    }
+   ],
+   "similar": [
+    "apparently",
+    "basically",
+    "indeed",
+    "obviously",
+    "surely"
+   ],
+   "wrong": [
+    "bu arada",
+    "ileride, önde"
+   ]
+  },
+  {
+   "word": "threat",
+   "rank": 1348,
+   "pos": "n",
+   "tr": "tehdit",
+   "note": "Fiili threaten. İsim: a threat to health.",
+   "examples": [
+    {
+     "en": "Pollution is a [threat] to health.",
+     "tr": "Kirlilik sağlık için bir tehdittir."
+    },
+    {
+     "en": "He ignored their [threats].",
+     "tr": "Tehditlerine aldırmadı."
+    }
+   ],
+   "pair": {
+    "en": "Smoking is a threat [to] your health.",
+    "tr": "Sigara sağlığın için tehdittir."
+   },
+   "similar": [
+    "conclusion",
+    "consequence"
+   ],
+   "wrong": [
+    "inanç",
+    "özel gün, vesile"
+   ]
+  },
+  {
+   "word": "enable",
+   "rank": 1352,
+   "pos": "v",
+   "tr": "olanak sağlamak",
+   "note": "enable someone to do: It enables you to work faster.",
+   "examples": [
+    {
+     "en": "This app [enables] you to edit photos.",
+     "tr": "Bu uygulama fotoğraf düzenlemeni sağlar."
+    },
+    {
+     "en": "The loan [enabled] us to buy a house.",
+     "tr": "Kredi ev almamızı sağladı."
+    }
+   ],
+   "pair": {
+    "en": "The bridge enables us [to] cross.",
+    "tr": "Köprü karşıya geçmemizi sağlar."
+   },
+   "similar": [
+    "ensure",
+    "maintain"
+   ],
+   "wrong": [
+    "işe almak, istihdam etmek",
+    "değişmek, farklılık göstermek"
+   ]
+  },
+  {
+   "word": "convince",
+   "rank": 1358,
+   "pos": "v",
+   "tr": "ikna etmek",
+   "note": "convince someone to do / of something.",
+   "examples": [
+    {
+     "en": "You [convinced] me.",
+     "tr": "Beni ikna ettin."
+    },
+    {
+     "en": "I [convinced] her to stay.",
+     "tr": "Onu kalmaya ikna ettim."
+    }
+   ],
+   "pair": {
+    "en": "I convinced him [to] stay.",
+    "tr": "Onu kalmaya ikna ettim."
+   },
+   "similar": [
+    "encourage",
+    "persuade"
+   ],
+   "wrong": [
+    "çekmek, cezbetmek",
+    "incitmek, acımak"
+   ]
+  },
+  {
+   "word": "vary",
+   "rank": 1359,
+   "pos": "v",
+   "tr": "değişmek, farklılık göstermek",
+   "note": "very ile okunuşu yakındır. Sıfatı various.",
+   "examples": [
+    {
+     "en": "Prices [vary] from shop to shop.",
+     "tr": "Fiyatlar dükkândan dükkâna değişir."
+    },
+    {
+     "en": "The weather [varies] a lot here.",
+     "tr": "Burada hava çok değişir."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ait olmak",
+    "hatırlamak"
+   ]
+  },
+  {
+   "word": "opposite",
+   "rank": 1373,
+   "pos": "n",
+   "tr": "zıt; karşı",
+   "note": "the opposite of: Hot is the opposite of cold.",
+   "examples": [
+    {
+     "en": "Hot is the [opposite] of cold.",
+     "tr": "Sıcak, soğuğun zıddıdır."
+    },
+    {
+     "en": "He ran in the [opposite] direction.",
+     "tr": "Ters yöne koştu."
+    }
+   ],
+   "pair": {
+    "en": "Hot is the opposite [of] cold.",
+    "tr": "Sıcak, soğuğun zıddıdır."
+   },
+   "similar": [],
+   "wrong": [
+    "gecikme",
+    "güven, özgüven"
+   ]
+  },
+  {
+   "word": "hate",
+   "rank": 1380,
+   "pos": "v",
+   "tr": "nefret etmek",
+   "note": "Ardından -ing gelir: I hate waiting.",
+   "examples": [
+    {
+     "en": "I [hate] waiting in line.",
+     "tr": "Sırada beklemekten nefret ederim."
+    },
+    {
+     "en": "She [hated] her first job.",
+     "tr": "İlk işinden nefret ediyordu."
+    }
+   ],
+   "pair": {
+    "en": "I hate [waiting] in line.",
+    "tr": "Sırada beklemekten nefret ederim.",
+    "hint": "wait"
+   },
+   "similar": [],
+   "wrong": [
+    "hatırlamak",
+    "azalmak"
+   ]
+  },
+  {
+   "word": "recall",
+   "rank": 1388,
+   "pos": "v",
+   "tr": "hatırlamak",
+   "note": "remember'dan resmîdir; bilerek akla getirmek.",
+   "examples": [
+    {
+     "en": "I can't [recall] his name.",
+     "tr": "Adını hatırlayamıyorum."
+    },
+    {
+     "en": "She [recalled] every detail.",
+     "tr": "Her ayrıntıyı hatırladı."
+    }
+   ],
+   "similar": [
+    "recognize",
+    "remind"
+   ],
+   "wrong": [
+    "incitmek, acımak",
+    "azalmak"
+   ]
+  },
+  {
+   "word": "belong",
+   "rank": 1412,
+   "pos": "v",
+   "tr": "ait olmak",
+   "note": "belong to; -ing almaz: It belongs to me.",
+   "examples": [
+    {
+     "en": "This bag [belongs] to me.",
+     "tr": "Bu çanta bana ait."
+    },
+    {
+     "en": "Lions don't [belong] in cages.",
+     "tr": "Aslanların yeri kafes değildir."
+    }
+   ],
+   "pair": {
+    "en": "This coat belongs [to] me.",
+    "tr": "Bu palto bana ait."
+   },
+   "similar": [],
+   "wrong": [
+    "değişmek, farklılık göstermek",
+    "hatırlamak"
+   ]
+  },
+  {
+   "word": "decrease",
+   "rank": 1420,
+   "pos": "v",
+   "tr": "azalmak",
+   "note": "Karşıtı increase.",
+   "examples": [
+    {
+     "en": "The population is [decreasing].",
+     "tr": "Nüfus azalıyor."
+    },
+    {
+     "en": "The pain [decreased] after an hour.",
+     "tr": "Ağrı bir saat sonra azaldı."
+    }
+   ],
+   "similar": [
+    "decline"
+   ],
+   "wrong": [
+    "değişmek, farklılık göstermek",
+    "ait olmak"
+   ]
+  },
+  {
+   "word": "hurt",
+   "rank": 1421,
+   "pos": "v",
+   "tr": "incitmek, acımak",
+   "note": "Üç hâli de hurt. My head hurts: başım ağrıyor.",
+   "examples": [
+    {
+     "en": "My feet [hurt].",
+     "tr": "Ayaklarım acıyor."
+    },
+    {
+     "en": "I didn't mean to [hurt] you.",
+     "tr": "Seni incitmek istemedim."
+    }
+   ],
+   "similar": [
+    "scare",
+    "threaten"
+   ],
+   "wrong": [
+    "nefret etmek",
+    "yok etmek"
+   ]
+  },
+  {
+   "word": "deny",
+   "rank": 1429,
+   "pos": "v",
+   "tr": "inkâr etmek",
+   "note": "Ardından -ing: He denied stealing it.",
+   "examples": [
+    {
+     "en": "He [denied] everything.",
+     "tr": "Her şeyi inkâr etti."
+    },
+    {
+     "en": "You can't [deny] the facts.",
+     "tr": "Gerçekleri inkâr edemezsin."
+    }
+   ],
+   "pair": {
+    "en": "He denied [taking] the money.",
+    "tr": "Parayı aldığını inkâr etti.",
+    "hint": "take"
+   },
+   "similar": [
+    "decline",
+    "refuse",
+    "reject"
+   ],
+   "wrong": [
+    "ait olmak",
+    "incitmek, acımak"
+   ]
+  },
+  {
+   "word": "quote",
+   "rank": 1433,
+   "pos": "v",
+   "tr": "alıntılamak",
+   "note": "İsim olarak: alıntı, bir de fiyat teklifi.",
+   "examples": [
+    {
+     "en": "She [quoted] a line from the poem.",
+     "tr": "Şiirden bir dize alıntıladı."
+    },
+    {
+     "en": "Don't [quote] me on that.",
+     "tr": "Bunu benden alıntılama."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kaçmak",
+    "nefret etmek"
+   ]
+  },
+  {
+   "word": "climb",
+   "rank": 1434,
+   "pos": "v",
+   "tr": "tırmanmak",
+   "note": "b okunmaz: \"klaym\".",
+   "examples": [
+    {
+     "en": "We [climbed] the hill.",
+     "tr": "Tepeye tırmandık."
+    },
+    {
+     "en": "Cats love to [climb] trees.",
+     "tr": "Kediler ağaca tırmanmayı sever."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "azalmak",
+    "ait olmak"
+   ]
+  },
+  {
+   "word": "basically",
+   "rank": 1435,
+   "pos": "adv",
+   "tr": "temelde, aslında",
+   "note": "Konuşurken özetlemek için: \"yani kısaca\".",
+   "examples": [
+    {
+     "en": "It's [basically] the same thing.",
+     "tr": "Temelde aynı şey."
+    },
+    {
+     "en": "[Basically], we need more money.",
+     "tr": "Aslında daha çok paraya ihtiyacımız var."
+    }
+   ],
+   "similar": [
+    "apparently",
+    "indeed",
+    "obviously",
+    "possibly",
+    "surely"
+   ],
+   "wrong": [
+    "biraz, hafifçe",
+    "ne yazık ki"
+   ]
+  },
+  {
+   "word": "occasion",
+   "rank": 1444,
+   "pos": "n",
+   "tr": "özel gün, vesile",
+   "note": "Bir c değil iki c, tek s: oCCaSion.",
+   "examples": [
+    {
+     "en": "She wore it on a special [occasion].",
+     "tr": "Onu özel bir günde giydi."
+    },
+    {
+     "en": "We met on several [occasions].",
+     "tr": "Birkaç kez karşılaştık."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "zıt; karşı",
+    "bol, çok"
+   ]
+  },
+  {
+   "word": "familiar",
+   "rank": 1445,
+   "pos": "adj",
+   "tr": "tanıdık",
+   "note": "familiar with: I'm familiar with it. (bilirim)",
+   "examples": [
+    {
+     "en": "Your face looks [familiar].",
+     "tr": "Yüzün tanıdık geliyor."
+    },
+    {
+     "en": "I'm not [familiar] with this area.",
+     "tr": "Bu bölgeyi pek bilmiyorum."
+    }
+   ],
+   "pair": {
+    "en": "I'm familiar [with] this program.",
+    "tr": "Bu programı bilirim."
+   },
+   "similar": [],
+   "wrong": [
+    "minicik",
+    "zayıf, güçsüz"
+   ]
+  },
+  {
+   "word": "ignore",
+   "rank": 1446,
+   "pos": "v",
+   "tr": "görmezden gelmek",
+   "note": "\"İhmal etmek\" neglect'tir; ignore bilerek aldırmamak.",
+   "examples": [
+    {
+     "en": "Don't [ignore] my messages.",
+     "tr": "Mesajlarımı görmezden gelme."
+    },
+    {
+     "en": "He [ignored] the red light.",
+     "tr": "Kırmızı ışığa aldırmadı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ait olmak",
+    "parası yetmek"
+   ]
+  },
+  {
+   "word": "destroy",
+   "rank": 1447,
+   "pos": "v",
+   "tr": "yok etmek",
+   "note": "damage hasar verir, destroy tümüyle yok eder.",
+   "examples": [
+    {
+     "en": "The fire [destroyed] the house.",
+     "tr": "Yangın evi yok etti."
+    },
+    {
+     "en": "War [destroys] lives.",
+     "tr": "Savaş hayatları yok eder."
+    }
+   ],
+   "similar": [
+    "damage",
+    "fault",
+    "injury",
+    "loss"
+   ],
+   "wrong": [
+    "parası yetmek",
+    "hatırlatmak"
+   ]
+  },
+  {
+   "word": "belief",
+   "rank": 1456,
+   "pos": "n",
+   "tr": "inanç",
+   "note": "Fiili believe. Çoğulu beliefs.",
+   "examples": [
+    {
+     "en": "It's a common [belief].",
+     "tr": "Bu yaygın bir inanç."
+    },
+    {
+     "en": "He acted against his [beliefs].",
+     "tr": "İnançlarına aykırı davrandı."
+    }
+   ],
+   "similar": [
+    "confidence",
+    "rely",
+    "trust"
+   ],
+   "wrong": [
+    "beklenti",
+    "güvenlik"
+   ]
+  },
+  {
+   "word": "remind",
+   "rank": 1459,
+   "pos": "v",
+   "tr": "hatırlatmak",
+   "note": "Birine hatırlatmak remind; kendisi hatırlamak remember.",
+   "examples": [
+    {
+     "en": "[Remind] me to call her.",
+     "tr": "Onu aramamı hatırlat."
+    },
+    {
+     "en": "You [remind] me of my sister.",
+     "tr": "Bana kız kardeşimi hatırlatıyorsun."
+    }
+   ],
+   "pair": {
+    "en": "Remind me [to] buy milk.",
+    "tr": "Bana süt almayı hatırlat."
+   },
+   "similar": [
+    "recall",
+    "recognize"
+   ],
+   "wrong": [
+    "kaçmak",
+    "sallamak, titremek"
+   ]
+  },
+  {
+   "word": "acquire",
+   "rank": 1464,
+   "pos": "v",
+   "tr": "edinmek",
+   "note": "Beceri, dil, şirket edinmek. Günlük: get.",
+   "examples": [
+    {
+     "en": "She [acquired] new skills.",
+     "tr": "Yeni beceriler edindi."
+    },
+    {
+     "en": "Children [acquire] language quickly.",
+     "tr": "Çocuklar dili çabuk edinir."
+    }
+   ],
+   "similar": [
+    "achieve",
+    "adopt",
+    "earn",
+    "gain",
+    "overcome",
+    "succeed"
+   ],
+   "wrong": [
+    "alıntılamak",
+    "parası yetmek"
+   ]
+  },
+  {
+   "word": "tough",
+   "rank": 1469,
+   "pos": "adj",
+   "tr": "zor, sert",
+   "note": "\"taf\" okunur: gh burada f'dir.",
+   "examples": [
+    {
+     "en": "It was a [tough] decision.",
+     "tr": "Zor bir karardı."
+    },
+    {
+     "en": "The meat is too [tough].",
+     "tr": "Et çok sert."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kısa",
+    "çok gerekli, temel"
+   ]
+  },
+  {
+   "word": "border",
+   "rank": 1473,
+   "pos": "n",
+   "tr": "sınır",
+   "note": "Ülke sınırı border; hız sınırı limit.",
+   "examples": [
+    {
+     "en": "We crossed the [border] at night.",
+     "tr": "Sınırı gece geçtik."
+    },
+    {
+     "en": "The town is near the [border].",
+     "tr": "Kasaba sınıra yakın."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "zıt; karşı",
+    "tehdit"
+   ]
+  },
+  {
+   "word": "shake",
+   "rank": 1474,
+   "pos": "v",
+   "tr": "sallamak, titremek",
+   "note": "shook, shaken. El sıkışmak: shake hands.",
+   "examples": [
+    {
+     "en": "[Shake] the bottle first.",
+     "tr": "Önce şişeyi salla."
+    },
+    {
+     "en": "His hands were [shaking].",
+     "tr": "Elleri titriyordu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "hatırlatmak",
+    "keşfetmek"
+   ]
+  },
+  {
+   "word": "escape",
+   "rank": 1482,
+   "pos": "v",
+   "tr": "kaçmak",
+   "note": "escape from: escape from prison.",
+   "examples": [
+    {
+     "en": "The bird [escaped] from its cage.",
+     "tr": "Kuş kafesinden kaçtı."
+    },
+    {
+     "en": "Nobody can [escape] from here.",
+     "tr": "Buradan kimse kaçamaz."
+    }
+   ],
+   "pair": {
+    "en": "A lion escaped [from] the zoo.",
+    "tr": "Hayvanat bahçesinden bir aslan kaçtı."
+   },
+   "similar": [
+    "abandon",
+    "avoid",
+    "disappear"
+   ],
+   "wrong": [
+    "tehdit etmek",
+    "edinmek"
+   ]
+  },
+  {
+   "word": "afford",
+   "rank": 1488,
+   "pos": "v",
+   "tr": "parası yetmek",
+   "note": "can't afford + isim ya da to: I can't afford to go.",
+   "examples": [
+    {
+     "en": "I can't [afford] a new car.",
+     "tr": "Yeni bir arabaya param yetmez."
+    },
+    {
+     "en": "We can [afford] to eat out once a week.",
+     "tr": "Haftada bir dışarıda yemeye paramız yeter."
+    }
+   ],
+   "pair": {
+    "en": "We can't afford [to] move.",
+    "tr": "Taşınmaya paramız yetmez."
+   },
+   "similar": [],
+   "wrong": [
+    "işe almak",
+    "hayrete düşürmek"
+   ]
+  },
+  {
+   "word": "suspect",
+   "rank": 1490,
+   "pos": "v",
+   "tr": "şüphelenmek",
+   "note": "doubt \"olmadığını\", suspect \"olduğunu\" düşünmektir.",
+   "examples": [
+    {
+     "en": "I [suspect] he is lying.",
+     "tr": "Yalan söylediğinden şüpheleniyorum."
+    },
+    {
+     "en": "Nobody [suspected] her.",
+     "tr": "Kimse ondan şüphelenmedi."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "hatırlatmak",
+    "işe almak"
+   ]
+  },
+  {
+   "word": "confidence",
+   "rank": 1493,
+   "pos": "n",
+   "tr": "güven, özgüven",
+   "note": "Sıfatı confident. confidence in: birine güven.",
+   "examples": [
+    {
+     "en": "She speaks with [confidence].",
+     "tr": "Özgüvenle konuşuyor."
+    },
+    {
+     "en": "I have [confidence] in you.",
+     "tr": "Sana güvenim var."
+    }
+   ],
+   "pair": {
+    "en": "I have confidence [in] you.",
+    "tr": "Sana güvenim var."
+   },
+   "similar": [
+    "belief",
+    "rely",
+    "trust"
+   ],
+   "wrong": [
+    "bol, çok",
+    "masraf, gider"
+   ]
+  },
+  {
+   "word": "complain",
+   "rank": 1495,
+   "pos": "v",
+   "tr": "şikâyet etmek",
+   "note": "complain to someone about something.",
+   "examples": [
+    {
+     "en": "He [complains] about everything.",
+     "tr": "Her şeyden şikâyet eder."
+    },
+    {
+     "en": "We [complained] to the manager.",
+     "tr": "Müdüre şikâyet ettik."
+    }
+   ],
+   "pair": {
+    "en": "They complained [about] the food.",
+    "tr": "Yemekten şikâyet ettiler."
+   },
+   "similar": [
+    "struggle",
+    "suffer",
+    "worry"
+   ],
+   "wrong": [
+    "parası yetmek",
+    "hatırlatmak"
+   ]
+  },
+  {
+   "word": "explore",
+   "rank": 1505,
+   "pos": "v",
+   "tr": "keşfetmek",
+   "note": "Gezip keşfetmek explore; ilk kez bulmak discover.",
+   "examples": [
+    {
+     "en": "Let's [explore] the old town.",
+     "tr": "Eski şehri keşfedelim."
+    },
+    {
+     "en": "They [explored] the cave.",
+     "tr": "Mağarayı keşfettiler."
+    }
+   ],
+   "similar": [
+    "notice",
+    "observe",
+    "recognize"
+   ],
+   "wrong": [
+    "tehdit etmek",
+    "işe almak"
+   ]
+  },
+  {
+   "word": "bright",
+   "rank": 1510,
+   "pos": "adj",
+   "tr": "parlak",
+   "note": "Zeki anlamı da var: a bright student.",
+   "examples": [
+    {
+     "en": "The light is too [bright].",
+     "tr": "Işık çok parlak."
+    },
+    {
+     "en": "She has a [bright] future.",
+     "tr": "Parlak bir geleceği var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kısa",
+    "zayıf, güçsüz"
+   ]
+  },
+  {
+   "word": "hire",
+   "rank": 1514,
+   "pos": "v",
+   "tr": "işe almak",
+   "note": "Karşıtı fire: işten çıkarmak.",
+   "examples": [
+    {
+     "en": "They [hired] a new cook.",
+     "tr": "Yeni bir aşçı işe aldılar."
+    },
+    {
+     "en": "We can't [hire] anyone this year.",
+     "tr": "Bu yıl kimseyi işe alamayız."
+    }
+   ],
+   "similar": [
+    "borrow",
+    "employ",
+    "owe",
+    "purchase"
+   ],
+   "wrong": [
+    "tehdit etmek",
+    "edinmek"
+   ]
+  },
+  {
+   "word": "threaten",
+   "rank": 1521,
+   "pos": "v",
+   "tr": "tehdit etmek",
+   "note": "threaten to do: He threatened to call the police.",
+   "examples": [
+    {
+     "en": "He [threatened] to leave.",
+     "tr": "Gitmekle tehdit etti."
+    },
+    {
+     "en": "The flood [threatened] the village.",
+     "tr": "Sel köyü tehdit etti."
+    }
+   ],
+   "pair": {
+    "en": "He threatened [to] leave.",
+    "tr": "Gitmekle tehdit etti."
+   },
+   "similar": [
+    "hurt",
+    "scare"
+   ],
+   "wrong": [
+    "işe almak",
+    "güvenmek, bel bağlamak"
+   ]
+  },
+  {
+   "word": "amaze",
+   "rank": 1524,
+   "pos": "v",
+   "tr": "hayrete düşürmek",
+   "note": "Kişi amazed, şey amazing: I'm amazed. It's amazing.",
+   "examples": [
+    {
+     "en": "Her voice [amazed] everyone.",
+     "tr": "Sesi herkesi hayran bıraktı."
+    },
+    {
+     "en": "It [amazes] me how fast he learns.",
+     "tr": "Bu kadar hızlı öğrenmesine şaşıyorum."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ısrar etmek",
+    "kaçmak"
+   ]
+  },
+  {
+   "word": "expense",
+   "rank": 1531,
+   "pos": "n",
+   "tr": "masraf, gider",
+   "note": "Pahalı (sıfat): expensive.",
+   "examples": [
+    {
+     "en": "Rent is my biggest [expense].",
+     "tr": "Kira en büyük giderim."
+    },
+    {
+     "en": "We need to cut our [expenses].",
+     "tr": "Giderlerimizi kısmamız lazım."
+    }
+   ],
+   "similar": [
+    "debt",
+    "income",
+    "rent",
+    "salary"
+   ],
+   "wrong": [
+    "zıt; karşı",
+    "tehdit"
+   ]
+  },
+  {
+   "word": "plenty",
+   "rank": 1542,
+   "pos": "n",
+   "tr": "bol, çok",
+   "note": "plenty of: plenty of time. (sayılan ve sayılmayan)",
+   "examples": [
+    {
+     "en": "We have [plenty] of time.",
+     "tr": "Bol bol zamanımız var."
+    },
+    {
+     "en": "There is [plenty] of food for everyone.",
+     "tr": "Herkese yetecek bolca yemek var."
+    }
+   ],
+   "pair": {
+    "en": "We have plenty [of] food.",
+    "tr": "Bol bol yemeğimiz var."
+   },
+   "similar": [
+    "enormous",
+    "entire",
+    "vast"
+   ],
+   "wrong": [
+    "sınır",
+    "tanık"
+   ]
+  },
+  {
+   "word": "insist",
+   "rank": 1551,
+   "pos": "v",
+   "tr": "ısrar etmek",
+   "note": "insist on + -ing: He insisted on paying.",
+   "examples": [
+    {
+     "en": "She [insisted] on paying.",
+     "tr": "Ödemekte ısrar etti."
+    },
+    {
+     "en": "If you [insist], I'll come.",
+     "tr": "Israr edersen gelirim."
+    }
+   ],
+   "pair": {
+    "en": "She insisted [on] paying.",
+    "tr": "Ödemekte ısrar etti."
+   },
+   "similar": [
+    "propose",
+    "recommend",
+    "urge"
+   ],
+   "wrong": [
+    "keşfetmek",
+    "şüphelenmek"
+   ]
+  },
+  {
+   "word": "previously",
+   "rank": 1562,
+   "pos": "adv",
+   "tr": "daha önce",
+   "note": "before gibi ama fiilden önce de gelir: I previously lived here.",
+   "examples": [
+    {
+     "en": "She [previously] worked in a bank.",
+     "tr": "Daha önce bir bankada çalışıyordu."
+    },
+    {
+     "en": "This road was [previously] closed.",
+     "tr": "Bu yol daha önce kapalıydı."
+    }
+   ],
+   "similar": [
+    "currently",
+    "previous",
+    "recent"
+   ],
+   "wrong": [
+    "sonunda, eninde sonunda",
+    "sık sık"
+   ]
+  },
+  {
+   "word": "rent",
+   "rank": 1566,
+   "pos": "n",
+   "tr": "kira",
+   "note": "Fiili de rent: kiralamak. Kısa süreli araba: rent a car.",
+   "examples": [
+    {
+     "en": "The [rent] is due on Friday.",
+     "tr": "Kiranın son günü cuma."
+    },
+    {
+     "en": "They raised our [rent] again.",
+     "tr": "Kiramızı yine artırdılar."
+    }
+   ],
+   "similar": [
+    "debt",
+    "expense",
+    "income",
+    "salary"
+   ],
+   "wrong": [
+    "rahatlama",
+    "inanç"
+   ]
+  },
+  {
+   "word": "reasonable",
+   "rank": 1569,
+   "pos": "adj",
+   "tr": "makul",
+   "note": "\"Mantıklı\" ve \"fiyatı uygun\" demektir.",
+   "examples": [
+    {
+     "en": "That's a [reasonable] price.",
+     "tr": "Bu makul bir fiyat."
+    },
+    {
+     "en": "Be [reasonable], it's late.",
+     "tr": "Makul ol, geç oldu."
+    }
+   ],
+   "similar": [
+    "appropriate",
+    "fit",
+    "suitable"
+   ],
+   "wrong": [
+    "nadir",
+    "dar"
+   ]
+  },
+  {
+   "word": "approve",
+   "rank": 1575,
+   "pos": "v",
+   "tr": "onaylamak",
+   "note": "Beğenmek, uygun bulmak approve of; resmen onaylamak approve.",
+   "examples": [
+    {
+     "en": "The manager [approved] my leave.",
+     "tr": "Müdür iznimi onayladı."
+    },
+    {
+     "en": "My parents don't [approve] of him.",
+     "tr": "Ailem onu onaylamıyor."
+    }
+   ],
+   "pair": {
+    "en": "My father doesn't approve [of] my job.",
+    "tr": "Babam işimi onaylamıyor."
+   },
+   "similar": [
+    "acknowledge",
+    "admit",
+    "confirm",
+    "permit"
+   ],
+   "wrong": [
+    "iyileşmek, toparlanmak",
+    "suçlamak"
+   ]
+  },
+  {
+   "word": "rely",
+   "rank": 1584,
+   "pos": "v",
+   "tr": "güvenmek, bel bağlamak",
+   "note": "rely on: You can rely on me.",
+   "examples": [
+    {
+     "en": "You can [rely] on her.",
+     "tr": "Ona güvenebilirsin."
+    },
+    {
+     "en": "We [rely] on the bus to get to work.",
+     "tr": "İşe gitmek için otobüse bel bağlıyoruz."
+    }
+   ],
+   "pair": {
+    "en": "You can rely [on] me.",
+    "tr": "Bana güvenebilirsin."
+   },
+   "similar": [
+    "belief",
+    "confidence",
+    "trust"
+   ],
+   "wrong": [
+    "hayrete düşürmek",
+    "ısrar etmek"
+   ]
+  },
+  {
+   "word": "narrow",
+   "rank": 1585,
+   "pos": "adj",
+   "tr": "dar",
+   "note": "Sokak narrow, giysi tight: tight jeans.",
+   "examples": [
+    {
+     "en": "The street is very [narrow].",
+     "tr": "Sokak çok dar."
+    },
+    {
+     "en": "We walked along a [narrow] path.",
+     "tr": "Dar bir patikada yürüdük."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "parlak",
+    "hayatta, canlı"
+   ]
+  },
+  {
+   "word": "succeed",
+   "rank": 1586,
+   "pos": "v",
+   "tr": "başarmak",
+   "note": "succeed in + -ing: He succeeded in finding it. İsmi success.",
+   "examples": [
+    {
+     "en": "You will [succeed] if you try.",
+     "tr": "Denersen başarırsın."
+    },
+    {
+     "en": "She [succeeded] in finding a job.",
+     "tr": "İş bulmayı başardı."
+    }
+   ],
+   "pair": {
+    "en": "She succeeded [in] finding a flat.",
+    "tr": "Daire bulmayı başardı."
+   },
+   "similar": [
+    "achieve",
+    "acquire",
+    "earn",
+    "gain",
+    "overcome"
+   ],
+   "wrong": [
+    "iyileşmek, toparlanmak",
+    "işe almak"
+   ]
+  },
+  {
+   "word": "permit",
+   "rank": 1589,
+   "pos": "v",
+   "tr": "izin vermek",
+   "note": "allow'dan resmîdir. İsim olarak: izin belgesi.",
+   "examples": [
+    {
+     "en": "Smoking is not [permitted] here.",
+     "tr": "Burada sigara içmek yasaktır."
+    },
+    {
+     "en": "The rules don't [permit] pets.",
+     "tr": "Kurallar evcil hayvana izin vermiyor."
+    }
+   ],
+   "similar": [
+    "acknowledge",
+    "admit",
+    "approve",
+    "confirm"
+   ],
+   "wrong": [
+    "yarışmak, rekabet etmek",
+    "tehdit etmek"
+   ]
+  },
+  {
+   "word": "empty",
+   "rank": 1592,
+   "pos": "adj",
+   "tr": "boş",
+   "note": "Boş oda empty; boş zaman free time.",
+   "examples": [
+    {
+     "en": "The fridge is [empty].",
+     "tr": "Buzdolabı boş."
+    },
+    {
+     "en": "He found an [empty] seat.",
+     "tr": "Boş bir koltuk buldu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "çok eski, antik",
+    "hayatta, canlı"
+   ]
+  },
+  {
+   "word": "expectation",
+   "rank": 1606,
+   "pos": "n",
+   "tr": "beklenti",
+   "note": "Birlikte: meet someone's expectations.",
+   "examples": [
+    {
+     "en": "The film met my [expectations].",
+     "tr": "Film beklentilerimi karşıladı."
+    },
+    {
+     "en": "She has high [expectations].",
+     "tr": "Beklentileri yüksek."
+    }
+   ],
+   "similar": [
+    "priority"
+   ],
+   "wrong": [
+    "boşluk, fark",
+    "güven, özgüven"
+   ]
+  },
+  {
+   "word": "import",
+   "rank": 1613,
+   "pos": "v",
+   "tr": "ithal etmek",
+   "note": "Karşıtı export: ihraç etmek.",
+   "examples": [
+    {
+     "en": "We [import] coffee from Brazil.",
+     "tr": "Brezilya'dan kahve ithal ediyoruz."
+    },
+    {
+     "en": "Most of these cars are [imported].",
+     "tr": "Bu arabaların çoğu ithal."
+    }
+   ],
+   "similar": [
+    "launch",
+    "release",
+    "supply"
+   ],
+   "wrong": [
+    "iyileşmek, toparlanmak",
+    "ortadan kaybolmak"
+   ]
+  },
+  {
+   "word": "journey",
+   "rank": 1621,
+   "pos": "n",
+   "tr": "yolculuk",
+   "note": "journey yolun kendisi, trip gidip gelmenin tümü.",
+   "examples": [
+    {
+     "en": "It was a long [journey].",
+     "tr": "Uzun bir yolculuktu."
+    },
+    {
+     "en": "Have a safe [journey]!",
+     "tr": "İyi yolculuklar!"
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kira",
+    "tanık"
+   ]
+  },
+  {
+   "word": "relief",
+   "rank": 1623,
+   "pos": "n",
+   "tr": "rahatlama",
+   "note": "What a relief! Rahatlamış (sıfat): relieved.",
+   "examples": [
+    {
+     "en": "What a [relief]!",
+     "tr": "Oh, içim rahatladı!"
+    },
+    {
+     "en": "She felt [relief] after the exam.",
+     "tr": "Sınavdan sonra rahatladı."
+    }
+   ],
+   "similar": [
+    "comfort",
+    "silence"
+   ],
+   "wrong": [
+    "kira",
+    "masraf, gider"
+   ]
+  },
+  {
+   "word": "debt",
+   "rank": 1624,
+   "pos": "n",
+   "tr": "borç",
+   "note": "b okunmaz: \"det\". Borçlu olmak: be in debt.",
+   "examples": [
+    {
+     "en": "He finally paid his [debts].",
+     "tr": "Sonunda borçlarını ödedi."
+    },
+    {
+     "en": "The company is in [debt].",
+     "tr": "Şirket borç içinde."
+    }
+   ],
+   "pair": {
+    "en": "They are [in] debt.",
+    "tr": "Borçları var."
+   },
+   "similar": [
+    "expense",
+    "income",
+    "rent",
+    "salary"
+   ],
+   "wrong": [
+    "koku",
+    "yaralanma"
+   ]
+  },
+  {
+   "word": "blame",
+   "rank": 1627,
+   "pos": "v",
+   "tr": "suçlamak",
+   "note": "blame someone for something: Don't blame me for it.",
+   "examples": [
+    {
+     "en": "Don't [blame] me!",
+     "tr": "Beni suçlama!"
+    },
+    {
+     "en": "They [blamed] the driver for the accident.",
+     "tr": "Kaza için sürücüyü suçladılar."
+    }
+   ],
+   "pair": {
+    "en": "He blamed me [for] the delay.",
+    "tr": "Gecikme için beni suçladı."
+   },
+   "similar": [
+    "accuse"
+   ],
+   "wrong": [
+    "reddetmek",
+    "acele etmek"
+   ]
+  },
+  {
+   "word": "recover",
+   "rank": 1631,
+   "pos": "v",
+   "tr": "iyileşmek, toparlanmak",
+   "note": "recover from: recover from an illness.",
+   "examples": [
+    {
+     "en": "She [recovered] from the flu.",
+     "tr": "Gribi atlattı."
+    },
+    {
+     "en": "It took him a month to [recover].",
+     "tr": "İyileşmesi bir ay sürdü."
+    }
+   ],
+   "pair": {
+    "en": "She recovered [from] the flu.",
+    "tr": "Gribi atlattı."
+   },
+   "similar": [],
+   "wrong": [
+    "bağırmak",
+    "yarışmak, rekabet etmek"
+   ]
+  },
+  {
+   "word": "tiny",
+   "rank": 1636,
+   "pos": "adj",
+   "tr": "minicik",
+   "note": "small'dan küçük: very small = tiny.",
+   "examples": [
+    {
+     "en": "They live in a [tiny] flat.",
+     "tr": "Minicik bir dairede yaşıyorlar."
+    },
+    {
+     "en": "There is a [tiny] hole in my sock.",
+     "tr": "Çorabımda minicik bir delik var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sürekli",
+    "çok eski, antik"
+   ]
+  },
+  {
+   "word": "suitable",
+   "rank": 1638,
+   "pos": "adj",
+   "tr": "uygun",
+   "note": "suitable for: suitable for beginners.",
+   "examples": [
+    {
+     "en": "This dress isn't [suitable] for work.",
+     "tr": "Bu elbise işe uygun değil."
+    },
+    {
+     "en": "Is Monday [suitable] for you?",
+     "tr": "Pazartesi sana uygun mu?"
+    }
+   ],
+   "pair": {
+    "en": "This game is suitable [for] beginners.",
+    "tr": "Bu oyun yeni başlayanlara uygun."
+   },
+   "similar": [
+    "appropriate",
+    "fit",
+    "reasonable"
+   ],
+   "wrong": [
+    "minicik",
+    "devasa"
+   ]
+  },
+  {
+   "word": "witness",
+   "rank": 1642,
+   "pos": "n",
+   "tr": "tanık",
+   "note": "Fiili de witness: tanık olmak.",
+   "examples": [
+    {
+     "en": "She was the only [witness].",
+     "tr": "Tek tanık oydu."
+    },
+    {
+     "en": "The police spoke to a [witness].",
+     "tr": "Polis bir tanıkla konuştu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kira",
+    "ödül, karşılık"
+   ]
+  },
+  {
+   "word": "ordinary",
+   "rank": 1646,
+   "pos": "adj",
+   "tr": "sıradan",
+   "note": "out of the ordinary: olağan dışı.",
+   "examples": [
+    {
+     "en": "It was just an [ordinary] day.",
+     "tr": "Sıradan bir gündü işte."
+    },
+    {
+     "en": "They are [ordinary] people.",
+     "tr": "Onlar sıradan insanlar."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "minicik",
+    "nadir"
+   ]
+  },
+  {
+   "word": "disappear",
+   "rank": 1665,
+   "pos": "v",
+   "tr": "ortadan kaybolmak",
+   "note": "Tek s, çift p: diSaPPear.",
+   "examples": [
+    {
+     "en": "My keys have [disappeared].",
+     "tr": "Anahtarlarım ortadan kayboldu."
+    },
+    {
+     "en": "The sun [disappeared] behind the clouds.",
+     "tr": "Güneş bulutların arkasında kayboldu."
+    }
+   ],
+   "similar": [
+    "abandon",
+    "avoid",
+    "escape"
+   ],
+   "wrong": [
+    "eklemek, iliştirmek",
+    "(kural, vergi) koymak, dayatmak"
+   ]
+  },
+  {
+   "word": "shout",
+   "rank": 1666,
+   "pos": "v",
+   "tr": "bağırmak",
+   "note": "shout at: kızarak bağırmak. shout to: duysun diye.",
+   "examples": [
+    {
+     "en": "You don't need to [shout].",
+     "tr": "Bağırmana gerek yok."
+    },
+    {
+     "en": "He [shouted] my name.",
+     "tr": "Adımı bağırdı."
+    }
+   ],
+   "pair": {
+    "en": "Don't shout [at] me!",
+    "tr": "Bana bağırma!"
+   },
+   "similar": [],
+   "wrong": [
+    "çalmak (hırsızlık)",
+    "izin vermek"
+   ]
+  },
+  {
+   "word": "constant",
+   "rank": 1668,
+   "pos": "adj",
+   "tr": "sürekli",
+   "note": "Zarfı constantly: durmadan.",
+   "examples": [
+    {
+     "en": "I can't stand this [constant] noise.",
+     "tr": "Bu sürekli gürültüye dayanamıyorum."
+    },
+    {
+     "en": "She lives in [constant] fear.",
+     "tr": "Sürekli korku içinde yaşıyor."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "nadir",
+    "çok eski, antik"
+   ]
+  },
+  {
+   "word": "surely",
+   "rank": 1676,
+   "pos": "adv",
+   "tr": "elbette, herhâlde",
+   "note": "Şaşırıp onay beklerken: Surely not! \"Olamaz!\"",
+   "examples": [
+    {
+     "en": "[Surely] you remember him!",
+     "tr": "Onu hatırlıyorsundur herhâlde!"
+    },
+    {
+     "en": "He will [surely] win.",
+     "tr": "Kesinlikle kazanacak."
+    }
+   ],
+   "similar": [
+    "apparently",
+    "basically",
+    "indeed",
+    "obviously",
+    "possibly"
+   ],
+   "wrong": [
+    "yaklaşık olarak",
+    "yaygın olarak"
+   ]
+  },
+  {
+   "word": "compete",
+   "rank": 1683,
+   "pos": "v",
+   "tr": "yarışmak, rekabet etmek",
+   "note": "compete with ya da against. İsmi competition.",
+   "examples": [
+    {
+     "en": "Ten teams will [compete].",
+     "tr": "On takım yarışacak."
+    },
+    {
+     "en": "Small shops can't [compete] with big ones.",
+     "tr": "Küçük dükkânlar büyüklerle rekabet edemiyor."
+    }
+   ],
+   "pair": {
+    "en": "We can't compete [with] them.",
+    "tr": "Onlarla rekabet edemeyiz."
+   },
+   "similar": [],
+   "wrong": [
+    "acele etmek",
+    "ortadan kaybolmak"
+   ]
+  },
+  {
+   "word": "weak",
+   "rank": 1685,
+   "pos": "adj",
+   "tr": "zayıf, güçsüz",
+   "note": "week (hafta) ile aynı okunur.",
+   "examples": [
+    {
+     "en": "My legs feel [weak].",
+     "tr": "Bacaklarım güçsüz."
+    },
+    {
+     "en": "The signal is [weak] here.",
+     "tr": "Burada sinyal zayıf."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "devasa",
+    "çok eski, antik"
+   ]
+  },
+  {
+   "word": "bore",
+   "rank": 1690,
+   "pos": "v",
+   "tr": "sıkmak",
+   "note": "I'm bored: sıkıldım. I'm boring: ben sıkıcıyım!",
+   "examples": [
+    {
+     "en": "His stories [bore] me.",
+     "tr": "Hikâyeleri beni sıkıyor."
+    },
+    {
+     "en": "The long speech [bored] everyone.",
+     "tr": "Uzun konuşma herkesi sıktı."
+    }
+   ],
+   "pair": {
+    "en": "I'm [bored], let's go out.",
+    "tr": "Sıkıldım, dışarı çıkalım.",
+    "hint": "bore"
+   },
+   "similar": [],
+   "wrong": [
+    "çalmak (hırsızlık)",
+    "eklemek, iliştirmek"
+   ]
+  },
+  {
+   "word": "rush",
+   "rank": 1699,
+   "pos": "v",
+   "tr": "acele etmek",
+   "note": "in a rush: acele içinde.",
+   "examples": [
+    {
+     "en": "There's no need to [rush].",
+     "tr": "Acele etmeye gerek yok."
+    },
+    {
+     "en": "She [rushed] to the hospital.",
+     "tr": "Hastaneye koştu."
+    }
+   ],
+   "pair": {
+    "en": "Sorry, I'm [in] a rush.",
+    "tr": "Kusura bakma, acelem var."
+   },
+   "similar": [],
+   "wrong": [
+    "çalmak (hırsızlık)",
+    "maruz bırakmak; açığa çıkarmak"
+   ]
+  },
+  {
+   "word": "reject",
+   "rank": 1703,
+   "pos": "v",
+   "tr": "reddetmek",
+   "note": "accept'in karşıtı: reject an offer.",
+   "examples": [
+    {
+     "en": "They [rejected] my application.",
+     "tr": "Başvurumu reddettiler."
+    },
+    {
+     "en": "He [rejected] our advice.",
+     "tr": "Tavsiyemizi reddetti."
+    }
+   ],
+   "similar": [
+    "decline",
+    "deny",
+    "refuse"
+   ],
+   "wrong": [
+    "acele etmek",
+    "çalmak (hırsızlık)"
+   ]
+  },
+  {
+   "word": "steal",
+   "rank": 1707,
+   "pos": "v",
+   "tr": "çalmak (hırsızlık)",
+   "note": "Şeyi çalmak steal, kişiyi ya da yeri soymak rob.",
+   "examples": [
+    {
+     "en": "Someone [stole] my bike.",
+     "tr": "Biri bisikletimi çaldı."
+    },
+    {
+     "en": "It's wrong to [steal].",
+     "tr": "Çalmak yanlıştır."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ortadan kaybolmak",
+    "(kural, vergi) koymak, dayatmak"
+   ]
+  },
+  {
+   "word": "frequently",
+   "rank": 1711,
+   "pos": "adv",
+   "tr": "sık sık",
+   "note": "often'ın daha resmî hâli.",
+   "examples": [
+    {
+     "en": "He [frequently] travels for work.",
+     "tr": "İş için sık sık seyahat eder."
+    },
+    {
+     "en": "This question is [frequently] asked.",
+     "tr": "Bu soru sık sorulur."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "belki, muhtemelen",
+    "yaklaşık olarak"
+   ]
+  },
+  {
+   "word": "attractive",
+   "rank": 1715,
+   "pos": "adj",
+   "tr": "çekici",
+   "note": "Kişi, fikir, fiyat için kullanılır.",
+   "examples": [
+    {
+     "en": "It's an [attractive] offer.",
+     "tr": "Çekici bir teklif."
+    },
+    {
+     "en": "She has an [attractive] smile.",
+     "tr": "Çekici bir gülümsemesi var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "sıradan",
+    "zayıf, güçsüz"
+   ]
+  },
+  {
+   "word": "impose",
+   "rank": 1723,
+   "pos": "v",
+   "tr": "(kural, vergi) koymak, dayatmak",
+   "note": "impose on: impose a tax on something.",
+   "examples": [
+    {
+     "en": "They [imposed] a new tax.",
+     "tr": "Yeni bir vergi koydular."
+    },
+    {
+     "en": "Don't [impose] your ideas on others.",
+     "tr": "Fikirlerini başkalarına dayatma."
+    }
+   ],
+   "pair": {
+    "en": "They imposed a tax [on] sugar.",
+    "tr": "Şekere vergi koydular."
+   },
+   "similar": [],
+   "wrong": [
+    "ortadan kaybolmak",
+    "yarışmak, rekabet etmek"
+   ]
+  },
+  {
+   "word": "ancient",
+   "rank": 1727,
+   "pos": "adj",
+   "tr": "çok eski, antik",
+   "note": "old'dan çok daha eski: binlerce yıllık.",
+   "examples": [
+    {
+     "en": "We visited an [ancient] city.",
+     "tr": "Antik bir şehri gezdik."
+    },
+    {
+     "en": "This is an [ancient] tradition.",
+     "tr": "Bu çok eski bir gelenek."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "uçsuz bucaksız, çok büyük",
+    "sıradan"
+   ]
+  },
+  {
+   "word": "attach",
+   "rank": 1742,
+   "pos": "v",
+   "tr": "eklemek, iliştirmek",
+   "note": "İsmi attachment: e-posta eki.",
+   "examples": [
+    {
+     "en": "I [attached] the file to the email.",
+     "tr": "Dosyayı e-postaya ekledim."
+    },
+    {
+     "en": "[Attach] a photo to the form.",
+     "tr": "Forma bir fotoğraf iliştir."
+    }
+   ],
+   "pair": {
+    "en": "I attached a photo [to] the email.",
+    "tr": "E-postaya bir fotoğraf ekledim."
+   },
+   "similar": [
+    "combine",
+    "gather"
+   ],
+   "wrong": [
+    "atamak",
+    "(kural, vergi) koymak, dayatmak"
+   ]
+  },
+  {
+   "word": "acknowledge",
+   "rank": 1747,
+   "pos": "v",
+   "tr": "kabul etmek, tanımak",
+   "note": "k ve d ikisi de yazılır: aCKNowleDGe.",
+   "examples": [
+    {
+     "en": "He [acknowledged] that he was late.",
+     "tr": "Geç kaldığını kabul etti."
+    },
+    {
+     "en": "She never [acknowledges] her mistakes.",
+     "tr": "Hatalarını asla kabul etmez."
+    }
+   ],
+   "similar": [
+    "admit",
+    "approve",
+    "confirm",
+    "permit",
+    "recognize"
+   ],
+   "wrong": [
+    "reddetmek",
+    "bağırmak"
+   ]
+  },
+  {
+   "word": "reward",
+   "rank": 1748,
+   "pos": "n",
+   "tr": "ödül, karşılık",
+   "note": "reward iyiliğe karşılık; award yarışma ödülü.",
+   "examples": [
+    {
+     "en": "There is a [reward] for the lost dog.",
+     "tr": "Kayıp köpek için ödül var."
+    },
+    {
+     "en": "The view was our [reward].",
+     "tr": "Ödülümüz manzaraydı."
+    }
+   ],
+   "similar": [
+    "award"
+   ],
+   "wrong": [
+    "çocukluk",
+    "yolculuk"
+   ]
+  },
+  {
+   "word": "meanwhile",
+   "rank": 1753,
+   "pos": "adv",
+   "tr": "bu arada",
+   "note": "Aynı anda olan iki işi bağlar.",
+   "examples": [
+    {
+     "en": "[Meanwhile], I'll make some tea.",
+     "tr": "Bu arada ben çay yapayım."
+    },
+    {
+     "en": "She cooked; [meanwhile], he set the table.",
+     "tr": "O yemek yaptı; bu arada diğeri sofrayı kurdu."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "yalnızca",
+    "elbette, herhâlde"
+   ]
+  },
+  {
+   "word": "accuse",
+   "rank": 1755,
+   "pos": "v",
+   "tr": "suçlamak (itham)",
+   "note": "accuse someone of: accused of stealing. (blame ... for)",
+   "examples": [
+    {
+     "en": "They [accused] him of lying.",
+     "tr": "Onu yalan söylemekle suçladılar."
+    },
+    {
+     "en": "Are you [accusing] me?",
+     "tr": "Beni mi suçluyorsun?"
+    }
+   ],
+   "pair": {
+    "en": "They accused him [of] stealing.",
+    "tr": "Onu hırsızlıkla suçladılar."
+   },
+   "similar": [
+    "blame"
+   ],
+   "wrong": [
+    "acele etmek",
+    "eklemek, iliştirmek"
+   ]
+  },
+  {
+   "word": "rare",
+   "rank": 1763,
+   "pos": "adj",
+   "tr": "nadir",
+   "note": "Az pişmiş et de rare'dir.",
+   "examples": [
+    {
+     "en": "It's a very [rare] bird.",
+     "tr": "Çok nadir bir kuş."
+    },
+    {
+     "en": "Snow is [rare] in this city.",
+     "tr": "Bu şehirde kar nadirdir."
+    }
+   ],
+   "similar": [
+    "rarely",
+    "unusual"
+   ],
+   "wrong": [
+    "keskin",
+    "uygun"
+   ]
+  },
+  {
+   "word": "intention",
+   "rank": 1764,
+   "pos": "n",
+   "tr": "niyet",
+   "note": "Fiili intend. have no intention of + -ing.",
+   "examples": [
+    {
+     "en": "I had no [intention] of leaving.",
+     "tr": "Gitmeye niyetim yoktu."
+    },
+    {
+     "en": "Her [intentions] were good.",
+     "tr": "Niyeti iyiydi."
+    }
+   ],
+   "pair": {
+    "en": "I have no intention [of] leaving.",
+    "tr": "Gitmeye niyetim yok."
+   },
+   "similar": [
+    "attempt",
+    "purpose"
+   ],
+   "wrong": [
+    "boşluk, fark",
+    "randevu"
+   ]
+  },
+  {
+   "word": "gap",
+   "rank": 1767,
+   "pos": "n",
+   "tr": "boşluk, fark",
+   "note": "Yaş farkı: age gap. Kuşak farkı: generation gap.",
+   "examples": [
+    {
+     "en": "Mind the [gap].",
+     "tr": "Boşluğa dikkat edin."
+    },
+    {
+     "en": "There is a [gap] between the two walls.",
+     "tr": "İki duvar arasında bir boşluk var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "niyet",
+    "koku"
+   ]
+  },
+  {
+   "word": "widely",
+   "rank": 1768,
+   "pos": "adv",
+   "tr": "yaygın olarak",
+   "note": "Birlikte: widely used, widely known.",
+   "examples": [
+    {
+     "en": "English is [widely] spoken.",
+     "tr": "İngilizce yaygın olarak konuşulur."
+    },
+    {
+     "en": "The book is [widely] known.",
+     "tr": "Kitap yaygın olarak bilinir."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "şu anda",
+    "daha önce"
+   ]
+  },
+  {
+   "word": "expose",
+   "rank": 1773,
+   "pos": "v",
+   "tr": "maruz bırakmak; açığa çıkarmak",
+   "note": "expose to: exposed to the sun.",
+   "examples": [
+    {
+     "en": "Don't [expose] your skin to the sun.",
+     "tr": "Cildini güneşe maruz bırakma."
+    },
+    {
+     "en": "The article [exposed] the truth.",
+     "tr": "Makale gerçeği açığa çıkardı."
+    }
+   ],
+   "pair": {
+    "en": "Don't expose it [to] the sun.",
+    "tr": "Onu güneşe maruz bırakma."
+   },
+   "similar": [
+    "demonstrate",
+    "display",
+    "indicate",
+    "reveal"
+   ],
+   "wrong": [
+    "ısrarla istemek",
+    "rahatsız etmek"
+   ]
+  },
+  {
+   "word": "alive",
+   "rank": 1774,
+   "pos": "adj",
+   "tr": "hayatta, canlı",
+   "note": "İsimden önce gelmez: The fish is alive. / a living fish.",
+   "examples": [
+    {
+     "en": "Is your grandfather still [alive]?",
+     "tr": "Deden hâlâ hayatta mı?"
+    },
+    {
+     "en": "The fish is still [alive].",
+     "tr": "Balık hâlâ canlı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "keskin",
+    "devasa"
+   ]
+  },
+  {
+   "word": "enormous",
+   "rank": 1780,
+   "pos": "adj",
+   "tr": "devasa",
+   "note": "big < huge < enormous.",
+   "examples": [
+    {
+     "en": "They live in an [enormous] house.",
+     "tr": "Devasa bir evde yaşıyorlar."
+    },
+    {
+     "en": "It was an [enormous] success.",
+     "tr": "Muazzam bir başarıydı."
+    }
+   ],
+   "similar": [
+    "entire",
+    "plenty",
+    "vast"
+   ],
+   "wrong": [
+    "alışılmadık",
+    "sıradan"
+   ]
+  },
+  {
+   "word": "permanent",
+   "rank": 1782,
+   "pos": "adj",
+   "tr": "kalıcı",
+   "note": "Karşıtı temporary: geçici.",
+   "examples": [
+    {
+     "en": "She found a [permanent] job.",
+     "tr": "Kalıcı bir iş buldu."
+    },
+    {
+     "en": "The damage is [permanent].",
+     "tr": "Hasar kalıcı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "çok eski, antik",
+    "zayıf, güçsüz"
+   ]
+  },
+  {
+   "word": "pursue",
+   "rank": 1784,
+   "pos": "v",
+   "tr": "peşinden gitmek",
+   "note": "Kariyer, hayal, hırsız pursue edilir.",
+   "examples": [
+    {
+     "en": "He wants to [pursue] his dream.",
+     "tr": "Hayalinin peşinden gitmek istiyor."
+    },
+    {
+     "en": "The police [pursued] the thief.",
+     "tr": "Polis hırsızın peşine düştü."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "atamak",
+    "hayal kırıklığına uğratmak"
+   ]
+  },
+  {
+   "word": "urge",
+   "rank": 1786,
+   "pos": "v",
+   "tr": "ısrarla istemek",
+   "note": "urge someone to do: She urged me to go.",
+   "examples": [
+    {
+     "en": "I [urge] you to see a doctor.",
+     "tr": "Doktora görünmeni ısrarla öneririm."
+    },
+    {
+     "en": "They [urged] him to stay.",
+     "tr": "Kalması için ısrar ettiler."
+    }
+   ],
+   "pair": {
+    "en": "I urge you [to] rest.",
+    "tr": "Dinlenmeni ısrarla öneririm."
+   },
+   "similar": [
+    "insist",
+    "propose",
+    "recommend"
+   ],
+   "wrong": [
+    "çalmak (hırsızlık)",
+    "rahatsız etmek"
+   ]
+  },
+  {
+   "word": "appoint",
+   "rank": 1788,
+   "pos": "v",
+   "tr": "atamak",
+   "note": "Randevu appointment'tır ama appoint \"atamak\" demektir.",
+   "examples": [
+    {
+     "en": "She was [appointed] manager.",
+     "tr": "Müdür olarak atandı."
+    },
+    {
+     "en": "They [appointed] a new judge.",
+     "tr": "Yeni bir yargıç atadılar."
+    }
+   ],
+   "similar": [
+    "establish",
+    "launch"
+   ],
+   "wrong": [
+    "(kural, vergi) koymak, dayatmak",
+    "kabul etmek, tanımak"
+   ]
+  },
+  {
+   "word": "smell",
+   "rank": 1791,
+   "pos": "n",
+   "tr": "koku",
+   "note": "Fiilken sıfat alır: It smells good. (\"well\" değil)",
+   "examples": [
+    {
+     "en": "I love the [smell] of coffee.",
+     "tr": "Kahve kokusuna bayılırım."
+    },
+    {
+     "en": "There is a strange [smell] in here.",
+     "tr": "Burada garip bir koku var."
+    }
+   ],
+   "pair": {
+    "en": "This soup smells [good].",
+    "tr": "Bu çorba güzel kokuyor."
+   },
+   "similar": [],
+   "wrong": [
+    "boşluk, fark",
+    "acil durum"
+   ]
+  },
+  {
+   "word": "priority",
+   "rank": 1793,
+   "pos": "n",
+   "tr": "öncelik",
+   "note": "Birlikte: top priority, give priority to.",
+   "examples": [
+    {
+     "en": "My family is my [priority].",
+     "tr": "Önceliğim ailem."
+    },
+    {
+     "en": "Safety is a top [priority].",
+     "tr": "Güvenlik en büyük öncelik."
+    }
+   ],
+   "similar": [
+    "expectation"
+   ],
+   "wrong": [
+    "maaş",
+    "rahatlık, teselli"
+   ]
+  },
+  {
+   "word": "merely",
+   "rank": 1798,
+   "pos": "adv",
+   "tr": "yalnızca",
+   "note": "only'nin resmî hâli.",
+   "examples": [
+    {
+     "en": "It was [merely] a joke.",
+     "tr": "Yalnızca bir şakaydı."
+    },
+    {
+     "en": "I'm [merely] asking a question.",
+     "tr": "Yalnızca bir soru soruyorum."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "şu anda",
+    "elbette, herhâlde"
+   ]
+  },
+  {
+   "word": "injury",
+   "rank": 1801,
+   "pos": "n",
+   "tr": "yaralanma",
+   "note": "Kazayla yaralanma injury; bıçak, kurşun yarası wound.",
+   "examples": [
+    {
+     "en": "He missed the game because of an [injury].",
+     "tr": "Sakatlık yüzünden maçı kaçırdı."
+    },
+    {
+     "en": "It was not a serious [injury].",
+     "tr": "Ciddi bir yaralanma değildi."
+    }
+   ],
+   "similar": [
+    "damage",
+    "destroy",
+    "fault",
+    "loss"
+   ],
+   "wrong": [
+    "maaş",
+    "boşluk, fark"
+   ]
+  },
+  {
+   "word": "vast",
+   "rank": 1802,
+   "pos": "adj",
+   "tr": "uçsuz bucaksız, çok büyük",
+   "note": "Alan ve miktar için: a vast area, the vast majority.",
+   "examples": [
+    {
+     "en": "The desert is [vast].",
+     "tr": "Çöl uçsuz bucaksız."
+    },
+    {
+     "en": "They own a [vast] area of land.",
+     "tr": "Çok büyük bir araziye sahipler."
+    }
+   ],
+   "similar": [
+    "enormous",
+    "entire",
+    "plenty"
+   ],
+   "wrong": [
+    "zayıf, güçsüz",
+    "çekici"
+   ]
+  },
+  {
+   "word": "childhood",
+   "rank": 1808,
+   "pos": "n",
+   "tr": "çocukluk",
+   "note": "-hood dönem bildirir: childhood, adulthood.",
+   "examples": [
+    {
+     "en": "I had a happy [childhood].",
+     "tr": "Mutlu bir çocukluğum oldu."
+    },
+    {
+     "en": "We've been friends since [childhood].",
+     "tr": "Çocukluktan beri arkadaşız."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "koku",
+    "ün, itibar"
+   ]
+  },
+  {
+   "word": "slip",
+   "rank": 1810,
+   "pos": "v",
+   "tr": "kaymak",
+   "note": "slip of the tongue: dil sürçmesi. Çift p: slipped.",
+   "examples": [
+    {
+     "en": "She [slipped] on the ice.",
+     "tr": "Buzda kaydı."
+    },
+    {
+     "en": "Be careful not to [slip].",
+     "tr": "Kaymamaya dikkat et."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "atamak",
+    "karşılaşmak"
+   ]
+  },
+  {
+   "word": "salary",
+   "rank": 1816,
+   "pos": "n",
+   "tr": "maaş",
+   "note": "Aylık maaş salary, saatlik ya da haftalık ücret wage.",
+   "examples": [
+    {
+     "en": "My [salary] is paid monthly.",
+     "tr": "Maaşım aylık ödenir."
+    },
+    {
+     "en": "He asked for a higher [salary].",
+     "tr": "Daha yüksek maaş istedi."
+    }
+   ],
+   "similar": [
+    "debt",
+    "expense",
+    "income",
+    "rent"
+   ],
+   "wrong": [
+    "alışkanlık",
+    "yaralanma"
+   ]
+  },
+  {
+   "word": "temporary",
+   "rank": 1820,
+   "pos": "adj",
+   "tr": "geçici",
+   "note": "Karşıtı permanent: kalıcı.",
+   "examples": [
+    {
+     "en": "It's only a [temporary] problem.",
+     "tr": "Bu yalnızca geçici bir sorun."
+    },
+    {
+     "en": "She has a [temporary] job.",
+     "tr": "Geçici bir işi var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "yeterli",
+    "hayatta, canlı"
+   ]
+  },
+  {
+   "word": "habit",
+   "rank": 1828,
+   "pos": "n",
+   "tr": "alışkanlık",
+   "note": "Kişinin alışkanlığı habit, toplumun geleneği custom.",
+   "examples": [
+    {
+     "en": "Biting your nails is a bad [habit].",
+     "tr": "Tırnak yemek kötü bir alışkanlıktır."
+    },
+    {
+     "en": "I'm in the [habit] of walking after dinner.",
+     "tr": "Akşam yemeğinden sonra yürüme alışkanlığım var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "eleştiri",
+    "ödül, karşılık"
+   ]
+  },
+  {
+   "word": "appointment",
+   "rank": 1839,
+   "pos": "n",
+   "tr": "randevu",
+   "note": "Doktora randevu appointment, sevgiliyle buluşma date.",
+   "examples": [
+    {
+     "en": "I have a dentist [appointment].",
+     "tr": "Dişçi randevum var."
+    },
+    {
+     "en": "She cancelled her [appointment].",
+     "tr": "Randevusunu iptal etti."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "eleştiri",
+    "koku"
+   ]
+  },
+  {
+   "word": "bother",
+   "rank": 1844,
+   "pos": "v",
+   "tr": "rahatsız etmek",
+   "note": "Don't bother: \"Zahmet etme.\"",
+   "examples": [
+    {
+     "en": "Sorry to [bother] you.",
+     "tr": "Rahatsız ettiğim için özür dilerim."
+    },
+    {
+     "en": "Does the noise [bother] you?",
+     "tr": "Gürültü seni rahatsız ediyor mu?"
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ısrarla istemek",
+    "nefes almak"
+   ]
+  },
+  {
+   "word": "sharp",
+   "rank": 1846,
+   "pos": "adj",
+   "tr": "keskin",
+   "note": "at 5 o'clock sharp: tam beşte.",
+   "examples": [
+    {
+     "en": "Careful, the knife is [sharp].",
+     "tr": "Dikkat, bıçak keskin."
+    },
+    {
+     "en": "The dog has [sharp] teeth.",
+     "tr": "Köpeğin keskin dişleri var."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "hayatta, canlı",
+    "verimli"
+   ]
+  },
+  {
+   "word": "disappoint",
+   "rank": 1853,
+   "pos": "v",
+   "tr": "hayal kırıklığına uğratmak",
+   "note": "Tek s, çift p. Kişi disappointed, şey disappointing.",
+   "examples": [
+    {
+     "en": "I don't want to [disappoint] you.",
+     "tr": "Seni hayal kırıklığına uğratmak istemiyorum."
+    },
+    {
+     "en": "The ending [disappointed] me.",
+     "tr": "Sonu beni hayal kırıklığına uğrattı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "ödünç almak",
+    "peşinden gitmek"
+   ]
+  },
+  {
+   "word": "freeze",
+   "rank": 1856,
+   "pos": "v",
+   "tr": "donmak",
+   "note": "froze, frozen. Bilgisayar donunca da: It froze.",
+   "examples": [
+    {
+     "en": "Water [freezes] at zero degrees.",
+     "tr": "Su sıfır derecede donar."
+    },
+    {
+     "en": "Close the door, I'm [freezing]!",
+     "tr": "Kapıyı kapat, donuyorum!"
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "suçlamak (itham)",
+    "peşinden gitmek"
+   ]
+  },
+  {
+   "word": "reputation",
+   "rank": 1859,
+   "pos": "n",
+   "tr": "ün, itibar",
+   "note": "have a reputation for: -le tanınmak.",
+   "examples": [
+    {
+     "en": "The school has a good [reputation].",
+     "tr": "Okulun iyi bir ünü var."
+    },
+    {
+     "en": "The scandal ruined his [reputation].",
+     "tr": "Skandal itibarını mahvetti."
+    }
+   ],
+   "pair": {
+    "en": "He has a reputation [for] honesty.",
+    "tr": "Dürüstlüğüyle tanınır."
+   },
+   "similar": [],
+   "wrong": [
+    "yaralanma",
+    "acil durum"
+   ]
+  },
+  {
+   "word": "deserve",
+   "rank": 1872,
+   "pos": "v",
+   "tr": "hak etmek",
+   "note": "deserve to + fiil: You deserve to win.",
+   "examples": [
+    {
+     "en": "You [deserve] a break.",
+     "tr": "Bir molayı hak ettin."
+    },
+    {
+     "en": "He didn't [deserve] to lose.",
+     "tr": "Kaybetmeyi hak etmedi."
+    }
+   ],
+   "pair": {
+    "en": "You deserve [to] win.",
+    "tr": "Kazanmayı hak ediyorsun."
+   },
+   "similar": [],
+   "wrong": [
+    "donmak",
+    "rahatsız etmek"
+   ]
+  },
+  {
+   "word": "unusual",
+   "rank": 1873,
+   "pos": "adj",
+   "tr": "alışılmadık",
+   "note": "un- olumsuz yapar: usual, unusual.",
+   "examples": [
+    {
+     "en": "That's an [unusual] name.",
+     "tr": "Alışılmadık bir isim."
+    },
+    {
+     "en": "It's [unusual] for him to be late.",
+     "tr": "Onun geç kalması alışılmadık bir şey."
+    }
+   ],
+   "similar": [
+    "rare",
+    "rarely"
+   ],
+   "wrong": [
+    "kalıcı",
+    "kalın"
+   ]
+  },
+  {
+   "word": "borrow",
+   "rank": 1880,
+   "pos": "v",
+   "tr": "ödünç almak",
+   "note": "Ödünç almak borrow, ödünç vermek lend.",
+   "examples": [
+    {
+     "en": "Can I [borrow] your pen?",
+     "tr": "Kalemini ödünç alabilir miyim?"
+    },
+    {
+     "en": "She [borrowed] money from her sister.",
+     "tr": "Kız kardeşinden borç aldı."
+    }
+   ],
+   "pair": {
+    "en": "I borrowed this book [from] Ali.",
+    "tr": "Bu kitabı Ali'den ödünç aldım."
+   },
+   "similar": [
+    "hire",
+    "owe",
+    "purchase"
+   ],
+   "wrong": [
+    "karşılaşmak",
+    "donmak"
+   ]
+  },
+  {
+   "word": "abroad",
+   "rank": 1883,
+   "pos": "adv",
+   "tr": "yurt dışında, yurt dışına",
+   "note": "Önüne to gelmez: go abroad. (\"go to abroad\" denmez)",
+   "examples": [
+    {
+     "en": "He studied [abroad].",
+     "tr": "Yurt dışında okudu."
+    },
+    {
+     "en": "We go [abroad] every summer.",
+     "tr": "Her yaz yurt dışına gideriz."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "bu arada",
+    "belki, muhtemelen"
+   ]
+  },
+  {
+   "word": "capable",
+   "rank": 1885,
+   "pos": "adj",
+   "tr": "yapabilecek durumda, yetenekli",
+   "note": "capable of + -ing: capable of doing it.",
+   "examples": [
+    {
+     "en": "She is [capable] of doing it alone.",
+     "tr": "Bunu tek başına yapabilir."
+    },
+    {
+     "en": "He is a very [capable] doctor.",
+     "tr": "Çok yetenekli bir doktor."
+    }
+   ],
+   "pair": {
+    "en": "She is capable [of] winning.",
+    "tr": "Kazanabilecek durumda."
+   },
+   "similar": [],
+   "wrong": [
+    "değerli",
+    "keskin"
+   ]
+  },
+  {
+   "word": "proud",
+   "rank": 1890,
+   "pos": "adj",
+   "tr": "gururlu",
+   "note": "proud of: proud of you. (\"proud with\" denmez)",
+   "examples": [
+    {
+     "en": "I'm [proud] of you.",
+     "tr": "Seninle gurur duyuyorum."
+    },
+    {
+     "en": "She was [proud] of her work.",
+     "tr": "İşiyle gurur duyuyordu."
+    }
+   ],
+   "pair": {
+    "en": "We are proud [of] you.",
+    "tr": "Seninle gurur duyuyoruz."
+   },
+   "similar": [],
+   "wrong": [
+    "kalıcı",
+    "keskin"
+   ]
+  },
+  {
+   "word": "emergency",
+   "rank": 1891,
+   "pos": "n",
+   "tr": "acil durum",
+   "note": "in an emergency; emergency exit: acil çıkış.",
+   "examples": [
+    {
+     "en": "Call this number in an [emergency].",
+     "tr": "Acil durumda bu numarayı ara."
+    },
+    {
+     "en": "The plane made an [emergency] landing.",
+     "tr": "Uçak acil iniş yaptı."
+    }
+   ],
+   "pair": {
+    "en": "Call me [in] an emergency.",
+    "tr": "Acil bir durumda beni ara."
+   },
+   "similar": [],
+   "wrong": [
+    "öncelik",
+    "boşluk, fark"
+   ]
+  },
+  {
+   "word": "valuable",
+   "rank": 1898,
+   "pos": "adj",
+   "tr": "değerli",
+   "note": "invaluable \"değersiz\" değil, \"paha biçilmez\" demektir.",
+   "examples": [
+    {
+     "en": "Your time is [valuable].",
+     "tr": "Zamanın değerli."
+    },
+    {
+     "en": "The ring is very [valuable].",
+     "tr": "Yüzük çok değerli."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kalıcı",
+    "hayatta, canlı"
+   ]
+  },
+  {
+   "word": "approximately",
+   "rank": 1902,
+   "pos": "adv",
+   "tr": "yaklaşık olarak",
+   "note": "Günlük dilde about yeter.",
+   "examples": [
+    {
+     "en": "It takes [approximately] an hour.",
+     "tr": "Yaklaşık bir saat sürüyor."
+    },
+    {
+     "en": "[Approximately] 50 people came.",
+     "tr": "Yaklaşık 50 kişi geldi."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "belki, muhtemelen",
+    "yalnızca"
+   ]
+  },
+  {
+   "word": "encounter",
+   "rank": 1912,
+   "pos": "v",
+   "tr": "karşılaşmak",
+   "note": "Beklemeden karşılaşmak. Günlük: come across.",
+   "examples": [
+    {
+     "en": "We [encountered] a few problems.",
+     "tr": "Birkaç sorunla karşılaştık."
+    },
+    {
+     "en": "I [encountered] a bear in the forest.",
+     "tr": "Ormanda bir ayıyla karşılaştım."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "peşinden gitmek",
+    "terk etmek"
+   ]
+  },
+  {
+   "word": "breathe",
+   "rank": 1914,
+   "pos": "v",
+   "tr": "nefes almak",
+   "note": "breathe fiil, breath isim: take a deep breath.",
+   "examples": [
+    {
+     "en": "[Breathe] slowly.",
+     "tr": "Yavaşça nefes al."
+    },
+    {
+     "en": "I can't [breathe] in here.",
+     "tr": "Burada nefes alamıyorum."
+    }
+   ],
+   "pair": {
+    "en": "Take a deep [breath].",
+    "tr": "Derin bir nefes al."
+   },
+   "similar": [],
+   "wrong": [
+    "hak etmek",
+    "ödünç almak"
+   ]
+  },
+  {
+   "word": "confuse",
+   "rank": 1919,
+   "pos": "v",
+   "tr": "kafasını karıştırmak",
+   "note": "Kişi confused, şey confusing.",
+   "examples": [
+    {
+     "en": "These rules [confuse] me.",
+     "tr": "Bu kurallar kafamı karıştırıyor."
+    },
+    {
+     "en": "People always [confuse] the twins.",
+     "tr": "İnsanlar ikizleri hep karıştırır."
+    }
+   ],
+   "pair": {
+    "en": "I'm [confused] about the date.",
+    "tr": "Tarih konusunda kafam karıştı.",
+    "hint": "confuse"
+   },
+   "similar": [],
+   "wrong": [
+    "karşılaşmak",
+    "donmak"
+   ]
+  },
+  {
+   "word": "sufficient",
+   "rank": 1932,
+   "pos": "adj",
+   "tr": "yeterli",
+   "note": "enough'ın resmî hâli.",
+   "examples": [
+    {
+     "en": "We don't have [sufficient] time.",
+     "tr": "Yeterli zamanımız yok."
+    },
+    {
+     "en": "One example is [sufficient].",
+     "tr": "Bir örnek yeterli."
+    }
+   ],
+   "similar": [
+    "appropriate",
+    "essential",
+    "necessary"
+   ],
+   "wrong": [
+    "yapabilecek durumda, yetenekli",
+    "üzgün"
+   ]
+  },
+  {
+   "word": "comfort",
+   "rank": 1945,
+   "pos": "n",
+   "tr": "rahatlık, teselli",
+   "note": "Rahat (sıfat): comfortable.",
+   "examples": [
+    {
+     "en": "I dress for [comfort].",
+     "tr": "Rahatlık için giyinirim."
+    },
+    {
+     "en": "His words gave me [comfort].",
+     "tr": "Sözleri beni teselli etti."
+    }
+   ],
+   "similar": [
+    "relief",
+    "silence"
+   ],
+   "wrong": [
+    "alışkanlık",
+    "niyet"
+   ]
+  },
+  {
+   "word": "criticism",
+   "rank": 1956,
+   "pos": "n",
+   "tr": "eleştiri",
+   "note": "Fiili criticize, kişi critic.",
+   "examples": [
+    {
+     "en": "He can't accept [criticism].",
+     "tr": "Eleştiriyi kabul edemiyor."
+    },
+    {
+     "en": "The plan received a lot of [criticism].",
+     "tr": "Plan çok eleştiri aldı."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "alışkanlık",
+    "yaralanma"
+   ]
+  },
+  {
+   "word": "abandon",
+   "rank": 1965,
+   "pos": "v",
+   "tr": "terk etmek",
+   "note": "leave'den ağırdır: bırakıp geri dönmemek.",
+   "examples": [
+    {
+     "en": "They [abandoned] the old car.",
+     "tr": "Eski arabayı terk ettiler."
+    },
+    {
+     "en": "He would never [abandon] his family.",
+     "tr": "Ailesini asla terk etmez."
+    }
+   ],
+   "similar": [
+    "avoid",
+    "disappear",
+    "escape"
+   ],
+   "wrong": [
+    "rahatsız etmek",
+    "borçlu olmak"
+   ]
+  },
+  {
+   "word": "silence",
+   "rank": 1967,
+   "pos": "n",
+   "tr": "sessizlik",
+   "note": "Sıfatı silent. in silence: sessizce.",
+   "examples": [
+    {
+     "en": "They sat in [silence].",
+     "tr": "Sessizlik içinde oturdular."
+    },
+    {
+     "en": "A loud noise broke the [silence].",
+     "tr": "Yüksek bir ses sessizliği bozdu."
+    }
+   ],
+   "pair": {
+    "en": "They ate [in] silence.",
+    "tr": "Sessizce yemek yediler."
+   },
+   "similar": [
+    "comfort",
+    "relief"
+   ],
+   "wrong": [
+    "yaralanma",
+    "ün, itibar"
+   ]
+  },
+  {
+   "word": "rapidly",
+   "rank": 1968,
+   "pos": "adv",
+   "tr": "hızla",
+   "note": "quickly'den resmîdir; büyüme ve değişim için.",
+   "examples": [
+    {
+     "en": "The city is growing [rapidly].",
+     "tr": "Şehir hızla büyüyor."
+    },
+    {
+     "en": "Technology changes [rapidly].",
+     "tr": "Teknoloji hızla değişiyor."
+    }
+   ],
+   "similar": [
+    "eventually",
+    "immediately",
+    "suddenly"
+   ],
+   "wrong": [
+    "temelde, aslında",
+    "şu anda"
+   ]
+  },
+  {
+   "word": "efficient",
+   "rank": 1969,
+   "pos": "adj",
+   "tr": "verimli",
+   "note": "efficient az emekle iş görür; effective sonuç verir.",
+   "examples": [
+    {
+     "en": "This is a more [efficient] way.",
+     "tr": "Bu daha verimli bir yol."
+    },
+    {
+     "en": "She is a very [efficient] worker.",
+     "tr": "Çok verimli çalışan biri."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "kalın",
+    "uçsuz bucaksız, çok büyük"
+   ]
+  },
+  {
+   "word": "grateful",
+   "rank": 1977,
+   "pos": "adj",
+   "tr": "minnettar",
+   "note": "Yazılışı grEAT değil grATE: grateful.",
+   "examples": [
+    {
+     "en": "I'm [grateful] for your support.",
+     "tr": "Desteğin için minnettarım."
+    },
+    {
+     "en": "He was [grateful] to be alive.",
+     "tr": "Hayatta olduğu için şükrediyordu."
+    }
+   ],
+   "pair": {
+    "en": "I'm grateful [for] your help.",
+    "tr": "Yardımın için minnettarım."
+   },
+   "similar": [],
+   "wrong": [
+    "uçsuz bucaksız, çok büyük",
+    "yeterli"
+   ]
+  },
+  {
+   "word": "fault",
+   "rank": 1995,
+   "pos": "n",
+   "tr": "suç, kusur",
+   "note": "It's my fault: \"Benim suçum.\"",
+   "examples": [
+    {
+     "en": "It's not your [fault].",
+     "tr": "Bu senin suçun değil."
+    },
+    {
+     "en": "Whose [fault] was it?",
+     "tr": "Kimin suçuydu?"
+    }
+   ],
+   "similar": [
+    "damage",
+    "destroy",
+    "injury",
+    "loss"
+   ],
+   "wrong": [
+    "alışkanlık",
+    "rahatlık, teselli"
+   ]
+  },
+  {
+   "word": "thick",
+   "rank": 2000,
+   "pos": "adj",
+   "tr": "kalın",
+   "note": "Kitap, duvar thick; insan için fat ya da big.",
+   "examples": [
+    {
+     "en": "He wore a [thick] coat.",
+     "tr": "Kalın bir palto giyiyordu."
+    },
+    {
+     "en": "The ice is not [thick] enough.",
+     "tr": "Buz yeterince kalın değil."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "üzgün",
+    "kalıcı"
+   ]
+  },
+  {
+   "word": "negotiate",
+   "rank": 2002,
+   "pos": "v",
+   "tr": "müzakere etmek, pazarlık etmek",
+   "note": "negotiate with someone over something.",
+   "examples": [
+    {
+     "en": "We [negotiated] a better price.",
+     "tr": "Pazarlıkla daha iyi bir fiyat aldık."
+    },
+    {
+     "en": "They refused to [negotiate].",
+     "tr": "Müzakere etmeyi reddettiler."
+    }
+   ],
+   "similar": [
+    "argue",
+    "discuss"
+   ],
+   "wrong": [
+    "nefes almak",
+    "borçlu olmak"
+   ]
+  },
+  {
+   "word": "upset",
+   "rank": 2025,
+   "pos": "adj",
+   "tr": "üzgün",
+   "note": "upset about: Kızgın değil, üzgün ve sarsılmış.",
+   "examples": [
+    {
+     "en": "Why are you so [upset]?",
+     "tr": "Neden bu kadar üzgünsün?"
+    },
+    {
+     "en": "She was [upset] about the news.",
+     "tr": "Habere üzülmüştü."
+    }
+   ],
+   "pair": {
+    "en": "She's upset [about] the news.",
+    "tr": "Habere üzüldü."
+   },
+   "similar": [],
+   "wrong": [
+    "dürüst",
+    "geçici"
+   ]
+  },
+  {
+   "word": "honest",
+   "rank": 2035,
+   "pos": "adj",
+   "tr": "dürüst",
+   "note": "h okunmaz: an honest man.",
+   "examples": [
+    {
+     "en": "Be [honest] with me.",
+     "tr": "Bana karşı dürüst ol."
+    },
+    {
+     "en": "To be [honest], I didn't like it.",
+     "tr": "Dürüst olmak gerekirse beğenmedim."
+    }
+   ],
+   "similar": [],
+   "wrong": [
+    "keskin",
+    "verimli"
+   ]
+  },
+  {
+   "word": "owe",
+   "rank": 2053,
+   "pos": "v",
+   "tr": "borçlu olmak",
+   "note": "owe someone something: I owe you money.",
+   "examples": [
+    {
+     "en": "I [owe] you ten dollars.",
+     "tr": "Sana on dolar borçluyum."
+    },
+    {
+     "en": "You [owe] me an apology.",
+     "tr": "Bana bir özür borçlusun."
+    }
+   ],
+   "pair": {
+    "en": "You owe me [an] apology.",
+    "tr": "Bana bir özür borçlusun."
+   },
+   "similar": [
+    "borrow",
+    "hire",
+    "purchase"
+   ],
+   "wrong": [
+    "terk etmek",
+    "korkutmak"
+   ]
+  },
+  {
+   "word": "persuade",
+   "rank": 2091,
+   "pos": "v",
+   "tr": "ikna etmek",
+   "note": "persuade someone to do: He persuaded me to stay.",
+   "examples": [
+    {
+     "en": "I [persuaded] him to come.",
+     "tr": "Onu gelmeye ikna ettim."
+    },
+    {
+     "en": "You can't [persuade] her to change.",
+     "tr": "Onu değişmeye ikna edemezsin."
+    }
+   ],
+   "pair": {
+    "en": "He persuaded me [to] come.",
+    "tr": "Beni gelmeye ikna etti."
+   },
+   "similar": [
+    "convince",
+    "encourage"
+   ],
+   "wrong": [
+    "hayal kırıklığına uğratmak",
+    "donmak"
+   ]
+  },
+  {
+   "word": "rarely",
+   "rank": 2149,
+   "pos": "adv",
+   "tr": "nadiren",
+   "note": "Zaten olumsuzdur: I rarely go. (\"don't rarely\" denmez)",
+   "examples": [
+    {
+     "en": "I [rarely] eat meat.",
+     "tr": "Nadiren et yerim."
+    },
+    {
+     "en": "He is [rarely] at home.",
+     "tr": "Nadiren evdedir."
+    }
+   ],
+   "similar": [
+    "rare",
+    "unusual"
+   ],
+   "wrong": [
+    "sık sık",
+    "elbette, herhâlde"
+   ]
+  },
+  {
+   "word": "scare",
+   "rank": 2156,
+   "pos": "v",
+   "tr": "korkutmak",
+   "note": "Kişi scared, şey scary. scared of: -den korkan.",
+   "examples": [
+    {
+     "en": "You [scared] me!",
+     "tr": "Beni korkuttun!"
+    },
+    {
+     "en": "Loud noises [scare] the baby.",
+     "tr": "Yüksek sesler bebeği korkutuyor."
+    }
+   ],
+   "pair": {
+    "en": "I'm [scared] of dogs.",
+    "tr": "Köpeklerden korkarım.",
+    "hint": "scare"
+   },
+   "similar": [
+    "hurt",
+    "threaten"
+   ],
+   "wrong": [
+    "hak etmek",
+    "ikna etmek"
+   ]
+  },
+  {
+   "word": "overcome",
+   "rank": 2222,
+   "pos": "v",
+   "tr": "üstesinden gelmek",
+   "note": "overcame, overcome: üçüncü hâl yine overcome.",
+   "examples": [
+    {
+     "en": "She [overcame] her fear.",
+     "tr": "Korkusunun üstesinden geldi."
+    },
+    {
+     "en": "We can [overcome] this problem.",
+     "tr": "Bu sorunun üstesinden gelebiliriz."
+    }
+   ],
+   "similar": [
+    "achieve",
+    "acquire",
+    "earn",
+    "gain",
+    "succeed"
+   ],
+   "wrong": [
+    "ödünç almak",
+    "hak etmek"
+   ]
+  },
+  {
+   "word": "behave",
+   "rank": 2248,
+   "pos": "v",
+   "tr": "davranmak",
+   "note": "Behave yourself! \"Uslu dur!\" İsmi behavior.",
+   "examples": [
+    {
+     "en": "Please [behave] yourself.",
+     "tr": "Lütfen uslu dur."
+    },
+    {
+     "en": "He [behaved] like a child.",
+     "tr": "Çocuk gibi davrandı."
+    }
+   ],
+   "similar": [
+    "treat"
+   ],
+   "wrong": [
+    "pişman olmak",
+    "üstesinden gelmek"
+   ]
+  },
+  {
+   "word": "apologize",
+   "rank": 2301,
+   "pos": "v",
+   "tr": "özür dilemek",
+   "note": "apologize to someone for something.",
+   "examples": [
+    {
+     "en": "I [apologize] for the mistake.",
+     "tr": "Hata için özür dilerim."
+    },
+    {
+     "en": "He never [apologized] to her.",
+     "tr": "Ondan hiç özür dilemedi."
+    }
+   ],
+   "pair": {
+    "en": "He apologized [for] being late.",
+    "tr": "Geç kaldığı için özür diledi."
+   },
+   "similar": [],
+   "wrong": [
+    "tereddüt etmek",
+    "üstesinden gelmek"
+   ]
+  },
+  {
+   "word": "regret",
+   "rank": 2391,
+   "pos": "v",
+   "tr": "pişman olmak",
+   "note": "Ardından -ing: I regret saying it. Çift t: regretted.",
+   "examples": [
+    {
+     "en": "I [regret] saying that.",
+     "tr": "Bunu söylediğime pişmanım."
+    },
+    {
+     "en": "You won't [regret] it.",
+     "tr": "Buna pişman olmayacaksın."
+    }
+   ],
+   "pair": {
+    "en": "I regret [selling] my car.",
+    "tr": "Arabamı sattığıma pişmanım.",
+    "hint": "sell"
+   },
+   "similar": [],
+   "wrong": [
+    "kafasını karıştırmak",
+    "ödünç almak"
+   ]
+  },
+  {
+   "word": "pretend",
+   "rank": 2560,
+   "pos": "v",
+   "tr": "-mış gibi yapmak",
+   "note": "pretend to: He pretended to sleep.",
+   "examples": [
+    {
+     "en": "He [pretended] to be asleep.",
+     "tr": "Uyuyormuş gibi yaptı."
+    },
+    {
+     "en": "Don't [pretend] you didn't hear me.",
+     "tr": "Beni duymamış gibi yapma."
+    }
+   ],
+   "pair": {
+    "en": "He pretended [to] sleep.",
+    "tr": "Uyuyormuş gibi yaptı."
+   },
+   "similar": [],
+   "wrong": [
+    "üstesinden gelmek",
+    "davranmak"
+   ]
+  },
+  {
+   "word": "hesitate",
+   "rank": 2631,
+   "pos": "v",
+   "tr": "tereddüt etmek",
+   "note": "Don't hesitate to ask: \"Çekinmeden sor.\"",
+   "examples": [
+    {
+     "en": "Don't [hesitate] to ask.",
+     "tr": "Sormaktan çekinme."
+    },
+    {
+     "en": "She [hesitated] before answering.",
+     "tr": "Yanıtlamadan önce tereddüt etti."
+    }
+   ],
+   "pair": {
+    "en": "Don't hesitate [to] call me.",
+    "tr": "Beni aramaktan çekinme."
+   },
+   "similar": [],
+   "wrong": [
+    "üstesinden gelmek",
+    "kafasını karıştırmak"
+   ]
+  }
+ ]
+}

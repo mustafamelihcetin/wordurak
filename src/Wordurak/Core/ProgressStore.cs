@@ -1,0 +1,67 @@
+using System.Text.Json;
+
+namespace Wordurak.Core;
+
+/// <summary>İlerlemeyi tek JSON dosyasında tutar; bir önceki sürüm yedek olarak yanında durur.</summary>
+public sealed class ProgressStore(string folder, TimeProvider clock)
+{
+    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
+
+    private readonly string _file = Path.Combine(folder, "progress.json");
+    private readonly string _backup = Path.Combine(folder, "progress.backup.json");
+    private readonly string _temp = Path.Combine(folder, "progress.tmp");
+
+    /// <summary>
+    /// Kayıt yoksa ya da ikisi de kullanılamıyorsa boş ilerleme döner. Bozuk dosyalar ve başka şema
+    /// sürümüyle yazılmış olanlar adı değiştirilerek saklanır.
+    /// Dosya okunamıyorsa (kilitli, izin yok) hata fırlatır: boş başlamak sağlam kaydın üstüne yazardı.
+    /// </summary>
+    public Progress Load()
+    {
+        Directory.CreateDirectory(folder);
+        return Read(_file) ?? Read(_backup) ?? new Progress();
+    }
+
+    public void Save(Progress progress)
+    {
+        progress.Version = Progress.CurrentVersion;
+        using (var stream = new FileStream(_temp, FileMode.Create, FileAccess.Write))
+        {
+            JsonSerializer.Serialize(stream, progress, Json);
+            stream.Flush(flushToDisk: true);
+        }
+
+        if (File.Exists(_file))
+            File.Replace(_temp, _file, _backup);
+        else
+            File.Move(_temp, _file);
+    }
+
+    private Progress? Read(string path)
+    {
+        if (!File.Exists(path))
+            return null;
+        var problem = "corrupt";
+        try
+        {
+            var progress = JsonSerializer.Deserialize<Progress>(File.ReadAllBytes(path));
+            if (IsSound(progress))
+                return progress;
+            if (progress is not null && progress.Version != Progress.CurrentVersion)
+                problem = "other-version";
+        }
+        catch (JsonException)
+        {
+            // Aşağıda bozuk dosya olarak saklanıyor.
+        }
+
+        // Yerinde bırakılsaydı bir sonraki kayıt onu sağlam yedeğin üstüne taşırdı.
+        var stamp = clock.GetUtcNow().ToString("yyyyMMdd-HHmmssfff");
+        File.Move(path, Path.Combine(folder, $"{Path.GetFileNameWithoutExtension(path)}.{problem}-{stamp}.json"));
+        return null;
+    }
+
+    private static bool IsSound(Progress? progress) =>
+        progress is { Version: Progress.CurrentVersion, Words: not null }
+        && progress.Words.Values.All(entry => entry is { Step: >= 1 and <= Scheduler.LastStep });
+}

@@ -1,0 +1,211 @@
+namespace Wordurak.Core;
+
+/// <summary>Yanıttan sonra kartta ne görüneceği.</summary>
+/// <param name="IsFinal">false ise soru açık kalır ve bir kez daha denenir.</param>
+public sealed record Outcome(bool IsFinal, string Message, IReadOnlyList<LetterMark> Marks, bool ShowNote);
+
+/// <summary>Şeritte duran kelimeyi yönetir: ne zaman değişir, yanıt ne yapar, ne zaman diske yazılır.</summary>
+public sealed class Session
+{
+    private static readonly TimeSpan ShortestDisplay = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan ShortestIdle = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan LongestIdle = TimeSpan.FromMinutes(5);
+
+    private readonly WordBook _book;
+    private readonly Progress _progress;
+    private readonly Action<Progress> _save;
+    private readonly TimeProvider _clock;
+    private bool _unsaved;
+
+    /// <param name="save">İlerlemeyi diske yazar; dönmeden yazmış olmalıdır.</param>
+    public Session(WordBook book, Progress progress, Action<Progress> save, TimeProvider clock)
+    {
+        (_book, _progress, _save, _clock) = (book, progress, save, clock);
+
+        if (book.Find(progress.CurrentWord) is { } word && progress.Words.TryGetValue(word.Text, out var entry) && !entry.Finished)
+            Current = new Exercise(word, entry.Step, entry.Exam);
+        else
+            progress.CurrentWord = null;
+    }
+
+    /// <summary>Şeritte duran soru. Sonuçlandıktan sonra da sıradaki gelene kadar aynı kalır.</summary>
+    public Exercise? Current { get; private set; }
+
+    public bool AwaitsReply => _progress.CurrentWord is not null;
+
+    /// <summary>Kart kapanıp yeniden açılınca kutuya geri konacak yarım yazı.</summary>
+    public string Draft => Entry.Draft ?? "";
+
+    /// <summary>İlk denemede yanlış yazılmış ve ikinci hak bekliyorsa ilk denemenin sonucu.</summary>
+    public Outcome? PendingRetry => Entry.WrongTry is { } typed ? Retry(AnswerCheck.Run(_book, Current!, typed)) : null;
+
+    public bool LevelAsked => _progress.LevelAsked;
+
+    /// <summary>Atanınca diske yazılır.</summary>
+    public Settings Settings
+    {
+        get => _progress.Settings;
+        set
+        {
+            _progress.Settings = value;
+            Save();
+        }
+    }
+
+    public bool HiddenToday
+    {
+        get => _progress.HiddenOn == Today;
+        set
+        {
+            _progress.HiddenOn = value ? Today : null;
+            Save();
+        }
+    }
+
+    private DateOnly Today => Scheduler.LocalDay(_clock.GetUtcNow(), _clock.LocalTimeZone);
+
+    private WordProgress Entry => _progress.Words[_progress.CurrentWord!];
+
+    /// <summary>
+    /// Uygun andaysa sıradaki kelimeye geçer. Kullanıcı yazarken (boşta süresi kısa), başında değilken
+    /// (boşta süresi uzun) ya da şeritle ilgilenirken hiçbir şey değişmez.
+    /// </summary>
+    /// <returns><see cref="Current"/> değiştiyse true.</returns>
+    public bool Advance(TimeSpan idle, bool inUse)
+    {
+        if (inUse || idle < ShortestIdle || idle > LongestIdle)
+            return false;
+
+        var now = _clock.GetUtcNow();
+        Scheduler.PullBackFromFuture(_progress, now);
+        if (AwaitsReply && now - _progress.CurrentSince < ShortestDisplay)
+            return false;
+
+        var next = Scheduler.Next(_book, _progress, now, _clock.LocalTimeZone);
+        if (next is null)
+        {
+            if (AwaitsReply || Current is null)
+                return false;
+            Current = null;
+            return true;
+        }
+
+        var entry = Scheduler.MarkShown(_progress, next, now);
+        _progress.CurrentWord = next.Text;
+        _progress.CurrentSince = now;
+        Current = new Exercise(next, entry.Step, entry.Exam);
+        Save();
+        return true;
+    }
+
+    /// <summary>Harfleri dizilen ya da yazılan yanıtı denetler.</summary>
+    public Outcome Submit(string typed)
+    {
+        var exercise = Current!;
+        var check = AnswerCheck.Run(_book, exercise, typed);
+        switch (check.Verdict)
+        {
+            case Verdict.Right:
+                var first = Entry.WrongTry is null;
+                Finish(first);
+                return new(true, first ? "Doğru." : "Oldu. Yarın bir daha bakalım.", [], ShowNote: exercise.Step == 5);
+
+            case Verdict.Similar when !Entry.SimilarForgiven:
+                Entry.SimilarForgiven = true;
+                Save();
+                return Retry(check);
+
+            case Verdict.Similar or Verdict.Wrong when Entry.WrongTry is null:
+                Entry.WrongTry = typed;
+                Save();
+                return Retry(check);
+
+            default:
+                return GiveUp();
+        }
+    }
+
+    /// <summary>"Bilmiyorum" ya da ikinci yanlış: doğru yanıt gösterilir.</summary>
+    public Outcome GiveUp()
+    {
+        var answer = Current!.Answer;
+        Finish(passed: false);
+        return new(true, $"Doğrusu “{answer}”. Yarın yeniden sorarım.", [], ShowNote: true);
+    }
+
+    /// <summary>1. adımdaki tahmin. Yeniden denetilmez; doğru anlam her durumda gösterilir.</summary>
+    /// <param name="option">Seçilen anlam; "Bilmiyorum, göster" için null.</param>
+    public Outcome Guess(string? option)
+    {
+        var meaning = Current!.Word.Tr;
+        Finish(passed: option == meaning);
+        var message = option is null ? "" : option == meaning ? "Doğru." : $"“{option}” değil, “{meaning}” demek.";
+        return new(true, message, [], ShowNote: true);
+    }
+
+    /// <summary>"Bunu biliyorum": söze inanmaz, 3. adımın sorusunu sorar.</summary>
+    public void StartExam()
+    {
+        Entry.Exam = true;
+        Current = Current! with { Exam = true };
+        Save();
+    }
+
+    public void KeepDraft(string draft)
+    {
+        if (!AwaitsReply || draft == Draft)
+            return;
+        Entry.Draft = draft;
+        Save();
+    }
+
+    public void MarkLevelAsked()
+    {
+        _progress.LevelAsked = true;
+        Save();
+    }
+
+    /// <summary>Seviye ölçümünde doğru bilinen kelime. Yola girmiş kelimenin yeri değişmez.</summary>
+    public void SkipAhead(Word word)
+    {
+        if (_progress.Words.TryAdd(word.Text, Scheduler.KnownBefore(_clock.GetUtcNow(), _clock.LocalTimeZone)))
+            Save();
+    }
+
+    /// <summary>"Kelimelerim" sekmesinin listeleri, alfabe sırasında.</summary>
+    public ILookup<bool, Word> WordsByLearned() => _book.Words
+        .Where(w => _progress.Words.ContainsKey(w.Text))
+        .OrderBy(w => w.Text, StringComparer.Ordinal)
+        .ToLookup(w => _progress.Words[w.Text].Learned);
+
+    /// <summary>Önceki kayıt başarısız olduysa (disk dolu, dosya kilitli) yeniden dener.</summary>
+    public void RetrySave()
+    {
+        if (_unsaved)
+            Save();
+    }
+
+    private static Outcome Retry(AnswerCheck check) => new(false, check.Message, check.Marks, ShowNote: false);
+
+    private void Finish(bool passed)
+    {
+        Scheduler.Apply(Entry, passed, _clock.GetUtcNow(), _clock.LocalTimeZone);
+        _progress.CurrentWord = null;
+        _progress.PracticedCount = _progress.PracticedOn == Today ? _progress.PracticedCount + 1 : 1;
+        _progress.PracticedOn = Today;
+        Save();
+    }
+
+    private void Save()
+    {
+        try
+        {
+            _save(_progress);
+            _unsaved = false;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            _unsaved = true;
+        }
+    }
+}
