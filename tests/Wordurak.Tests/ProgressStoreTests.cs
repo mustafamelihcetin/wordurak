@@ -36,7 +36,7 @@ public sealed class ProgressStoreTests : IDisposable
                 ["discuss"] = new WordProgress
                 {
                     Step = 3, Introduced = time, LastShown = time.AddDays(1), Due = time.AddDays(15), Learned = true, Finished = true,
-                    Exam = true, WrongTry = "discus", SimilarForgiven = true, Draft = "disc",
+                    Exam = true, WrongTry = "discus", AlsoForgiven = true, Draft = "disc",
                 },
             },
             CurrentWord = "discuss",
@@ -52,7 +52,7 @@ public sealed class ProgressStoreTests : IDisposable
         var word = read.Words["discuss"];
         Assert.Equal((3, time, time.AddDays(1), time.AddDays(15), true, true),
             (word.Step, word.Introduced, word.LastShown, word.Due, word.Learned, word.Finished));
-        Assert.Equal((true, "discus", true, "disc"), (word.Exam, word.WrongTry, word.SimilarForgiven, word.Draft));
+        Assert.Equal((true, "discus", true, "disc"), (word.Exam, word.WrongTry, word.AlsoForgiven, word.Draft));
         Assert.Equal(("discuss", time), (read.CurrentWord, read.CurrentSince));
         Assert.Equal((new DateOnly(2027, 1, 3), 7), (read.PracticedOn, read.PracticedCount));
         Assert.True(read.LevelAsked);

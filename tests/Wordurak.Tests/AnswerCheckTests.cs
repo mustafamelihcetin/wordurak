@@ -80,28 +80,29 @@ public sealed class AnswerCheckTests
     }
 
     [Fact]
-    public void Benzer_kelime_ayirt_edici_baslangicla_yanitlanir()
+    public void Anlamdas_yanitlarin_hicbiri_Bu_degil_iletisi_almaz()
     {
-        Assert.Equal((Verdict.Similar, "Bu da olabilir; aradığım d… ile başlıyor."),
-            (Check("discuss", 3, "Argue").Verdict, Check("discuss", 3, "argue").Message));
-
-        // Listede aynı harfle başlayan benzerler de var; ipucu ikisini ayırmalı.
         foreach (var word in _book.Words)
         {
-            foreach (var similar in word.Similar)
+            foreach (var also in word.Also ?? [])
             {
-                var check = Check(word.Text, 3, similar);
-                Assert.Equal(Verdict.Similar, check.Verdict);
-                if (word.Text.StartsWith(similar) || similar.StartsWith(word.Text))
+                foreach (var step in word.Pair is null ? new[] { 3, 4, 5, 6, 7 } : [3, 4, 6, 7])
                 {
-                    Assert.EndsWith(similar.Length > word.Text.Length ? "daha kısa." : "daha uzun.", check.Message);
-                    continue;
+                    var check = Check(word.Text, step, also);
+                    Assert.Equal((Verdict.Also, "Bu da olur, ama aradığım başka bir kelime."), (check.Verdict, check.Message));
+                    var answer = new Exercise(word, step).Answer;
+                    Assert.Equal(answer.Length, check.Pattern.Split(' ').Length);
                 }
-                var hint = check.Message.Split("aradığım ")[1].Split('…')[0];
-                Assert.StartsWith(hint, word.Text);
-                Assert.False(similar.StartsWith(hint), $"{word.Text}/{similar}: {hint}");
             }
         }
+    }
+
+    [Fact]
+    public void Karistirilabilecek_kelime_anlamdas_sayilmaz()
+    {
+        // "argue" ile "discuss" aynı günlerde tanıtılmaz ama biri ötekinin yerine doğru değildir.
+        Assert.Contains("argue", _book.Find("discuss")!.Confusable);
+        Assert.Equal((Verdict.Wrong, "Bu değil."), (Check("discuss", 3, "argue").Verdict, Check("discuss", 3, "argue").Message));
     }
 
     [Fact]

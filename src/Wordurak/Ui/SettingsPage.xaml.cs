@@ -7,14 +7,13 @@ namespace Wordurak.Ui;
 /// <summary>Ayarlar sekmesi. Her değişiklik anında kaydedilir; "Kaydet" yoktur.</summary>
 internal partial class SettingsPage : UserControl
 {
-    private readonly WordBook _book;
     private readonly Session _session;
     private readonly Host _host;
     private bool _refreshing;
 
-    public SettingsPage(WordBook book, Session session, Host host)
+    public SettingsPage(Session session, Host host)
     {
-        (_book, _session, _host) = (book, session, host);
+        (_session, _host) = (session, host);
         InitializeComponent();
         foreach (var count in Settings.NewWordChoices)
             NewWordsPicker.Items.Add(new ListBoxItem { Content = count.ToString() });
@@ -56,7 +55,7 @@ internal partial class SettingsPage : UserControl
         _refreshing = true;
         var settings = _session.Settings;
         LevelPicker.SelectedIndex = (int)settings.Level;
-        LevelExamples.Text = LevelCheck.Examples(_book.Words, settings.Level);
+        LevelExamples.Text = LevelCheck.Examples(settings.Level);
         NewWordsPicker.SelectedIndex = Settings.NewWordChoices.ToList().IndexOf(settings.NewWordsPerDay);
         AppearancePicker.SelectedIndex = (int)settings.Appearance;
         // Hiç seçilmediyse şerit sağ alttadır; elle sürüklendiyse hiçbir köşe seçili değildir.

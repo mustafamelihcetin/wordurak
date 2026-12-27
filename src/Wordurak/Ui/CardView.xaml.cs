@@ -14,12 +14,14 @@ internal partial class CardView : UserControl
 {
     private const string GapText = "____";
     private const double UsualHeight = 240;
+    private const int AccidentalClickMilliseconds = 500;
 
     private readonly bool _canSpeak;
     private readonly List<int> _placed = [];
     private Exercise _exercise = null!;
     private string _letters = "";
     private bool _isDone;
+    private long _changedAt;
 
     public CardView(bool canSpeak)
     {
@@ -29,7 +31,9 @@ internal partial class CardView : UserControl
         ShowMeaningButton.Click += (_, _) => Guessed?.Invoke(null);
         GiveUpButton.Click += (_, _) => GaveUp?.Invoke();
         CheckButton.Click += (_, _) => Submitted?.Invoke(AnswerBox.Text);
-        DoneButton.Click += (_, _) => CloseRequested?.Invoke();
+        EnoughButton.Click += (_, _) => CloseRequested?.Invoke();
+        ContinueButton.Click += (_, _) => ContinueRequested?.Invoke();
+        ExtendButton.Click += (_, _) => ExtendRequested?.Invoke();
         SettingsButton.Click += (_, _) => SettingsRequested?.Invoke();
         SoundButton.Click += (_, _) => SoundRequested?.Invoke($"{_exercise.Word.Text}. {_exercise.Sentence.Plain}");
         AnswerBox.PreviewMouseLeftButtonDown += (_, _) => TypingRequested?.Invoke();
@@ -43,6 +47,8 @@ internal partial class CardView : UserControl
     public event Action? ExamRequested;
     public event Action? TypingRequested;
     public event Action? CloseRequested;
+    public event Action? ContinueRequested;
+    public event Action? ExtendRequested;
     public event Action? SettingsRequested;
     public event Action<string>? SoundRequested;
 
@@ -58,11 +64,13 @@ internal partial class CardView : UserControl
 
     /// <param name="draft">Daha önce yarım bırakılan yanıt.</param>
     /// <param name="pending">İlk denemesi yanlış çıkmış sorunun durumu; yoksa null.</param>
-    public void Show(Exercise exercise, string draft, Outcome? pending)
+    /// <param name="isFirstEver">Yöntemi tek satırla anlat.</param>
+    public void Show(Exercise exercise, string draft, Outcome? pending, bool isFirstEver = false)
     {
         _exercise = exercise;
         _isDone = false;
-        MinHeight = UsualHeight;
+        _changedAt = Environment.TickCount64;
+        MinHeight = Math.Max(MinHeight, UsualHeight);
 
         var isGuess = exercise.Kind == ExerciseKind.Guess;
         var gap = exercise.Gap;
@@ -71,7 +79,9 @@ internal partial class CardView : UserControl
         // Boşluk sorusunda cümlenin Türkçesi yeter; kelime sorusunda sorulan, anlamın kendisidir.
         ShowText(Meaning, !isGuess && gap is null ? exercise.Word.Tr : "");
         ShowText(Translation, gap?.Tr ?? "");
-        ShowText(Note, "");
+        ShowText(Note, isFirstEver ? "Bu kelimeyi birkaç gün boyunca farklı yollardan soracağım." : "");
+        ShowText(WhatNext, "");
+        ShowText(RestText, "");
         ShowText(Message, isGuess ? $"Sence {exercise.Word.Text} ne demek?" : "");
 
         SentenceText.Visibility = VisibleIf(isGuess || gap is not null);
@@ -86,7 +96,7 @@ internal partial class CardView : UserControl
         Typing.Visibility = VisibleIf(exercise.Kind == ExerciseKind.Type);
         AnswerFooter.Visibility = VisibleIf(!isGuess);
         CheckButton.Visibility = VisibleIf(exercise.Kind == ExerciseKind.Type);
-        DoneButton.Visibility = Visibility.Collapsed;
+        DoneFooter.Visibility = Visibility.Collapsed;
         MarkedTry.Visibility = Visibility.Collapsed;
 
         switch (exercise.Kind)
@@ -111,6 +121,27 @@ internal partial class CardView : UserControl
         KeepHeight();
     }
 
+    /// <summary>Şeritte nokta dururken: sorulacak bir şey yok.</summary>
+    public void ShowRest(Rest rest)
+    {
+        _isDone = true;
+        _changedAt = Environment.TickCount64;
+        Heading.Text = rest.Message;
+        SoundButton.Visibility = Visibility.Collapsed;
+        SentenceText.Visibility = Visibility.Collapsed;
+        foreach (var text in new[] { Meaning, Translation, Message, Note, WhatNext })
+            ShowText(text, "");
+        HideQuestion();
+        ShowDone(rest);
+        ShowText(RestText, rest.Tomorrow);
+        // Yanıt beklemeyen karta kapatma düğmesi gerekmez; imleç çekilince kapanır.
+        EnoughButton.Visibility = Visibility.Collapsed;
+        KeepHeight();
+    }
+
+    /// <summary>Kart kapandı; bir sonraki açılış kendi boyuyla başlar.</summary>
+    public void ResetHeight() => MinHeight = 0;
+
     public void ShowOutcome(Outcome outcome)
     {
         if (outcome.IsFinal)
@@ -120,12 +151,25 @@ internal partial class CardView : UserControl
         KeepHeight();
     }
 
+    /// <summary>Yalnız kart zaten etkinken çağrılır.</summary>
     public void FocusAnswer()
     {
         if (_isDone)
-            DoneButton.Focus();
+        {
+            DefaultButton.Focusable = true;
+            DefaultButton.Focus();
+        }
         else
             AnswerBox.Focus();
+    }
+
+    /// <summary>
+    /// "Devam"a çift tıklanınca ikinci tık, aynı yere gelen yeni düğmeye ("Bilmiyorum, göster") basardı.
+    /// </summary>
+    protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        base.OnPreviewMouseLeftButtonDown(e);
+        e.Handled |= e.ClickCount > 1 && Environment.TickCount64 - _changedAt < AccidentalClickMilliseconds;
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
@@ -143,15 +187,18 @@ internal partial class CardView : UserControl
             if (e.IsRepeat)
                 return;
             if (_isDone)
-                CloseRequested?.Invoke();
-            else
+                (DefaultButton == ContinueButton ? ContinueRequested : CloseRequested)?.Invoke();
+            else if (_exercise.Kind == ExerciseKind.Type)
                 Submitted?.Invoke(AnswerBox.Text);
         }
     }
 
+    private Button DefaultButton => ContinueButton.Visibility == Visibility.Visible ? ContinueButton : EnoughButton;
+
     private void ShowResult(Outcome outcome)
     {
         _isDone = true;
+        _changedAt = Environment.TickCount64;
         Heading.Text = _exercise.Word.Text;
         SoundButton.Visibility = VisibleIf(_canSpeak);
         ShowText(Meaning, _exercise.Word.Tr);
@@ -160,13 +207,31 @@ internal partial class CardView : UserControl
         ShowText(Translation, _exercise.Sentence.Tr);
         ShowText(Message, outcome.Message);
         ShowText(Note, outcome.ShowNote ? _exercise.Word.Note : "");
+        ShowText(WhatNext, outcome.WhatNext);
+        HideQuestion();
+        ShowDone(outcome.Rest);
+    }
 
+    /// <param name="rest">Sırada soru varsa null.</param>
+    private void ShowDone(Rest? rest)
+    {
+        ShowText(RestText, rest is null ? "" : $"{rest.Message} {rest.Tomorrow}".Trim());
+        // Odaklanabilen düğmeye tıklamak kartı etkinleştirir, kullanıcının yazdığı yerden odağı alırdı.
+        EnoughButton.Focusable = ContinueButton.Focusable = false;
+        EnoughButton.Visibility = Visibility.Visible;
+        EnoughButton.Content = rest is null ? "Yeter" : "Tamam";
+        ContinueButton.Visibility = VisibleIf(rest is null or { CanContinue: true });
+        ExtendButton.Visibility = VisibleIf(rest is { CanExtend: true });
+        DoneFooter.Visibility = Visibility.Visible;
+    }
+
+    private void HideQuestion()
+    {
         OptionList.Visibility = Visibility.Collapsed;
         GuessFooter.Visibility = Visibility.Collapsed;
         Letters.Visibility = Visibility.Collapsed;
         Typing.Visibility = Visibility.Collapsed;
         AnswerFooter.Visibility = Visibility.Collapsed;
-        DoneButton.Visibility = Visibility.Visible;
     }
 
     private void ShowRetry(Outcome outcome)
@@ -179,8 +244,8 @@ internal partial class CardView : UserControl
                 ((Button)Slots.Children[i]).Content = MarkedText([outcome.Marks[i]]);
             return;
         }
-        MarkedTry.Visibility = VisibleIf(outcome.Marks.Count > 0);
-        MarkedTry.Inlines.Clear();
+        MarkedTry.Visibility = VisibleIf(outcome.Marks.Count > 0 || outcome.Pattern != "");
+        MarkedTry.Text = outcome.Pattern;
         MarkedTry.Inlines.AddRange(MarkedText(outcome.Marks).Inlines.ToList());
     }
 
@@ -281,6 +346,8 @@ internal partial class CardView : UserControl
     /// <summary>Kart açıkken yalnız büyüyebilir; soru sonuca dönüşünce kısalıp zıplamaz.</summary>
     private void KeepHeight()
     {
+        // Measure tek başına, içeride değişmiş ama sınırı aynı kalmış ögeleri eski boyuyla sayar.
+        UpdateLayout();
         Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         MinHeight = DesiredSize.Height;
     }

@@ -1,9 +1,10 @@
 using Wordurak.Core;
+using Xunit.Abstractions;
 
 namespace Wordurak.Tests;
 
 /// <summary>Kelime verisinin kendisi. Listeye dokunan biri bir kuralı bozarsa burada görür.</summary>
-public sealed class WordBookTests
+public sealed class WordBookTests(ITestOutputHelper output)
 {
     private readonly WordBook _book = WordBook.Load();
 
@@ -42,10 +43,62 @@ public sealed class WordBookTests
     }
 
     [Fact]
-    public void Benzerlik_iki_yonludur_ve_listede_olan_kelimelerdir()
+    public void Karistirilabilirlik_iki_yonludur_ve_listede_olan_kelimelerdir()
     {
         foreach (var word in _book.Words)
-            Assert.All(word.Similar, s => Assert.Contains(word.Text, _book.Find(s)!.Similar));
+            Assert.All(word.Confusable, c => Assert.Contains(word.Text, _book.Find(c)!.Confusable));
+    }
+
+    [Fact]
+    public void Anlamdas_ve_kabul_listeleri_aranan_yaniti_icermez()
+    {
+        foreach (var word in _book.Words)
+        {
+            Assert.Empty((word.Also ?? []).Intersect(word.Forms, StringComparer.OrdinalIgnoreCase));
+            Assert.DoesNotContain(word.Pair?.Answer, word.Pair?.Accept ?? []);
+            Assert.All(word.Examples, e => Assert.Null(e.Accept));
+        }
+    }
+
+    [Fact]
+    public void Seviyeler_listenin_esit_ucte_birleridir()
+    {
+        foreach (var count in new[] { 300, 299, 100 })
+        {
+            var words = _book.Words.Take(count).ToList();
+            var levels = Enum.GetValues<Level>().Select(l => LevelCheck.WordsOf(words, l)).ToList();
+            Assert.Equal(words, levels.SelectMany(l => l));
+            Assert.All(levels, l => Assert.InRange(l.Count, count / 3, count / 3 + 1));
+        }
+    }
+
+    /// <summary>Liste büyüyecek. Sınırlar, yavaş bir derleme sunucusunda da tutacak kadar geniştir.</summary>
+    [Fact]
+    public void Uc_bin_kelimeyle_acilis_ve_siradakini_secme_hizlidir()
+    {
+        var large = _book with
+        {
+            Words = [.. Enumerable.Range(0, 10).SelectMany(i => _book.Words.Select(w => w with { Text = $"{w.Text}{i}", Rank = w.Rank + i * 10_000 }))],
+        };
+        var json = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(large, System.Text.Json.JsonSerializerOptions.Web);
+        var time = System.Diagnostics.Stopwatch.StartNew();
+        var book = WordBook.Read(new MemoryStream(json));
+        var load = time.Elapsed;
+        Assert.Equal(3000, book.Words.Count);
+
+        var clock = new TestClock();
+        var progress = new Progress { Settings = new Settings { Level = Level.Hard } };
+        foreach (var word in book.Words)
+            progress.Words[word.Text] = new WordProgress { Step = 7, Due = clock.Now.AddDays(20) };
+        progress.Words.Remove(book.Words[^1].Text);
+        time.Restart();
+        for (var i = 0; i < 100; i++)
+            Assert.Equal(book.Words[^1], Scheduler.Next(book, progress, clock.Now, clock.LocalTimeZone, extensions: 0));
+        var next = time.Elapsed / 100;
+
+        output.WriteLine($"açılış {load.TotalMilliseconds:0} ms, sıradaki {next.TotalMilliseconds:0.00} ms");
+        Assert.InRange(load.TotalMilliseconds, 0, 1000);
+        Assert.InRange(next.TotalMilliseconds, 0, 50);
     }
 
     [Fact]
@@ -56,6 +109,13 @@ public sealed class WordBookTests
 
         Assert.Equal(["apply", "başvurmak · a…", "başvurmak · a…", "a…", "apply", "başvurmak · a…", "a…"], Strip("apply"));
         Assert.Equal("d…", Strip("discuss").ElementAt(4)); // eşi yok
+    }
+
+    [Fact]
+    public void Seviye_ornekleri_o_seviyenin_kelimeleridir()
+    {
+        foreach (var level in Enum.GetValues<Level>())
+            Assert.Subset(LevelCheck.WordsOf(_book.Words, level).Select(w => w.Text).ToHashSet(), LevelCheck.Examples(level).Split(" · ").ToHashSet());
     }
 
     [Fact]

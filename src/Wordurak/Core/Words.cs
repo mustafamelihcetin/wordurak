@@ -4,7 +4,8 @@ namespace Wordurak.Core;
 
 /// <param name="En">Yanıtın köşeli ayraçla işaretlendiği cümle: "They [discussed] it."</param>
 /// <param name="Hint">Boşluğun yanında yalın hâli verilen kelime; yalnız bazı eşlerde vardır.</param>
-public sealed record Sentence(string En, string Tr, string? Hint = null)
+/// <param name="Accept">Yaygını işaretli olan yanıtın yanında, doğru sayılan öteki yanıtlar.</param>
+public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOnlyList<string>? Accept = null)
 {
     public string Before => En[..En.IndexOf('[')];
     public string Answer => En[(En.IndexOf('[') + 1)..En.IndexOf(']')];
@@ -13,7 +14,8 @@ public sealed record Sentence(string En, string Tr, string? Hint = null)
 }
 
 /// <param name="Pair">Kelimenin yanında gelen ilgeci ya da biçimi soran cümle; her kelimede yoktur.</param>
-/// <param name="Similar">Türkçesi yakın, birbirinin yerine yazılabilecek kelimeler.</param>
+/// <param name="Confusable">Karışmasın diye aynı günlerde tanıtılmayan kelimeler. Yanıt denetiminde yeri yoktur.</param>
+/// <param name="Also">Kelimenin kendisi sorulurken anlamca doğru ama aranmayan yanıtlar.</param>
 /// <param name="Wrong">Seçeneklerdeki yanlış anlamlar.</param>
 public sealed record Word(
     [property: System.Text.Json.Serialization.JsonPropertyName("word")] string Text,
@@ -21,8 +23,9 @@ public sealed record Word(
     string Tr,
     string Note,
     IReadOnlyList<Sentence> Examples,
-    IReadOnlyList<string> Similar,
+    IReadOnlyList<string> Confusable,
     IReadOnlyList<string> Wrong,
+    IReadOnlyList<string>? Also = null,
     Sentence? Pair = null)
 {
     /// <summary>Kelimenin listemizde geçen bütün biçimleri: discuss, discussed.</summary>
@@ -39,6 +42,11 @@ public sealed record WordBook(IReadOnlyDictionary<string, string[]> Variants, IR
     public static WordBook Load()
     {
         using var stream = typeof(WordBook).Assembly.GetManifestResourceStream("words.json")!;
+        return Read(stream);
+    }
+
+    public static WordBook Read(Stream stream)
+    {
         var book = JsonSerializer.Deserialize<WordBook>(stream, JsonSerializerOptions.Web)!;
         return book with { Words = [.. book.Words.OrderBy(w => w.Rank)] };
     }

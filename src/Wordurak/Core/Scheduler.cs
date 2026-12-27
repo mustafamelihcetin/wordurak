@@ -8,13 +8,19 @@ public static class Scheduler
     /// <summary>Bu kadar kelimenin vakti gelmişse yenisi gelmez.</summary>
     public const int WaitingLimit = 5;
 
+    /// <summary>"Bir kelime daha" bir günde en çok bu kadar denebilir.</summary>
+    public const int ExtensionsPerDay = 5;
+
     /// <summary>
     /// Günde en çok bu kadar alıştırma. Olağan gün, yeni kelime sayısının 7 katıdır (her kelime 7 adım);
     /// biraz fazlası, ara verilince birikenleri sonraki günlere yayar.
     /// </summary>
     public static int ExercisesPerDay(Settings settings) => Math.Max(25, settings.NewWordsPerDay * 8);
 
-    /// <summary>Kelime bu adımı geçmeden benzeri tanıtılmaz.</summary>
+    /// <summary>Bugün kaç kez "Bir kelime daha" dendi.</summary>
+    public static int Extensions(Progress progress, DateOnly today) => progress.ExtendedOn == today ? progress.ExtendedCount : 0;
+
+    /// <summary>Kelime bu adımı geçmeden karıştırılabilecek olanı tanıtılmaz.</summary>
     private const int LastEarlyStep = 3;
 
     private const int LongestWaitDays = 30;
@@ -27,10 +33,11 @@ public static class Scheduler
     /// 2 ile 3 yer değiştirseydi, kelimelere bakıp hiç yanıt vermeyen biri hep aynı iki kelimeyi
     /// görürdü: her biri diğerini "bekleyen" olarak geri çağırırdı.
     /// </summary>
-    public static Word? Next(WordBook book, Progress progress, DateTimeOffset now, TimeZoneInfo zone)
+    /// <param name="extensions">Bugünkü sınırların kaç kez genişletildiği.</param>
+    public static Word? Next(WordBook book, Progress progress, DateTimeOffset now, TimeZoneInfo zone, int extensions)
     {
         var today = LocalDay(now, zone);
-        if (progress.PracticedOn == today && progress.PracticedCount >= ExercisesPerDay(progress.Settings))
+        if (!HasRoomToday(progress, today, extensions))
             return null;
 
         var waiting = book.Words
@@ -46,15 +53,42 @@ public static class Scheduler
             return unseen;
 
         var newToday = progress.Words.Values.Count(p => p.Introduced is { } time && LocalDay(time, zone) == today);
-        if (waiting.Count < WaitingLimit && newToday < progress.Settings.NewWordsPerDay)
+        if (waiting.Count < WaitingLimit && newToday < progress.Settings.NewWordsPerDay + extensions)
         {
             var fresh = LevelCheck.NewWordOrder(book.Words, progress.Settings.Level)
-                .FirstOrDefault(w => !progress.Words.ContainsKey(w.Text) && !w.Similar.Any(s => IsEarly(progress, s)));
+                .FirstOrDefault(w => !progress.Words.ContainsKey(w.Text) && !w.Confusable.Any(s => IsEarly(progress, s)));
             if (fresh is not null)
                 return fresh;
         }
 
         return others.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// "Devam" diyen kullanıcı için sıradaki kelime. Olağan sıra bitince 2. adımın 1 saatlik beklemesi
+    /// aranmaz: o adım ısınmadır, sayılmaz. Az önce yapılan kelime ancak başka kelime kalmadıysa gelir.
+    /// Sayılan adımlar (3 ve sonrası) gününden önce gelmez.
+    /// </summary>
+    public static Word? NextInTour(WordBook book, Progress progress, DateTimeOffset now, TimeZoneInfo zone, int extensions, Word? justDone)
+    {
+        if (Next(book, progress, now, zone, extensions) is { } next)
+            return next;
+        if (!HasRoomToday(progress, LocalDay(now, zone), extensions))
+            return null;
+        // Harfleri bugün yanlış dizilen kelimenin vakti yarının başıdır; o bekleme kısaltılmaz.
+        var tomorrow = StartOfDay(now, 1, zone);
+        return book.Words
+            .Where(w => progress.Words.TryGetValue(w.Text, out var entry) && entry.Step == 2 && entry.Due > now && entry.Due != tomorrow)
+            .OrderBy(w => w == justDone)
+            .ThenBy(w => progress.Words[w.Text].LastShown)
+            .FirstOrDefault();
+    }
+
+    /// <summary>Yarın sorulacak kelimeler.</summary>
+    public static IEnumerable<Word> DueTomorrow(WordBook book, Progress progress, DateTimeOffset now, TimeZoneInfo zone)
+    {
+        var dayAfter = StartOfDay(now, 2, zone);
+        return book.Words.Where(w => progress.Words.TryGetValue(w.Text, out var entry) && !entry.Finished && entry.Due < dayAfter);
     }
 
     public static WordProgress MarkShown(Progress progress, Word word, DateTimeOffset now)
@@ -66,7 +100,7 @@ public static class Scheduler
     }
 
     /// <summary>Biten alıştırmanın sonucunu işler.</summary>
-    /// <param name="passed">Yalnız ilk denemede doğru yanıt için true.</param>
+    /// <param name="passed">İlk denemede doğru yanıt; tanıtım olan 1. adımda her zaman true.</param>
     public static void Apply(WordProgress entry, bool passed, DateTimeOffset now, TimeZoneInfo zone)
     {
         if (passed)
@@ -89,7 +123,7 @@ public static class Scheduler
 
         entry.Exam = false;
         entry.WrongTry = null;
-        entry.SimilarForgiven = false;
+        entry.AlsoForgiven = false;
         entry.Draft = null;
     }
 
@@ -138,6 +172,10 @@ public static class Scheduler
         var midnight = LocalDay(now, zone).AddDays(daysLater).ToDateTime(TimeOnly.MinValue);
         return new DateTimeOffset(midnight, zone.GetUtcOffset(midnight)).ToUniversalTime();
     }
+
+    private static bool HasRoomToday(Progress progress, DateOnly today, int extensions) =>
+        // Eklenen her kelime ilk gün iki alıştırmadır: tahmin ve harflerinden kurma.
+        progress.PracticedOn != today || progress.PracticedCount < ExercisesPerDay(progress.Settings) + 2 * extensions;
 
     private static bool IsEarly(Progress progress, string word) =>
         progress.Words.TryGetValue(word, out var entry) && entry.Step <= LastEarlyStep;

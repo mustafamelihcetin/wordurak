@@ -5,8 +5,8 @@ public enum Verdict
     Right,
     Blank,
 
-    /// <summary>Türkçesi yakın başka bir kelime: yanlış değil ama aranan bu değil.</summary>
-    Similar,
+    /// <summary>Anlamca doğru ama aranan kelime değil.</summary>
+    Also,
     Wrong,
 }
 
@@ -22,7 +22,8 @@ public enum MarkKind
 public readonly record struct LetterMark(char Letter, MarkKind Kind);
 
 /// <summary>Yazılan yanıtın denetimi: doğru mu, değilse nesi yanlış.</summary>
-public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<LetterMark> Marks)
+/// <param name="Pattern">Yalnız <see cref="Verdict.Also"/> için: aranan kelimenin ilk harfi ve harf sayısı.</param>
+public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<LetterMark> Marks, string Pattern = "")
 {
     public static AnswerCheck Run(WordBook book, Exercise exercise, string typed)
     {
@@ -33,14 +34,14 @@ public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<
         var accepted = WithVariants(book, exercise.Answer).ToList();
         if (accepted.Contains(typed))
             return new(Verdict.Right, "", []);
+        if (exercise.Gap?.Accept is { } accept && accept.Select(Normalize).Contains(typed))
+            return new(Verdict.Right, $"“{typed}” da olur, yaygını “{exercise.Answer}”.", []);
 
-        // Eş sorulurken aranan kelimenin kendisi değildir; benzerleri de konu dışıdır.
-        if (!exercise.AsksPair && exercise.Kind == ExerciseKind.Type)
+        // Eş sorulurken aranan kelimenin kendisi değildir; anlamdaşları konu dışıdır.
+        if (!exercise.AsksPair && exercise.Word.Also is { } also && also.Select(Normalize).Contains(typed))
         {
-            var similar = exercise.Word.Similar.Select(book.Find).OfType<Word>()
-                .Any(w => w.Forms.SelectMany(f => WithVariants(book, f)).Contains(typed));
-            if (similar)
-                return new(Verdict.Similar, $"Bu da olabilir; aradığım {Distinguish(accepted[0], typed)}.", []);
+            var pattern = string.Join(' ', accepted[0].Select((letter, i) => i == 0 ? letter : '_'));
+            return new(Verdict.Also, "Bu da olur, ama aradığım başka bir kelime.", [], pattern);
         }
 
         if (exercise.Kind == ExerciseKind.Build)
@@ -154,19 +155,4 @@ public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<
 
     private static bool IsSwap(string typed, string answer, int i, int j) =>
         i > 1 && j > 1 && typed[i - 1] == answer[j - 2] && typed[i - 2] == answer[j - 1] && typed[i - 1] != typed[i - 2];
-
-    /// <summary>Yanıtın yazılandan ayrıldığı yere kadarki başını verir; çoğunlukla tek harftir.</summary>
-    private static string Distinguish(string answer, string typed)
-    {
-        // previous ve previously gibi: ayıran baş, yanıtın neredeyse tamamı olurdu.
-        if (typed.StartsWith(answer, StringComparison.Ordinal))
-            return "daha kısa";
-        if (answer.StartsWith(typed, StringComparison.Ordinal))
-            return "daha uzun";
-
-        var length = 1;
-        while (length < answer.Length && typed.StartsWith(answer[..length], StringComparison.Ordinal))
-            length++;
-        return $"{answer[..length]}… ile başlıyor";
-    }
 }

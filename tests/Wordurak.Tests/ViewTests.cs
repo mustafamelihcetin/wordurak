@@ -40,7 +40,7 @@ public sealed class ViewTests : IDisposable
         _progress.Words[word] = new WordProgress { Step = step, Due = _clock.Now.AddMinutes(-1) };
         _progress.CurrentWord = null;
         _progress.PracticedCount = 0;
-        Assert.True(_session.Advance(TimeSpan.FromSeconds(10), inUse: false));
+        _session.MoveOn();
         var card = new CardView(canSpeak: true);
         (palette ?? Palette.Dark).ApplyTo(card);
         card.Guessed += option => card.ShowOutcome(_session.Guess(option));
@@ -107,7 +107,7 @@ public sealed class ViewTests : IDisposable
         while (card.Draft.Length > 1)
             Click((Button)card.Slots.Children[1]);
         PlaceLetters(card, "iscuss");
-        Assert.Equal("Oldu. Yarın bir daha bakalım.", card.Message.Text);
+        Assert.Equal("Oldu.", card.Message.Text);
         Assert.Equal(2, _progress.Words["discuss"].Step);
     });
 
@@ -133,10 +133,55 @@ public sealed class ViewTests : IDisposable
         {
             var card = Card("discuss", step);
             var focusable = Descendants(card).OfType<Control>()
-                .Where(c => c.Focusable && c != card.AnswerBox && c != card.DoneButton).ToList();
+                .Where(c => c.Focusable && c != card.AnswerBox).ToList();
             Assert.Empty(focusable);
+            card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
+            Assert.False(card.EnoughButton.Focusable || card.ContinueButton.Focusable || card.ExtendButton.Focusable);
         }
-        // "Tamam" yalnız yazarken, kart zaten etkinken odaklanır; tıklamak kartı etkinleştirmez.
+    });
+
+    [Fact]
+    public void Sirada_soru_varsa_Yeter_ve_Devam_yoksa_Tamam_ve_bitti_yazisi_cikar() => OnUiThread(() =>
+    {
+        var card = Card("discuss", 1);
+        card.ShowOutcome(_session.Guess(null));
+        Assert.Equal(("Yeter", Visibility.Visible, Visibility.Collapsed),
+            (card.EnoughButton.Content, card.ContinueButton.Visibility, card.ExtendButton.Visibility));
+        Assert.Equal("Sırada: harflerinden kurmak.", card.WhatNext.Text);
+        var continued = false;
+        card.ContinueRequested += () => continued = true;
+        Click(card.ContinueButton);
+        Assert.True(continued);
+
+        card.ShowOutcome(new Outcome(true, "Doğru.", [], false, "Yarın yeniden sorarım.", new Rest("Bugünlük bitti.", "Yarın: discuss.", false, true)));
+        Assert.Equal(("Tamam", Visibility.Collapsed, Visibility.Visible),
+            (card.EnoughButton.Content, card.ContinueButton.Visibility, card.ExtendButton.Visibility));
+        Assert.Equal("Bugünlük bitti. Yarın: discuss.", card.RestText.Text);
+
+        card.Show(new Exercise(Book.Words[1], 2), "", null);
+        Assert.Equal(("", "", Visibility.Collapsed), (card.WhatNext.Text, card.RestText.Text, card.DoneFooter.Visibility));
+    });
+
+    [Fact]
+    public void Yontem_yalniz_ilk_kartta_anlatilir() => OnUiThread(() =>
+    {
+        var card = new CardView(true);
+        card.Show(new Exercise(Book.Words[0], 1), "", null, isFirstEver: true);
+        Assert.Equal("Bu kelimeyi birkaç gün boyunca farklı yollardan soracağım.", card.Note.Text);
+        card.Show(new Exercise(Book.Words[1], 1), "", null);
+        Assert.Equal("", card.Note.Text);
+    });
+
+    [Fact]
+    public void Serit_soru_yokken_noktadir() => OnUiThread(() =>
+    {
+        var strip = new StripWindow();
+        strip.Show(new Exercise(Book.Words[0], 1));
+        strip.Show(null);
+        var shown = Descendants((DependencyObject)strip.Content).OfType<FrameworkElement>()
+            .Where(e => e is TextBlock or System.Windows.Shapes.Ellipse && e.Visibility == Visibility.Visible && e.IsMeasureValid).ToList();
+        Assert.Contains(shown, e => e is System.Windows.Shapes.Ellipse { Width: 8, Height: 8 });
+        Assert.DoesNotContain(shown, e => e is TextBlock && e.Visibility == Visibility.Visible);
     });
 
     [Fact]
@@ -165,8 +210,10 @@ public sealed class ViewTests : IDisposable
                 var exercise = new Exercise(word, step);
                 card.Show(exercise, "", null);
                 AssertFits(card, 304, 360);
-                card.ShowOutcome(new Outcome(true, $"Doğrusu “{exercise.Answer}”. Yarın yeniden sorarım.", [], true));
-                AssertFits(card, 304, 360);
+                card.ShowOutcome(new Outcome(true, $"Doğrusu “{exercise.Answer}”.", [], true, "Öğrendin. Bir ay sonra son kez sorarım.",
+                    new Rest("Bugünlük bitti.", "Yarın: responsibility, appreciate, acknowledge, recommendation…", false, true)));
+                AssertFits(card, 304, 400);
+                card.ResetHeight();
             }
         }
     });
@@ -193,7 +240,7 @@ public sealed class ViewTests : IDisposable
         page.AppearancePicker.SelectedIndex = 1;
         page.CornerPicker.SelectedIndex = 0;
         Assert.Equal([Corner.TopLeft], _corners);
-        Assert.Equal(LevelCheck.Examples(Book.Words, Level.Hard), page.LevelExamples.Text);
+        Assert.Equal(LevelCheck.Examples(Level.Hard), page.LevelExamples.Text);
 
         var saved = new ProgressStore(_folder, _clock).Load().Settings;
         Assert.Equal(new Settings { Level = Level.Hard, NewWordsPerDay = 5, Appearance = Appearance.Light }, saved);
@@ -340,7 +387,8 @@ public sealed class ViewTests : IDisposable
             CardShots("1-yanlis", "discuss", 1, "merak etmek");
             CardShots("3-dogru", "discuss", 3, "discuss");
             CardShots("3-ikinci", "discuss", 3, "dscuss", "discuss");
-            CardShots("3-benzer", "discuss", 3, "argue");
+            CardShots("3-benzer", "suppose", 3, "guess");
+            CardShots("5-es-kabul", "depend", 5, "upon");
             CardShots("3-bos", "discuss", 3, "");
             CardShots("4-yalin", "discuss", 4, "discuss", "disucssed");
             CardShots("5-es", "apply", 5, "for");
@@ -355,6 +403,26 @@ public sealed class ViewTests : IDisposable
             Shot("kart-2-yarim", tiles);
             PlaceLetters(tiles, "biility");
             Shot("kart-2-karisik", tiles);
+
+            var first = new CardView(true);
+            palette.ApplyTo(first);
+            first.Show(new Exercise(Book.Words[0], 1), "", null, isFirstEver: true);
+            Shot("kart-0-ilk-kart", first);
+            first.ResetHeight();
+            first.Show(new Exercise(Book.Words[0], 2), "", null);
+            first.ShowOutcome(new Outcome(true, "Doğru.", [], false, "Yarın yeniden sorarım.", new Rest("Bugünlük bitti.", "Yarın: discuss, notice.", false, true)));
+            Shot("kart-8-tur-sonu", first);
+            first.ResetHeight();
+            first.ShowRest(new Rest("Bugünlük bitti.", "Yarın: discuss, notice.", false, true));
+            Shot("kart-9-nokta-bitti", first);
+            first.ResetHeight();
+            first.ShowRest(new Rest("Şimdilik bu kadar.", "", true, false));
+            Shot("kart-9-nokta-devam", first);
+
+            var dot = new StripWindow();
+            dot.Apply(palette);
+            dot.Show(null);
+            Shot("serit-nokta", (FrameworkElement)dot.Content);
 
             foreach (var step in new[] { 1, 2, 4 })
             {
@@ -495,8 +563,11 @@ public sealed class ViewTests : IDisposable
         {
             var desk = palette == Palette.Dark ? Colors.DimGray : Colors.Silver;
             context.DrawRectangle(new SolidColorBrush(desk), null, new Rect(0, 0, width, height));
-            context.DrawRectangle(new VisualBrush(element) { Stretch = Stretch.None }, null,
-                new Rect(margin, margin, element.ActualWidth, element.ActualHeight));
+            // Görüş alanı açıkça verilir; verilmezse fırça, gizlenmiş ögeleri de sayıp resmi kaydırır.
+            var size = new Size(element.ActualWidth, element.ActualHeight);
+            context.DrawRectangle(
+                new VisualBrush(element) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(size) },
+                null, new Rect(new Point(margin, margin), size));
         }
         var bitmap = new RenderTargetBitmap((int)(width * zoom), (int)(height * zoom), 96 * zoom, 96 * zoom, PixelFormats.Pbgra32);
         bitmap.Render(picture);

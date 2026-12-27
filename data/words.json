@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "variants": {
   "behavior": [
    "behaviour"
@@ -43,7 +43,7 @@
      "tr": "Bunu öğle yemeğinde görüştüler."
     }
    ],
-   "similar": [
+   "confusable": [
     "argue",
     "negotiate"
    ],
@@ -68,7 +68,11 @@
      "tr": "Sanırım biraz bekleyebiliriz."
     }
    ],
-   "similar": [
+   "also": [
+    "guess",
+    "think"
+   ],
+   "confusable": [
     "assume",
     "estimate",
     "guess"
@@ -98,7 +102,7 @@
     "en": "She wants to apply [for] the job.",
     "tr": "İşe başvurmak istiyor."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "içermek",
     "endişelenmek"
@@ -120,7 +124,7 @@
      "tr": "Gittiğinden oldukça eminim."
     }
    ],
-   "similar": [
+   "confusable": [
     "completely",
     "extremely",
     "nearly",
@@ -149,9 +153,10 @@
    ],
    "pair": {
     "en": "The noise had an [effect] on my sleep.",
-    "tr": "Gürültünün uykuma etkisi oldu."
+    "tr": "Gürültünün uykuma etkisi oldu.",
+    "hint": "affect"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "fark etmek",
     "endişelenmek"
@@ -173,7 +178,7 @@
      "tr": "Son yıllarda fiyatlar yükseldi."
     }
    ],
-   "similar": [
+   "confusable": [
     "currently",
     "previous",
     "previously"
@@ -199,7 +204,7 @@
      "tr": "Eski arkadaşlarımı özlüyorum."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "konuşmak, görüşmek",
     "(bedeni) uymak, sığmak"
@@ -223,9 +228,12 @@
    ],
    "pair": {
     "en": "Don't worry [about] the money.",
-    "tr": "Para için endişelenme."
+    "tr": "Para için endişelenme.",
+    "accept": [
+     "over"
+    ]
    },
-   "similar": [
+   "confusable": [
     "complain",
     "struggle",
     "suffer"
@@ -240,7 +248,7 @@
    "rank": 663,
    "pos": "v",
    "tr": "içermek",
-   "note": "-ing ile kullanılmaz: It contains milk. (\"is containing\" denmez)",
+   "note": "Süren zamanda kullanılmaz: It contains milk. (\"is containing\" denmez)",
    "examples": [
     {
      "en": "This drink [contains] sugar.",
@@ -251,7 +259,7 @@
      "tr": "Kutuda eski mektuplar vardı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "fark etmek",
     "sanmak, varsaymak"
@@ -273,7 +281,7 @@
      "tr": "Yeni saç kesimimi kimse fark etmedi."
     }
    ],
-   "similar": [
+   "confusable": [
     "explore",
     "observe",
     "recognize"
@@ -303,7 +311,7 @@
     "en": "I wonder where he [is].",
     "tr": "Nerede olduğunu merak ediyorum."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gözden geçirmek",
     "endişelenmek"
@@ -325,7 +333,11 @@
      "tr": "Yalnız gerekli belgeleri getir."
     }
    ],
-   "similar": [
+   "also": [
+    "needed",
+    "required"
+   ],
+   "confusable": [
     "appropriate",
     "essential",
     "sufficient"
@@ -351,7 +363,7 @@
      "tr": "İnsanlar çeşitli nedenlerle ayrıldı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "önceki",
     "tanıdık"
@@ -373,7 +385,7 @@
      "tr": "İyi bilgisayar becerilerin olmalı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "açıklama",
     "avantaj"
@@ -395,7 +407,7 @@
      "tr": "İkinci denemesinde geçti."
     }
    ],
-   "similar": [
+   "confusable": [
     "intention",
     "purpose"
    ],
@@ -420,7 +432,7 @@
      "tr": "Okul bir öğretmen tarafından kuruldu."
     }
    ],
-   "similar": [
+   "confusable": [
     "appoint",
     "launch"
    ],
@@ -445,7 +457,7 @@
      "tr": "Gerçekten çok teşekkür ederim."
     }
    ],
-   "similar": [
+   "confusable": [
     "apparently",
     "basically",
     "obviously",
@@ -473,7 +485,7 @@
      "tr": "Kanepe arabaya sığmaz."
     }
    ],
-   "similar": [
+   "confusable": [
     "appropriate",
     "reasonable",
     "suitable"
@@ -499,7 +511,7 @@
      "tr": "İyi davranış ödüllendirildi."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "açıklama",
     "hasar, zarar"
@@ -521,7 +533,7 @@
      "tr": "Nedeni belirleyemedik."
     }
    ],
-   "similar": [
+   "confusable": [
     "define",
     "identify",
     "recognize"
@@ -547,7 +559,11 @@
      "tr": "Ehliyet sınavında başarısız oldu."
     }
    ],
-   "similar": [],
+   "also": [
+    "flunked",
+    "flunk"
+   ],
+   "confusable": [],
    "wrong": [
     "kurmak",
     "kanıtlamak"
@@ -569,7 +585,7 @@
      "tr": "Sessiz bir çalışma ortamını severim."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "beceri",
     "davranış"
@@ -591,7 +607,7 @@
      "tr": "Bu sorun nadiren meydana gelir."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "başarısız olmak",
     "fark etmek"
@@ -613,7 +629,14 @@
      "tr": "Kayda değer miktarda para biriktirdik."
     }
    ],
-   "similar": [],
+   "also": [
+    "substantial",
+    "sizable",
+    "considerable",
+    "important",
+    "big"
+   ],
+   "confusable": [],
    "wrong": [
     "yıllık",
     "eşit"
@@ -631,15 +654,15 @@
      "tr": "Sorun zaman eksikliği."
     },
     {
-     "en": "He failed because of a [lack] of sleep.",
-     "tr": "Uykusuzluk yüzünden başarısız oldu."
+     "en": "He failed because of a [lack] of experience.",
+     "tr": "Deneyim eksikliği yüzünden başarısız oldu."
     }
    ],
    "pair": {
-    "en": "We have a lack [of] time.",
-    "tr": "Zamanımız az."
+    "en": "There is a lack [of] parking here.",
+    "tr": "Burada park yeri az."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gelir",
     "şüphe"
@@ -650,7 +673,7 @@
    "rank": 730,
    "pos": "v",
    "tr": "gözden geçirmek",
-   "note": "Tekrar gözden geçirmek. Film, ürün değerlendirmesi de review'dur.",
+   "note": "Film ya da ürün değerlendirmesi de review'dur.",
    "examples": [
     {
      "en": "Please [review] the report.",
@@ -661,7 +684,14 @@
      "tr": "Sınavdan önce notlarımı gözden geçirdim."
     }
    ],
-   "similar": [
+   "also": [
+    "reread",
+    "revise",
+    "revised",
+    "check",
+    "checked"
+   ],
+   "confusable": [
     "observe"
    ],
    "wrong": [
@@ -687,9 +717,12 @@
    ],
    "pair": {
     "en": "It depends [on] the price.",
-    "tr": "Fiyata bağlı."
+    "tr": "Fiyata bağlı.",
+    "accept": [
+     "upon"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "başarmak, ulaşmak",
     "yayımlamak; serbest bırakmak"
@@ -711,8 +744,7 @@
      "tr": "Onu fotoğraftan tanıdı."
     }
    ],
-   "similar": [
-    "acknowledge",
+   "confusable": [
     "define",
     "determine",
     "explore",
@@ -747,20 +779,24 @@
     "en": "He broke it [on] purpose.",
     "tr": "Onu bilerek kırdı."
    },
-   "similar": [
+   "also": [
+    "aim",
+    "goal"
+   ],
+   "confusable": [
     "attempt",
     "intention"
    ],
    "wrong": [
     "anlaşma",
-    "sonuç"
+    "varılan sonuç, yargı"
    ]
   },
   {
    "word": "gain",
    "rank": 737,
    "pos": "v",
-   "tr": "kazanmak, elde etmek",
+   "tr": "(deneyim, kilo) kazanmak",
    "note": "Deneyim, kilo gain; para earn; maç win.",
    "examples": [
     {
@@ -772,7 +808,12 @@
      "tr": "Geçen kış beş kilo aldı."
     }
    ],
-   "similar": [
+   "also": [
+    "get",
+    "obtain",
+    "acquire"
+   ],
+   "confusable": [
     "achieve",
     "acquire",
     "earn",
@@ -800,7 +841,7 @@
      "tr": "Seninle tartışmak istemiyorum."
     }
    ],
-   "similar": [
+   "confusable": [
     "discuss",
     "negotiate"
    ],
@@ -825,7 +866,15 @@
      "tr": "Bir yılda çok şey başarabilirsin."
     }
    ],
-   "similar": [
+   "also": [
+    "accomplish",
+    "accomplished",
+    "attain",
+    "attained",
+    "reach",
+    "reached"
+   ],
+   "confusable": [
     "acquire",
     "earn",
     "gain",
@@ -853,9 +902,11 @@
      "tr": "Haklı olduğunu kanıtladı."
     }
    ],
-   "similar": [],
+   "confusable": [
+    "demonstrate"
+   ],
    "wrong": [
-    "kazanmak, elde etmek",
+    "(deneyim, kilo) kazanmak",
     "yayımlamak; serbest bırakmak"
    ]
   },
@@ -875,7 +926,10 @@
      "tr": "Neredeyse gece yarısı."
     }
    ],
-   "similar": [
+   "also": [
+    "almost"
+   ],
+   "confusable": [
     "completely",
     "extremely",
     "pretty",
@@ -902,7 +956,7 @@
      "tr": "Açıklaması çok kısaydı."
     }
    ],
-   "similar": [
+   "confusable": [
     "agreement",
     "conclusion",
     "solution"
@@ -929,10 +983,11 @@
     }
    ],
    "pair": {
-    "en": "We went out despite the [rain].",
-    "tr": "Yağmura rağmen dışarı çıktık."
+    "en": "Despite [being] tired, he went on.",
+    "tr": "Yorgun olmasına rağmen devam etti.",
+    "hint": "be"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hariç, dışında",
     "boyunca"
@@ -958,7 +1013,7 @@
     "en": "Let me introduce you [to] my sister.",
     "tr": "Seni kız kardeşimle tanıştırayım."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "davranmak",
     "yayımlamak; serbest bırakmak"
@@ -980,7 +1035,7 @@
      "tr": "Burada yaşamanın birçok avantajı var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "yetenek",
     "beceri"
@@ -999,10 +1054,15 @@
     },
     {
      "en": "You should [seek] professional help.",
-     "tr": "Profesyonel yardım aramalısın."
+     "tr": "Bir uzmandan yardım almalısın."
     }
    ],
-   "similar": [],
+   "also": [
+    "look",
+    "search",
+    "looking"
+   ],
+   "confusable": [],
    "wrong": [
     "sağlamak",
     "tanıtmak, tanıştırmak"
@@ -1028,7 +1088,7 @@
     "en": "She has the ability [to] learn fast.",
     "tr": "Hızlı öğrenme yeteneği var."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "girişim, deneme",
     "şüphe"
@@ -1050,7 +1110,7 @@
      "tr": "İki taraf da anlaşmayı imzaladı."
     }
    ],
-   "similar": [
+   "confusable": [
     "conclusion",
     "solution",
     "statement"
@@ -1076,7 +1136,7 @@
      "tr": "Polis onu dün serbest bıraktı."
     }
    ],
-   "similar": [
+   "confusable": [
     "import",
     "launch",
     "supply"
@@ -1091,7 +1151,7 @@
    "rank": 788,
    "pos": "n",
    "tr": "çözüm",
-   "note": "solution to: a solution to the problem. (\"of\" değil)",
+   "note": "Soruna çözüm: a solution to the problem.",
    "examples": [
     {
      "en": "There is a simple [solution].",
@@ -1104,9 +1164,12 @@
    ],
    "pair": {
     "en": "I have a solution [to] this problem.",
-    "tr": "Bu soruna bir çözümüm var."
+    "tr": "Bu soruna bir çözümüm var.",
+    "accept": [
+     "for"
+    ]
    },
-   "similar": [
+   "confusable": [
     "agreement",
     "conclusion",
     "statement"
@@ -1132,7 +1195,7 @@
      "tr": "Bana çocuk gibi davranma."
     }
    ],
-   "similar": [
+   "confusable": [
     "behave"
    ],
    "wrong": [
@@ -1156,7 +1219,7 @@
      "tr": "Sorunu çabucak saptadık."
     }
    ],
-   "similar": [
+   "confusable": [
     "define",
     "determine",
     "recognize"
@@ -1170,7 +1233,7 @@
    "word": "loss",
    "rank": 806,
    "pos": "n",
-   "tr": "kayıp",
+   "tr": "kayıp, zarar",
    "note": "loss isim, lose fiil: a big loss / Don't lose it.",
    "examples": [
     {
@@ -1182,7 +1245,7 @@
      "tr": "Şirket büyük bir zarar açıkladı."
     }
    ],
-   "similar": [
+   "confusable": [
     "damage",
     "destroy",
     "fault",
@@ -1213,7 +1276,7 @@
     "en": "They supplied us [with] water.",
     "tr": "Bize su sağladılar."
    },
-   "similar": [
+   "confusable": [
     "ensure",
     "import",
     "launch",
@@ -1229,7 +1292,7 @@
    "rank": 816,
    "pos": "adj",
    "tr": "değer",
-   "note": "Ardından -ing gelir: worth seeing. (\"worth to see\" denmez)",
+   "note": "Ardından fiil gelirse -ing alır: worth seeing.",
    "examples": [
     {
      "en": "This book is [worth] reading.",
@@ -1245,7 +1308,7 @@
     "tr": "Bu film görmeye değer.",
     "hint": "see"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "önemli, kayda değer",
     "yıllık"
@@ -1260,14 +1323,18 @@
    "examples": [
     {
      "en": "The light [indicates] that it's on.",
-     "tr": "Işık açık olduğunu gösterir."
+     "tr": "Bu ışık, aygıtın açık olduğunu gösterir."
     },
     {
      "en": "Studies [indicate] a clear link.",
      "tr": "Araştırmalar açık bir bağ gösteriyor."
     }
    ],
-   "similar": [
+   "also": [
+    "show",
+    "shows"
+   ],
+   "confusable": [
     "demonstrate",
     "display",
     "expose",
@@ -1294,7 +1361,7 @@
      "tr": "Düğüne yüzlerce kişi katıldı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kimliğini belirlemek, saptamak",
     "acı çekmek, sıkıntı yaşamak"
@@ -1316,7 +1383,7 @@
      "tr": "Bu benim kontrolümün dışında."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "boyunca",
     "hariç, dışında"
@@ -1342,7 +1409,7 @@
     "en": "He suffers [from] headaches.",
     "tr": "Baş ağrısı çekiyor."
    },
-   "similar": [
+   "confusable": [
     "complain",
     "struggle",
     "worry"
@@ -1368,7 +1435,7 @@
      "tr": "Pazar hariç her gün açığız."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ötesinde",
     "-e rağmen"
@@ -1394,7 +1461,7 @@
     "en": "I tend [to] forget names.",
     "tr": "İsimleri unutma eğilimindeyim."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "davranmak",
     "korumak"
@@ -1421,7 +1488,7 @@
     "tr": "Gece geç saatte yemekten kaçın.",
     "hint": "eat"
    },
-   "similar": [
+   "confusable": [
     "abandon",
     "disappear",
     "escape"
@@ -1447,7 +1514,11 @@
      "tr": "Eski ayakkabıları attı."
     }
    ],
-   "similar": [],
+   "also": [
+    "toss",
+    "tossed"
+   ],
+   "confusable": [],
    "wrong": [
     "kastetmek, değinmek",
     "acı çekmek, sıkıntı yaşamak"
@@ -1473,7 +1544,7 @@
     "en": "Who are you referring [to]?",
     "tr": "Kimden söz ediyorsun?"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "önermek",
     "kaçınmak"
@@ -1495,7 +1566,11 @@
      "tr": "Hiçbir şeyi varsayma."
     }
    ],
-   "similar": [
+   "also": [
+    "suppose",
+    "supposed"
+   ],
+   "confusable": [
     "estimate",
     "guess",
     "suppose"
@@ -1521,7 +1596,7 @@
      "tr": "Tarih konusunda biraz şüphe var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hasar, zarar",
     "yetenek"
@@ -1543,7 +1618,11 @@
      "tr": "Erken başlamamızı öneriyorum."
     }
    ],
-   "similar": [
+   "also": [
+    "suggest",
+    "suggested"
+   ],
+   "confusable": [
     "insist",
     "recommend",
     "urge"
@@ -1569,7 +1648,10 @@
      "tr": "Belli ki daha fazla zamana ihtiyacımız var."
     }
    ],
-   "similar": [
+   "also": [
+    "clearly"
+   ],
+   "confusable": [
     "apparently",
     "basically",
     "indeed",
@@ -1597,7 +1679,11 @@
      "tr": "Görüşme boyunca gülümsedi."
     }
    ],
-   "similar": [],
+   "also": [
+    "through",
+    "during"
+   ],
+   "confusable": [],
    "wrong": [
     "hariç, dışında",
     "-e rağmen"
@@ -1619,13 +1705,16 @@
      "tr": "Doğru yanıtı tahmin ettim."
     }
    ],
-   "similar": [
+   "also": [
+    "suppose"
+   ],
+   "confusable": [
     "assume",
     "estimate",
     "suppose"
    ],
    "wrong": [
-    "tanımlamak",
+    "tanımlamak (anlamını belirtmek)",
     "önermek"
    ]
   },
@@ -1634,7 +1723,7 @@
    "rank": 903,
    "pos": "v",
    "tr": "korumak",
-   "note": "protect from: protect your skin from the sun.",
+   "note": "protect from ya da against: protect your skin from the sun.",
    "examples": [
     {
      "en": "Sunglasses [protect] your eyes.",
@@ -1647,9 +1736,12 @@
    ],
    "pair": {
     "en": "A hat protects you [from] the sun.",
-    "tr": "Şapka seni güneşten korur."
+    "tr": "Şapka seni güneşten korur.",
+    "accept": [
+     "against"
+    ]
    },
-   "similar": [
+   "confusable": [
     "prevent"
    ],
    "wrong": [
@@ -1673,7 +1765,7 @@
      "tr": "Arabada hasar var mı?"
     }
    ],
-   "similar": [
+   "confusable": [
     "destroy",
     "fault",
     "injury",
@@ -1704,7 +1796,7 @@
     "en": "She encouraged me [to] try again.",
     "tr": "Yeniden denemem için beni cesaretlendirdi."
    },
-   "similar": [
+   "confusable": [
     "convince",
     "persuade"
    ],
@@ -1729,9 +1821,9 @@
      "tr": "İşi karakterini yansıtıyor."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "tanımlamak",
+    "tanımlamak (anlamını belirtmek)",
     "atmak"
    ]
   },
@@ -1751,7 +1843,11 @@
      "tr": "Küçük bir gelirle yaşıyorlar."
     }
    ],
-   "similar": [
+   "also": [
+    "earnings",
+    "salary"
+   ],
+   "confusable": [
     "debt",
     "expense",
     "rent",
@@ -1778,7 +1874,12 @@
      "tr": "Önceki işinden mayısta ayrıldı."
     }
    ],
-   "similar": [
+   "also": [
+    "prior",
+    "former",
+    "last"
+   ],
+   "confusable": [
     "currently",
     "previously",
     "recent"
@@ -1804,7 +1905,7 @@
      "tr": "Öğretmenlik yaparak para kazanıyor."
     }
    ],
-   "similar": [
+   "confusable": [
     "achieve",
     "acquire",
     "gain",
@@ -1813,14 +1914,14 @@
    ],
    "wrong": [
     "uzatmak",
-    "tanımlamak"
+    "tanımlamak (anlamını belirtmek)"
    ]
   },
   {
    "word": "define",
    "rank": 930,
    "pos": "v",
-   "tr": "tanımlamak",
+   "tr": "tanımlamak (anlamını belirtmek)",
    "note": "İsmi definition: tanım.",
    "examples": [
     {
@@ -1832,7 +1933,11 @@
      "tr": "Sözleşme görevlerimizi tanımlıyor."
     }
    ],
-   "similar": [
+   "also": [
+    "describe",
+    "describes"
+   ],
+   "confusable": [
     "determine",
     "identify",
     "recognize"
@@ -1846,7 +1951,7 @@
    "word": "conclusion",
    "rank": 931,
    "pos": "n",
-   "tr": "sonuç",
+   "tr": "varılan sonuç, yargı",
    "note": "Birlikte: come to a conclusion.",
    "examples": [
     {
@@ -1862,7 +1967,7 @@
     "en": "We came [to] the same conclusion.",
     "tr": "Aynı sonuca vardık."
    },
-   "similar": [
+   "confusable": [
     "agreement",
     "consequence",
     "solution",
@@ -1890,13 +1995,13 @@
      "tr": "Yollar bakımlı."
     }
    ],
-   "similar": [
+   "confusable": [
     "enable",
     "ensure"
    ],
    "wrong": [
     "korumak",
-    "tanımlamak"
+    "tanımlamak (anlamını belirtmek)"
    ]
   },
   {
@@ -1917,12 +2022,15 @@
    ],
    "pair": {
     "en": "I prefer tea [to] coffee.",
-    "tr": "Çayı kahveye tercih ederim."
+    "tr": "Çayı kahveye tercih ederim.",
+    "accept": [
+     "over"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "tavsiye etmek",
-    "tanımlamak"
+    "tanımlamak (anlamını belirtmek)"
    ]
   },
   {
@@ -1930,7 +2038,7 @@
    "rank": 950,
    "pos": "v",
    "tr": "uzatmak",
-   "note": "Süreyi, vadeyi uzatmak. Fiziksel uzatma çoğu kez lengthen.",
+   "note": "Süre uzatmak: extend a visa. Büyütmek için de olur: extend the house.",
    "examples": [
     {
      "en": "They [extended] the deadline.",
@@ -1941,7 +2049,7 @@
      "tr": "Kalışımı uzatabilir miyim?"
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "tercih etmek",
     "tahmin etmek (hesapla)"
@@ -1967,10 +2075,10 @@
     "en": "They sell a variety [of] cakes.",
     "tr": "Çeşit çeşit pasta satıyorlar."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "rica, talep",
-    "kayıp"
+    "kayıp, zarar"
    ]
   },
   {
@@ -1989,7 +2097,11 @@
      "tr": "Oda tamamen karanlıktı."
     }
    ],
-   "similar": [
+   "also": [
+    "totally",
+    "entirely"
+   ],
+   "confusable": [
     "extremely",
     "nearly",
     "pretty",
@@ -2020,7 +2132,7 @@
     "en": "I am responsible [for] the keys.",
     "tr": "Anahtarlardan ben sorumluyum."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "rica, talep",
     "çeşitlilik"
@@ -2042,7 +2154,7 @@
      "tr": "Takımımız iki sayı önde."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ne yazık ki",
     "görünüşe göre"
@@ -2066,9 +2178,13 @@
    ],
    "pair": {
     "en": "I want to [lose] some weight.",
-    "tr": "Biraz kilo vermek istiyorum."
+    "tr": "Biraz kilo vermek istiyorum.",
+    "accept": [
+     "shed",
+     "drop"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "yüzey",
     "hasar, zarar"
@@ -2090,7 +2206,10 @@
      "tr": "Hemen yanıtladı."
     }
    ],
-   "similar": [
+   "also": [
+    "instantly"
+   ],
+   "confusable": [
     "eventually",
     "rapidly",
     "suddenly"
@@ -2104,7 +2223,7 @@
    "word": "replace",
    "rank": 994,
    "pos": "v",
-   "tr": "yerine koymak, değiştirmek",
+   "tr": "yenisiyle değiştirmek, yerini almak",
    "note": "replace A with B: Replace sugar with honey.",
    "examples": [
     {
@@ -2120,7 +2239,7 @@
     "en": "Replace the sugar [with] honey.",
     "tr": "Şekerin yerine bal koy."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "çıkarmak, kaldırmak",
     "tercih etmek"
@@ -2142,7 +2261,7 @@
      "tr": "Araba aniden durdu."
     }
    ],
-   "similar": [
+   "confusable": [
     "eventually",
     "immediately",
     "rapidly"
@@ -2168,7 +2287,7 @@
      "tr": "Süreyi kestirmek zor."
     }
    ],
-   "similar": [
+   "confusable": [
     "assume",
     "guess",
     "suppose"
@@ -2194,7 +2313,11 @@
      "tr": "İkinci el bir araba satın aldı."
     }
    ],
-   "similar": [
+   "also": [
+    "buy",
+    "bought"
+   ],
+   "confusable": [
     "borrow",
     "hire",
     "owe"
@@ -2224,7 +2347,7 @@
     "en": "He announced it [to] everyone.",
     "tr": "Bunu herkese duyurdu."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "güvenmek",
     "(para) kazanmak"
@@ -2246,7 +2369,7 @@
      "tr": "Acil olmadıkça arama."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "tamamen",
     "aniden"
@@ -2270,16 +2393,23 @@
    ],
    "pair": {
     "en": "Can you recommend a book [to] me?",
-    "tr": "Bana bir kitap tavsiye eder misin?"
+    "tr": "Bana bir kitap tavsiye eder misin?",
+    "accept": [
+     "for"
+    ]
    },
-   "similar": [
+   "also": [
+    "suggest",
+    "suggested"
+   ],
+   "confusable": [
     "insist",
     "propose",
     "urge"
    ],
    "wrong": [
     "uzatmak",
-    "yerine koymak, değiştirmek"
+    "yenisiyle değiştirmek, yerini almak"
    ]
   },
   {
@@ -2298,7 +2428,10 @@
      "tr": "Talebimizi reddettiler."
     }
    ],
-   "similar": [],
+   "also": [
+    "demand"
+   ],
+   "confusable": [],
    "wrong": [
     "kenar",
     "mesafe"
@@ -2324,7 +2457,10 @@
     "en": "This isn't appropriate [for] children.",
     "tr": "Bu çocuklar için uygun değil."
    },
-   "similar": [
+   "also": [
+    "suitable"
+   ],
+   "confusable": [
     "essential",
     "fit",
     "necessary",
@@ -2357,7 +2493,7 @@
     "en": "The noise prevented me [from] sleeping.",
     "tr": "Gürültü uyumamı engelledi."
    },
-   "similar": [
+   "confusable": [
     "protect"
    ],
    "wrong": [
@@ -2369,8 +2505,8 @@
    "word": "admit",
    "rank": 1034,
    "pos": "v",
-   "tr": "itiraf etmek, kabul etmek",
-   "note": "Ardından -ing gelir: He admitted lying. Çift t: admitted.",
+   "tr": "itiraf etmek",
+   "note": "Ardından fiil gelirse -ing: He admitted lying. Çift t: admitted.",
    "examples": [
     {
      "en": "He [admitted] his mistake.",
@@ -2386,7 +2522,15 @@
     "tr": "Ona yalan söylediğini itiraf etti.",
     "hint": "lie"
    },
-   "similar": [
+   "also": [
+    "accept",
+    "accepted",
+    "acknowledge",
+    "acknowledged",
+    "confess",
+    "confessed"
+   ],
+   "confusable": [
     "acknowledge",
     "approve",
     "confirm",
@@ -2417,7 +2561,7 @@
     "en": "I wasn't aware [of] the problem.",
     "tr": "Sorunun farkında değildim."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "eşit",
     "uygun"
@@ -2443,7 +2587,7 @@
     "en": "Please handle it [with] care.",
     "tr": "Lütfen dikkatli tut."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "tavsiye etmek",
     "çıkarmak, kaldırmak"
@@ -2465,7 +2609,7 @@
      "tr": "Eski tabelayı kaldırdılar."
     }
    ],
-   "similar": [
+   "confusable": [
     "lift"
    ],
    "wrong": [
@@ -2478,7 +2622,7 @@
    "rank": 1056,
    "pos": "adv",
    "tr": "yoksa, aksi hâlde",
-   "note": "\"Yoksa\" anlamında cümle başında durur: Hurry, otherwise...",
+   "note": "\"Yoksa\" anlamında ikinci cümleyi başlatır: Hurry, otherwise we'll be late.",
    "examples": [
     {
      "en": "Hurry up, [otherwise] we'll be late.",
@@ -2489,7 +2633,7 @@
      "tr": "Bir yere yaz, yoksa unutursun."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "tamamen",
     "sonunda, eninde sonunda"
@@ -2511,7 +2655,7 @@
      "tr": "O siteye güvenmiyorum."
     }
    ],
-   "similar": [
+   "confusable": [
     "belief",
     "confidence",
     "rely"
@@ -2537,7 +2681,7 @@
      "tr": "Öğretmen her zaman adildi."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gerekli",
     "farkında"
@@ -2559,7 +2703,7 @@
      "tr": "İnsanları gözlemlemeyi sever."
     }
    ],
-   "similar": [
+   "confusable": [
     "explore",
     "notice",
     "recognize",
@@ -2586,9 +2730,9 @@
      "tr": "Gerçeği kimse bilmiyor."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "sonuç",
+    "(bir davranışın) sonucu",
     "komşu"
    ]
   },
@@ -2596,7 +2740,7 @@
    "word": "display",
    "rank": 1109,
    "pos": "v",
-   "tr": "sergilemek, göstermek",
+   "tr": "sergilemek; (ekranda) göstermek",
    "note": "on display: sergide.",
    "examples": [
     {
@@ -2612,14 +2756,20 @@
     "en": "The paintings are [on] display.",
     "tr": "Tablolar sergide."
    },
-   "similar": [
+   "also": [
+    "show",
+    "shows",
+    "exhibit",
+    "exhibits"
+   ],
+   "confusable": [
     "demonstrate",
     "expose",
     "indicate",
     "reveal"
    ],
    "wrong": [
-    "itiraf etmek, kabul etmek",
+    "itiraf etmek",
     "kaldırmak"
    ]
   },
@@ -2639,7 +2789,10 @@
      "tr": "Kapı hafifçe açıktı."
     }
    ],
-   "similar": [
+   "also": [
+    "somewhat"
+   ],
+   "confusable": [
     "completely",
     "extremely",
     "nearly",
@@ -2658,15 +2811,15 @@
    "note": "apart from: -den başka, dışında.",
    "examples": [
     {
-     "en": "They live far [apart].",
-     "tr": "Birbirlerinden uzakta yaşıyorlar."
+     "en": "They sat two seats [apart].",
+     "tr": "Aralarında iki koltuk olacak şekilde oturdular."
     },
     {
-     "en": "The houses are ten metres [apart].",
+     "en": "The houses are ten meters [apart].",
      "tr": "Evlerin arasında on metre var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "şu anda",
     "ileride, önde"
@@ -2688,7 +2841,10 @@
      "tr": "Rapor birçok hatayı ortaya çıkardı."
     }
    ],
-   "similar": [
+   "also": [
+    "disclosed"
+   ],
+   "confusable": [
     "demonstrate",
     "display",
     "expose",
@@ -2703,20 +2859,27 @@
    "word": "decline",
    "rank": 1129,
    "pos": "v",
-   "tr": "azalmak; geri çevirmek",
+   "tr": "gerilemek; kibarca geri çevirmek",
    "note": "Teklifi kibarca geri çevirmek de decline'dır; refuse daha serttir.",
    "examples": [
     {
      "en": "Sales [declined] last year.",
-     "tr": "Satışlar geçen yıl azaldı."
+     "tr": "Satışlar geçen yıl geriledi."
     },
     {
      "en": "She politely [declined] the offer.",
      "tr": "Teklifi kibarca geri çevirdi."
     }
    ],
-   "similar": [
+   "also": [
     "decrease",
+    "decreased",
+    "drop",
+    "dropped",
+    "fall",
+    "fell"
+   ],
+   "confusable": [
     "deny",
     "refuse",
     "reject"
@@ -2742,7 +2905,7 @@
      "tr": "Projeyi mayısta başlatacağız."
     }
    ],
-   "similar": [
+   "confusable": [
     "appoint",
     "establish",
     "import",
@@ -2772,9 +2935,13 @@
    ],
    "pair": {
     "en": "She warned me [about] the dog.",
-    "tr": "Köpek konusunda beni uyardı."
+    "tr": "Köpek konusunda beni uyardı.",
+    "accept": [
+     "of",
+     "against"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "onaylamak, doğrulamak",
     "tatmin etmek, memnun etmek"
@@ -2800,9 +2967,9 @@
     "en": "Can you [do] me a favor?",
     "tr": "Bana bir iyilik yapar mısın?"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "sonuç",
+    "(bir davranışın) sonucu",
     "kenar"
    ]
   },
@@ -2822,7 +2989,10 @@
      "tr": "Eninde sonunda buna alışırsın."
     }
    ],
-   "similar": [
+   "also": [
+    "finally"
+   ],
+   "confusable": [
     "currently",
     "immediately",
     "rapidly",
@@ -2853,7 +3023,7 @@
     "en": "I saw a light [in] the distance.",
     "tr": "Uzakta bir ışık gördüm."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kenar",
     "iş arkadaşı"
@@ -2875,9 +3045,12 @@
      "tr": "Ağrı yavaşça geçti."
     }
    ],
-   "similar": [],
+   "also": [
+    "ache"
+   ],
+   "confusable": [],
    "wrong": [
-    "sonuç",
+    "(bir davranışın) sonucu",
     "mesafe"
    ]
   },
@@ -2901,7 +3074,11 @@
     "en": "You [made] a mistake.",
     "tr": "Bir hata yaptın."
    },
-   "similar": [],
+   "also": [
+    "error",
+    "errors"
+   ],
+   "confusable": [],
    "wrong": [
     "gerçek",
     "kenar"
@@ -2923,13 +3100,17 @@
      "tr": "Bu kural güvenliği sağlar."
     }
    ],
-   "similar": [
+   "also": [
+    "guarantee",
+    "guarantees"
+   ],
+   "confusable": [
     "enable",
     "maintain",
     "supply"
    ],
    "wrong": [
-    "sergilemek, göstermek",
+    "sergilemek; (ekranda) göstermek",
     "yayılmak"
    ]
   },
@@ -2951,9 +3132,12 @@
    ],
    "pair": {
     "en": "I'm satisfied [with] the result.",
-    "tr": "Sonuçtan memnunum."
+    "tr": "Sonuçtan memnunum.",
+    "accept": [
+     "by"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "zorlanmak, mücadele etmek",
     "çevrelemek"
@@ -2975,7 +3159,7 @@
      "tr": "Yapraklar yüzeyde yüzüyordu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "izleyici, dinleyici",
     "iyilik"
@@ -2990,16 +3174,16 @@
    "examples": [
     {
      "en": "Don't stand near the [edge].",
-     "tr": "Kenarın yakınında durma."
+     "tr": "Kenara yakın durma."
     },
     {
      "en": "He sat on the [edge] of the bed.",
      "tr": "Yatağın kenarına oturdu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "sonuç",
+    "(bir davranışın) sonucu",
     "iyilik"
    ]
   },
@@ -3019,7 +3203,7 @@
      "tr": "Kalabalık bir dinleyici kitlesine konuştu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gerçek",
     "kalabalık"
@@ -3041,7 +3225,7 @@
      "tr": "Çocuğu omuzlarına kaldırdı."
     }
    ],
-   "similar": [
+   "confusable": [
     "remove"
    ],
    "wrong": [
@@ -3069,7 +3253,10 @@
     "en": "He struggles [with] spelling.",
     "tr": "Yazımda zorlanıyor."
    },
-   "similar": [
+   "also": [
+    "strive"
+   ],
+   "confusable": [
     "complain",
     "suffer",
     "worry"
@@ -3097,9 +3284,12 @@
    ],
    "pair": {
     "en": "The house is surrounded [by] trees.",
-    "tr": "Ev ağaçlarla çevrili."
+    "tr": "Ev ağaçlarla çevrili.",
+    "accept": [
+     "with"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hayatta kalmak",
     "çözmek"
@@ -3121,7 +3311,10 @@
      "tr": "Yıllık ücret düşük."
     }
    ],
-   "similar": [],
+   "also": [
+    "yearly"
+   ],
+   "confusable": [],
    "wrong": [
     "adil",
     "parlak"
@@ -3143,7 +3336,10 @@
      "tr": "Takımın tamamı hastaydı."
     }
    ],
-   "similar": [
+   "also": [
+    "whole"
+   ],
+   "confusable": [
     "enormous",
     "plenty",
     "vast"
@@ -3169,7 +3365,7 @@
      "tr": "Dışarıda bir kalabalık toplandı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gerçek",
     "dip, alt"
@@ -3191,9 +3387,9 @@
      "tr": "Yangın yayılıyor."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "reddetmek",
+    "reddetmek (yapmayı)",
     "tatmin etmek, memnun etmek"
    ]
   },
@@ -3206,21 +3402,21 @@
    "examples": [
     {
      "en": "Please [confirm] your address.",
-     "tr": "Lütfen adresinizi onaylayın."
+     "tr": "Lütfen adresinizi doğrulayın."
     },
     {
      "en": "The test [confirmed] the result.",
      "tr": "Test sonucu doğruladı."
     }
    ],
-   "similar": [
+   "confusable": [
     "acknowledge",
     "admit",
     "approve",
     "permit"
    ],
    "wrong": [
-    "reddetmek",
+    "reddetmek (yapmayı)",
     "tatmin etmek, memnun etmek"
    ]
   },
@@ -3228,23 +3424,27 @@
    "word": "refuse",
    "rank": 1209,
    "pos": "v",
-   "tr": "reddetmek",
-   "note": "refuse to do: He refused to go. Kişiyi, öneriyi geri çevirmek: reject.",
+   "tr": "reddetmek (yapmayı)",
+   "note": "refuse to do: He refused to go. Teklif için ikisi de olur: refuse / reject.",
    "examples": [
     {
      "en": "He [refused] to help.",
      "tr": "Yardım etmeyi reddetti."
     },
     {
-     "en": "I can't [refuse] such an offer.",
-     "tr": "Böyle bir teklifi reddedemem."
+     "en": "The bank [refused] to lend us money.",
+     "tr": "Banka bize borç vermeyi reddetti."
     }
    ],
    "pair": {
     "en": "She refused [to] answer.",
     "tr": "Yanıtlamayı reddetti."
    },
-   "similar": [
+   "also": [
+    "decline",
+    "declined"
+   ],
+   "confusable": [
     "decline",
     "deny",
     "reject"
@@ -3270,7 +3470,7 @@
      "tr": "Bitkiler susuz yaşayamaz."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "onaylamak, doğrulamak",
     "zorlanmak, mücadele etmek"
@@ -3292,7 +3492,11 @@
      "tr": "Para her şeyi çözmez."
     }
    ],
-   "similar": [],
+   "also": [
+    "resolve",
+    "resolved"
+   ],
+   "confusable": [],
    "wrong": [
     "benimsemek; evlat edinmek",
     "hayatta kalmak"
@@ -3314,9 +3518,9 @@
      "tr": "Komşular gürültüden şikâyet etti."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "sonuç",
+    "(bir davranışın) sonucu",
     "izleyici, dinleyici"
    ]
   },
@@ -3340,17 +3544,17 @@
     "en": "There's an improvement [in] your writing.",
     "tr": "Yazında bir gelişme var."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "dip, alt",
-    "sonuç"
+    "(bir davranışın) sonucu"
    ]
   },
   {
    "word": "consequence",
    "rank": 1228,
    "pos": "n",
-   "tr": "sonuç",
+   "tr": "(bir davranışın) sonucu",
    "note": "Çoğu kez olumsuz sonuç. Nötr sonuç: result.",
    "examples": [
     {
@@ -3362,7 +3566,7 @@
      "tr": "Bunun sonucunda işini kaybetti."
     }
    ],
-   "similar": [
+   "confusable": [
     "conclusion",
     "threat"
    ],
@@ -3384,16 +3588,20 @@
     },
     {
      "en": "Stress can [contribute] to illness.",
-     "tr": "Stres hastalığa katkıda bulunabilir."
+     "tr": "Stres, hastalığa yol açan etkenlerden biri olabilir."
     }
    ],
    "pair": {
     "en": "Everyone contributed [to] the meal.",
-    "tr": "Yemeğe herkes katkıda bulundu."
+    "tr": "Yemeğe herkes katkıda bulundu.",
+    "accept": [
+     "toward",
+     "towards"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "göstermek",
+    "uygulayarak göstermek, kanıtlamak",
     "onaylamak, doğrulamak"
    ]
   },
@@ -3413,10 +3621,10 @@
      "tr": "Sayfanın altını imzala."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gecikme",
-    "güvenlik"
+    "güvenlik (kazaya karşı)"
    ]
   },
   {
@@ -3435,7 +3643,7 @@
      "tr": "Küçük bir kızı evlat edindi."
     }
    ],
-   "similar": [
+   "confusable": [
     "acquire"
    ],
    "wrong": [
@@ -3461,14 +3669,21 @@
    ],
    "pair": {
     "en": "Combine the flour [with] the eggs.",
-    "tr": "Unu yumurtayla karıştır."
+    "tr": "Unu yumurtayla karıştır.",
+    "accept": [
+     "and"
+    ]
    },
-   "similar": [
+   "also": [
+    "mix",
+    "mixes"
+   ],
+   "confusable": [
     "attach",
     "gather"
    ],
    "wrong": [
-    "reddetmek",
+    "reddetmek (yapmayı)",
     "değerini bilmek, minnettar olmak"
    ]
   },
@@ -3492,7 +3707,7 @@
     "en": "That was a waste [of] time.",
     "tr": "Bu zaman kaybıydı."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "toplamak, toplanmak",
     "düzenlemek, ayarlamak"
@@ -3514,7 +3729,7 @@
      "tr": "Kedi yatağın altına saklanmayı sever."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "onaylamak, doğrulamak",
     "boşa harcamak"
@@ -3525,7 +3740,7 @@
    "rank": 1251,
    "pos": "n",
    "tr": "iş arkadaşı",
-   "note": "İş arkadaşı. Okul arkadaşı: classmate.",
+   "note": "coworker da denir. Sınıf arkadaşı: classmate.",
    "examples": [
     {
      "en": "She is a [colleague] of mine.",
@@ -3536,7 +3751,13 @@
      "tr": "İş arkadaşlarımla öğle yemeği yedim."
     }
    ],
-   "similar": [],
+   "also": [
+    "coworker",
+    "coworkers",
+    "co-worker",
+    "co-workers"
+   ],
+   "confusable": [],
    "wrong": [
     "kenar",
     "güç"
@@ -3562,7 +3783,7 @@
     "en": "Two plus two is equal [to] four.",
     "tr": "İki artı iki dörde eşittir."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "parlak",
     "tanıdık"
@@ -3584,7 +3805,13 @@
      "tr": "Son derece dikkatlidir."
     }
    ],
-   "similar": [
+   "also": [
+    "exceptionally",
+    "exceedingly",
+    "very",
+    "really"
+   ],
+   "confusable": [
     "completely",
     "nearly",
     "pretty",
@@ -3611,10 +3838,13 @@
      "tr": "Hiç gücüm kalmadı."
     }
    ],
-   "similar": [],
+   "also": [
+    "power"
+   ],
+   "confusable": [],
    "wrong": [
     "gelişme, iyileşme",
-    "sonuç"
+    "(bir davranışın) sonucu"
    ]
   },
   {
@@ -3637,7 +3867,7 @@
     "en": "We arranged [to] meet at noon.",
     "tr": "Öğlen buluşmak üzere sözleştik."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "bölmek",
     "yerleşmek; çözüme bağlamak"
@@ -3659,10 +3889,10 @@
      "tr": "Otel ne yazık ki dolu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ayrı, uzakta",
-    "belki, muhtemelen"
+    "belki, olabilir ki"
    ]
   },
   {
@@ -3678,10 +3908,13 @@
     },
     {
      "en": "Please be [brief].",
-     "tr": "Lütfen kısa kes."
+     "tr": "Lütfen kısa tut."
     }
    ],
-   "similar": [],
+   "also": [
+    "short"
+   ],
+   "confusable": [],
    "wrong": [
     "çok gerekli, temel",
     "zor, sert"
@@ -3691,7 +3924,7 @@
    "word": "demonstrate",
    "rank": 1272,
    "pos": "v",
-   "tr": "göstermek",
+   "tr": "uygulayarak göstermek, kanıtlamak",
    "note": "Uygulayarak göstermek. \"Gösteri yapmak\" da demektir.",
    "examples": [
     {
@@ -3703,10 +3936,16 @@
      "tr": "Sonuçlar başarımızı gösteriyor."
     }
    ],
-   "similar": [
+   "also": [
+    "show",
+    "showed",
+    "shows"
+   ],
+   "confusable": [
     "display",
     "expose",
     "indicate",
+    "prove",
     "reveal"
    ],
    "wrong": [
@@ -3730,7 +3969,7 @@
      "tr": "İyi yemeğin değerini bilmiyor."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "saklamak, saklanmak",
     "toplamak, toplanmak"
@@ -3752,7 +3991,10 @@
      "tr": "Anlaşılan çok üzgünmüş."
     }
    ],
-   "similar": [
+   "also": [
+    "seemingly"
+   ],
+   "confusable": [
     "basically",
     "indeed",
     "obviously",
@@ -3777,10 +4019,16 @@
     },
     {
      "en": "We need to [gather] more information.",
-     "tr": "Daha çok bilgi toplamalıyız."
+     "tr": "Daha çok bilgi derlemeliyiz."
     }
    ],
-   "similar": [
+   "also": [
+    "get",
+    "collect",
+    "assemble",
+    "assembled"
+   ],
+   "confusable": [
     "attach",
     "combine"
    ],
@@ -3805,7 +4053,11 @@
      "tr": "Yalnız çok gerekli şeyleri al."
     }
    ],
-   "similar": [
+   "also": [
+    "vital",
+    "necessary"
+   ],
+   "confusable": [
     "appropriate",
     "necessary",
     "sufficient"
@@ -3831,14 +4083,14 @@
      "tr": "Site şu anda kapalı."
     }
    ],
-   "similar": [
+   "confusable": [
     "eventually",
     "previous",
     "previously",
     "recent"
    ],
    "wrong": [
-    "belki, muhtemelen",
+    "belki, olabilir ki",
     "biraz, hafifçe"
    ]
   },
@@ -3858,7 +4110,11 @@
      "tr": "Yeni bir şoför işe aldılar."
     }
    ],
-   "similar": [
+   "also": [
+    "hired",
+    "hire"
+   ],
+   "confusable": [
     "hire"
    ],
    "wrong": [
@@ -3882,7 +4138,7 @@
      "tr": "Gösteri çok ziyaretçi çekti."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "bölmek",
     "olanak sağlamak"
@@ -3901,12 +4157,12 @@
     },
     {
      "en": "We [settled] the argument quickly.",
-     "tr": "Tartışmayı çabuk çözdük."
+     "tr": "Tartışmayı çabuk tatlıya bağladık."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "göstermek",
+    "uygulayarak göstermek, kanıtlamak",
     "işe almak, istihdam etmek"
    ]
   },
@@ -3926,7 +4182,7 @@
      "tr": "İki saatlik bir gecikme oldu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "güç",
     "sigorta"
@@ -3936,7 +4192,7 @@
    "word": "safety",
    "rank": 1311,
    "pos": "n",
-   "tr": "güvenlik",
+   "tr": "güvenlik (kazaya karşı)",
    "note": "safety kazadan korunma, security saldırıdan korunma.",
    "examples": [
     {
@@ -3948,10 +4204,13 @@
      "tr": "Güvenliğin için kask tak."
     }
    ],
-   "similar": [],
+   "also": [
+    "security"
+   ],
+   "confusable": [],
    "wrong": [
     "gecikme",
-    "zıt; karşı"
+    "zıt, (bir şeyin) tersi"
    ]
   },
   {
@@ -3970,10 +4229,10 @@
      "tr": "Onarımları sigorta karşıladı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kalabalık",
-    "zıt; karşı"
+    "zıt, (bir şeyin) tersi"
    ]
   },
   {
@@ -3996,7 +4255,7 @@
     "en": "Divide the cake [into] six pieces.",
     "tr": "Pastayı altı parçaya böl."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "çekmek, cezbetmek",
     "ikna etmek"
@@ -4018,10 +4277,10 @@
      "tr": "Filmin uzunluğu sorundu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gelişme, iyileşme",
-    "özel gün, vesile"
+    "özel gün, vesile; kez"
    ]
   },
   {
@@ -4040,7 +4299,7 @@
      "tr": "Metal ısınınca genleşir."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "işe almak, istihdam etmek",
     "bölmek"
@@ -4062,7 +4321,7 @@
      "tr": "Kendini işine adadı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "genişlemek, büyümek",
     "ikna etmek"
@@ -4084,11 +4343,14 @@
      "tr": "Ödül takımımıza gidiyor."
     }
    ],
-   "similar": [
+   "also": [
+    "prize"
+   ],
+   "confusable": [
     "reward"
    ],
    "wrong": [
-    "zıt; karşı",
+    "zıt, (bir şeyin) tersi",
     "sigorta"
    ]
   },
@@ -4096,7 +4358,7 @@
    "word": "possibly",
    "rank": 1347,
    "pos": "adv",
-   "tr": "belki, muhtemelen",
+   "tr": "belki, olabilir ki",
    "note": "probably daha olası, possibly daha belirsiz.",
    "examples": [
     {
@@ -4108,7 +4370,11 @@
      "tr": "Gecikebilir."
     }
    ],
-   "similar": [
+   "also": [
+    "perhaps",
+    "maybe"
+   ],
+   "confusable": [
     "apparently",
     "basically",
     "indeed",
@@ -4140,13 +4406,16 @@
     "en": "Smoking is a threat [to] your health.",
     "tr": "Sigara sağlığın için tehdittir."
    },
-   "similar": [
+   "also": [
+    "danger"
+   ],
+   "confusable": [
     "conclusion",
     "consequence"
    ],
    "wrong": [
     "inanç",
-    "özel gün, vesile"
+    "özel gün, vesile; kez"
    ]
   },
   {
@@ -4169,7 +4438,7 @@
     "en": "The bridge enables us [to] cross.",
     "tr": "Köprü karşıya geçmemizi sağlar."
    },
-   "similar": [
+   "confusable": [
     "ensure",
     "maintain"
    ],
@@ -4198,7 +4467,11 @@
     "en": "I convinced him [to] stay.",
     "tr": "Onu kalmaya ikna ettim."
    },
-   "similar": [
+   "also": [
+    "persuaded",
+    "persuade"
+   ],
+   "confusable": [
     "encourage",
     "persuade"
    ],
@@ -4223,17 +4496,17 @@
      "tr": "Burada hava çok değişir."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ait olmak",
-    "hatırlamak"
+    "anımsamak, akla getirmek (resmî)"
    ]
   },
   {
    "word": "opposite",
    "rank": 1373,
    "pos": "n",
-   "tr": "zıt; karşı",
+   "tr": "zıt, (bir şeyin) tersi",
    "note": "the opposite of: Hot is the opposite of cold.",
    "examples": [
     {
@@ -4241,15 +4514,15 @@
      "tr": "Sıcak, soğuğun zıddıdır."
     },
     {
-     "en": "He ran in the [opposite] direction.",
-     "tr": "Ters yöne koştu."
+     "en": "Black is the [opposite] of white.",
+     "tr": "Siyah, beyazın zıddıdır."
     }
    ],
    "pair": {
     "en": "Hot is the opposite [of] cold.",
     "tr": "Sıcak, soğuğun zıddıdır."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "gecikme",
     "güven, özgüven"
@@ -4260,7 +4533,7 @@
    "rank": 1380,
    "pos": "v",
    "tr": "nefret etmek",
-   "note": "Ardından -ing gelir: I hate waiting.",
+   "note": "Ardından -ing ya da to gelir: I hate waiting / to wait.",
    "examples": [
     {
      "en": "I [hate] waiting in line.",
@@ -4271,14 +4544,9 @@
      "tr": "İlk işinden nefret ediyordu."
     }
    ],
-   "pair": {
-    "en": "I hate [waiting] in line.",
-    "tr": "Sırada beklemekten nefret ederim.",
-    "hint": "wait"
-   },
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "hatırlamak",
+    "anımsamak, akla getirmek (resmî)",
     "azalmak"
    ]
   },
@@ -4286,7 +4554,7 @@
    "word": "recall",
    "rank": 1388,
    "pos": "v",
-   "tr": "hatırlamak",
+   "tr": "anımsamak, akla getirmek (resmî)",
    "note": "remember'dan resmîdir; bilerek akla getirmek.",
    "examples": [
     {
@@ -4298,7 +4566,11 @@
      "tr": "Her ayrıntıyı hatırladı."
     }
    ],
-   "similar": [
+   "also": [
+    "remember",
+    "remembered"
+   ],
+   "confusable": [
     "recognize",
     "remind"
    ],
@@ -4312,7 +4584,7 @@
    "rank": 1412,
    "pos": "v",
    "tr": "ait olmak",
-   "note": "belong to; -ing almaz: It belongs to me.",
+   "note": "belong to. Süren zamanda kullanılmaz: It belongs to me.",
    "examples": [
     {
      "en": "This bag [belongs] to me.",
@@ -4327,10 +4599,10 @@
     "en": "This coat belongs [to] me.",
     "tr": "Bu palto bana ait."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "değişmek, farklılık göstermek",
-    "hatırlamak"
+    "anımsamak, akla getirmek (resmî)"
    ]
   },
   {
@@ -4349,9 +4621,19 @@
      "tr": "Ağrı bir saat sonra azaldı."
     }
    ],
-   "similar": [
-    "decline"
+   "also": [
+    "decline",
+    "declined",
+    "declining",
+    "drop",
+    "dropped",
+    "dropping",
+    "diminish",
+    "diminished",
+    "fall",
+    "falling"
    ],
+   "confusable": [],
    "wrong": [
     "değişmek, farklılık göstermek",
     "ait olmak"
@@ -4373,7 +4655,11 @@
      "tr": "Seni incitmek istemedim."
     }
    ],
-   "similar": [
+   "also": [
+    "harm",
+    "ache"
+   ],
+   "confusable": [
     "scare",
     "threaten"
    ],
@@ -4403,7 +4689,7 @@
     "tr": "Parayı aldığını inkâr etti.",
     "hint": "take"
    },
-   "similar": [
+   "confusable": [
     "decline",
     "refuse",
     "reject"
@@ -4425,11 +4711,11 @@
      "tr": "Şiirden bir dize alıntıladı."
     },
     {
-     "en": "Don't [quote] me on that.",
-     "tr": "Bunu benden alıntılama."
+     "en": "He often [quotes] his grandfather.",
+     "tr": "Sık sık dedesinin sözlerini aktarır."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kaçmak",
     "nefret etmek"
@@ -4451,7 +4737,7 @@
      "tr": "Kediler ağaca tırmanmayı sever."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "azalmak",
     "ait olmak"
@@ -4473,7 +4759,7 @@
      "tr": "Aslında daha çok paraya ihtiyacımız var."
     }
    ],
-   "similar": [
+   "confusable": [
     "apparently",
     "indeed",
     "obviously",
@@ -4489,7 +4775,7 @@
    "word": "occasion",
    "rank": 1444,
    "pos": "n",
-   "tr": "özel gün, vesile",
+   "tr": "özel gün, vesile; kez",
    "note": "Bir c değil iki c, tek s: oCCaSion.",
    "examples": [
     {
@@ -4501,9 +4787,9 @@
      "tr": "Birkaç kez karşılaştık."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "zıt; karşı",
+    "zıt, (bir şeyin) tersi",
     "bol, çok"
    ]
   },
@@ -4527,7 +4813,7 @@
     "en": "I'm familiar [with] this program.",
     "tr": "Bu programı bilirim."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "minicik",
     "zayıf, güçsüz"
@@ -4549,7 +4835,7 @@
      "tr": "Kırmızı ışığa aldırmadı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ait olmak",
     "parası yetmek"
@@ -4571,7 +4857,7 @@
      "tr": "Savaş hayatları yok eder."
     }
    ],
-   "similar": [
+   "confusable": [
     "damage",
     "fault",
     "injury",
@@ -4598,14 +4884,14 @@
      "tr": "İnançlarına aykırı davrandı."
     }
    ],
-   "similar": [
+   "confusable": [
     "confidence",
     "rely",
     "trust"
    ],
    "wrong": [
     "beklenti",
-    "güvenlik"
+    "güvenlik (kazaya karşı)"
    ]
   },
   {
@@ -4628,7 +4914,7 @@
     "en": "Remind me [to] buy milk.",
     "tr": "Bana süt almayı hatırlat."
    },
-   "similar": [
+   "confusable": [
     "recall",
     "recognize"
    ],
@@ -4653,7 +4939,7 @@
      "tr": "Çocuklar dili çabuk edinir."
     }
    ],
-   "similar": [
+   "confusable": [
     "achieve",
     "adopt",
     "earn",
@@ -4682,7 +4968,7 @@
      "tr": "Et çok sert."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kısa",
     "çok gerekli, temel"
@@ -4692,7 +4978,7 @@
    "word": "border",
    "rank": 1473,
    "pos": "n",
-   "tr": "sınır",
+   "tr": "(ülke) sınırı",
    "note": "Ülke sınırı border; hız sınırı limit.",
    "examples": [
     {
@@ -4704,9 +4990,9 @@
      "tr": "Kasaba sınıra yakın."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "zıt; karşı",
+    "zıt, (bir şeyin) tersi",
     "tehdit"
    ]
   },
@@ -4726,7 +5012,7 @@
      "tr": "Elleri titriyordu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hatırlatmak",
     "keşfetmek"
@@ -4752,7 +5038,7 @@
     "en": "A lion escaped [from] the zoo.",
     "tr": "Hayvanat bahçesinden bir aslan kaçtı."
    },
-   "similar": [
+   "confusable": [
     "abandon",
     "avoid",
     "disappear"
@@ -4782,7 +5068,7 @@
     "en": "We can't afford [to] move.",
     "tr": "Taşınmaya paramız yetmez."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "işe almak",
     "hayrete düşürmek"
@@ -4804,7 +5090,7 @@
      "tr": "Kimse ondan şüphelenmedi."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hatırlatmak",
     "işe almak"
@@ -4830,7 +5116,7 @@
     "en": "I have confidence [in] you.",
     "tr": "Sana güvenim var."
    },
-   "similar": [
+   "confusable": [
     "belief",
     "rely",
     "trust"
@@ -4858,9 +5144,12 @@
    ],
    "pair": {
     "en": "They complained [about] the food.",
-    "tr": "Yemekten şikâyet ettiler."
+    "tr": "Yemekten şikâyet ettiler.",
+    "accept": [
+     "of"
+    ]
    },
-   "similar": [
+   "confusable": [
     "struggle",
     "suffer",
     "worry"
@@ -4886,7 +5175,7 @@
      "tr": "Mağarayı keşfettiler."
     }
    ],
-   "similar": [
+   "confusable": [
     "notice",
     "observe",
     "recognize"
@@ -4912,7 +5201,7 @@
      "tr": "Parlak bir geleceği var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kısa",
     "zayıf, güçsüz"
@@ -4934,7 +5223,12 @@
      "tr": "Bu yıl kimseyi işe alamayız."
     }
    ],
-   "similar": [
+   "also": [
+    "employed",
+    "employ",
+    "recruit"
+   ],
+   "confusable": [
     "borrow",
     "employ",
     "owe",
@@ -4965,7 +5259,7 @@
     "en": "He threatened [to] leave.",
     "tr": "Gitmekle tehdit etti."
    },
-   "similar": [
+   "confusable": [
     "hurt",
     "scare"
    ],
@@ -4990,7 +5284,15 @@
      "tr": "Bu kadar hızlı öğrenmesine şaşıyorum."
     }
    ],
-   "similar": [],
+   "also": [
+    "astonish",
+    "astonished",
+    "astonishes",
+    "astound",
+    "astounded",
+    "astounds"
+   ],
+   "confusable": [],
    "wrong": [
     "ısrar etmek",
     "kaçmak"
@@ -5012,14 +5314,20 @@
      "tr": "Giderlerimizi kısmamız lazım."
     }
    ],
-   "similar": [
+   "also": [
+    "expenditure",
+    "expenditures",
+    "cost",
+    "costs"
+   ],
+   "confusable": [
     "debt",
     "income",
     "rent",
     "salary"
    ],
    "wrong": [
-    "zıt; karşı",
+    "zıt, (bir şeyin) tersi",
     "tehdit"
    ]
   },
@@ -5043,13 +5351,13 @@
     "en": "We have plenty [of] food.",
     "tr": "Bol bol yemeğimiz var."
    },
-   "similar": [
+   "confusable": [
     "enormous",
     "entire",
     "vast"
    ],
    "wrong": [
-    "sınır",
+    "(ülke) sınırı",
     "tanık"
    ]
   },
@@ -5071,9 +5379,12 @@
    ],
    "pair": {
     "en": "She insisted [on] paying.",
-    "tr": "Ödemekte ısrar etti."
+    "tr": "Ödemekte ısrar etti.",
+    "accept": [
+     "upon"
+    ]
    },
-   "similar": [
+   "confusable": [
     "propose",
     "recommend",
     "urge"
@@ -5099,7 +5410,7 @@
      "tr": "Bu yol daha önce kapalıydı."
     }
    ],
-   "similar": [
+   "confusable": [
     "currently",
     "previous",
     "recent"
@@ -5125,7 +5436,7 @@
      "tr": "Kiramızı yine artırdılar."
     }
    ],
-   "similar": [
+   "confusable": [
     "debt",
     "expense",
     "income",
@@ -5152,7 +5463,7 @@
      "tr": "Makul ol, geç oldu."
     }
    ],
-   "similar": [
+   "confusable": [
     "appropriate",
     "fit",
     "suitable"
@@ -5182,7 +5493,7 @@
     "en": "My father doesn't approve [of] my job.",
     "tr": "Babam işimi onaylamıyor."
    },
-   "similar": [
+   "confusable": [
     "acknowledge",
     "admit",
     "confirm",
@@ -5211,9 +5522,12 @@
    ],
    "pair": {
     "en": "You can rely [on] me.",
-    "tr": "Bana güvenebilirsin."
+    "tr": "Bana güvenebilirsin.",
+    "accept": [
+     "upon"
+    ]
    },
-   "similar": [
+   "confusable": [
     "belief",
     "confidence",
     "trust"
@@ -5239,7 +5553,7 @@
      "tr": "Dar bir patikada yürüdük."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "parlak",
     "hayatta, canlı"
@@ -5262,10 +5576,10 @@
     }
    ],
    "pair": {
-    "en": "She succeeded [in] finding a flat.",
+    "en": "She succeeded [in] finding an apartment.",
     "tr": "Daire bulmayı başardı."
    },
-   "similar": [
+   "confusable": [
     "achieve",
     "acquire",
     "earn",
@@ -5293,7 +5607,11 @@
      "tr": "Kurallar evcil hayvana izin vermiyor."
     }
    ],
-   "similar": [
+   "also": [
+    "allow",
+    "allowed"
+   ],
+   "confusable": [
     "acknowledge",
     "admit",
     "approve",
@@ -5320,9 +5638,9 @@
      "tr": "Boş bir koltuk buldu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "çok eski, antik",
+    "çok eski, eski çağdan kalma",
     "hayatta, canlı"
    ]
   },
@@ -5342,7 +5660,7 @@
      "tr": "Beklentileri yüksek."
     }
    ],
-   "similar": [
+   "confusable": [
     "priority"
    ],
    "wrong": [
@@ -5366,7 +5684,7 @@
      "tr": "Bu arabaların çoğu ithal."
     }
    ],
-   "similar": [
+   "confusable": [
     "launch",
     "release",
     "supply"
@@ -5392,7 +5710,10 @@
      "tr": "İyi yolculuklar!"
     }
    ],
-   "similar": [],
+   "also": [
+    "trip"
+   ],
+   "confusable": [],
    "wrong": [
     "kira",
     "tanık"
@@ -5414,7 +5735,7 @@
      "tr": "Sınavdan sonra rahatladı."
     }
    ],
-   "similar": [
+   "confusable": [
     "comfort",
     "silence"
    ],
@@ -5443,7 +5764,7 @@
     "en": "They are [in] debt.",
     "tr": "Borçları var."
    },
-   "similar": [
+   "confusable": [
     "expense",
     "income",
     "rent",
@@ -5474,11 +5795,11 @@
     "en": "He blamed me [for] the delay.",
     "tr": "Gecikme için beni suçladı."
    },
-   "similar": [
+   "confusable": [
     "accuse"
    ],
    "wrong": [
-    "reddetmek",
+    "geri çevirmek, kabul etmemek",
     "acele etmek"
    ]
   },
@@ -5502,7 +5823,7 @@
     "en": "She recovered [from] the flu.",
     "tr": "Gribi atlattı."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "bağırmak",
     "yarışmak, rekabet etmek"
@@ -5516,7 +5837,7 @@
    "note": "small'dan küçük: very small = tiny.",
    "examples": [
     {
-     "en": "They live in a [tiny] flat.",
+     "en": "They live in a [tiny] apartment.",
      "tr": "Minicik bir dairede yaşıyorlar."
     },
     {
@@ -5524,10 +5845,13 @@
      "tr": "Çorabımda minicik bir delik var."
     }
    ],
-   "similar": [],
+   "also": [
+    "small"
+   ],
+   "confusable": [],
    "wrong": [
     "sürekli",
-    "çok eski, antik"
+    "çok eski, eski çağdan kalma"
    ]
   },
   {
@@ -5550,7 +5874,10 @@
     "en": "This game is suitable [for] beginners.",
     "tr": "Bu oyun yeni başlayanlara uygun."
    },
-   "similar": [
+   "also": [
+    "appropriate"
+   ],
+   "confusable": [
     "appropriate",
     "fit",
     "reasonable"
@@ -5576,7 +5903,7 @@
      "tr": "Polis bir tanıkla konuştu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kira",
     "ödül, karşılık"
@@ -5598,7 +5925,7 @@
      "tr": "Onlar sıradan insanlar."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "minicik",
     "nadir"
@@ -5620,13 +5947,13 @@
      "tr": "Güneş bulutların arkasında kayboldu."
     }
    ],
-   "similar": [
+   "confusable": [
     "abandon",
     "avoid",
     "escape"
    ],
    "wrong": [
-    "eklemek, iliştirmek",
+    "iliştirmek, (dosya) eklemek",
     "(kural, vergi) koymak, dayatmak"
    ]
   },
@@ -5650,7 +5977,13 @@
     "en": "Don't shout [at] me!",
     "tr": "Bana bağırma!"
    },
-   "similar": [],
+   "also": [
+    "scream",
+    "screamed",
+    "yell",
+    "yelled"
+   ],
+   "confusable": [],
    "wrong": [
     "çalmak (hırsızlık)",
     "izin vermek"
@@ -5672,17 +6005,21 @@
      "tr": "Sürekli korku içinde yaşıyor."
     }
    ],
-   "similar": [],
+   "also": [
+    "continuous",
+    "continual"
+   ],
+   "confusable": [],
    "wrong": [
     "nadir",
-    "çok eski, antik"
+    "çok eski, eski çağdan kalma"
    ]
   },
   {
    "word": "surely",
    "rank": 1676,
    "pos": "adv",
-   "tr": "elbette, herhâlde",
+   "tr": "herhâlde (öyle umarak); kesinlikle",
    "note": "Şaşırıp onay beklerken: Surely not! \"Olamaz!\"",
    "examples": [
     {
@@ -5694,7 +6031,7 @@
      "tr": "Kesinlikle kazanacak."
     }
    ],
-   "similar": [
+   "confusable": [
     "apparently",
     "basically",
     "indeed",
@@ -5724,9 +6061,12 @@
    ],
    "pair": {
     "en": "We can't compete [with] them.",
-    "tr": "Onlarla rekabet edemeyiz."
+    "tr": "Onlarla rekabet edemeyiz.",
+    "accept": [
+     "against"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "acele etmek",
     "ortadan kaybolmak"
@@ -5748,10 +6088,10 @@
      "tr": "Burada sinyal zayıf."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "devasa",
-    "çok eski, antik"
+    "çok eski, eski çağdan kalma"
    ]
   },
   {
@@ -5775,10 +6115,10 @@
     "tr": "Sıkıldım, dışarı çıkalım.",
     "hint": "bore"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "çalmak (hırsızlık)",
-    "eklemek, iliştirmek"
+    "iliştirmek, (dosya) eklemek"
    ]
   },
   {
@@ -5794,14 +6134,20 @@
     },
     {
      "en": "She [rushed] to the hospital.",
-     "tr": "Hastaneye koştu."
+     "tr": "Apar topar hastaneye gitti."
     }
    ],
    "pair": {
     "en": "Sorry, I'm [in] a rush.",
     "tr": "Kusura bakma, acelem var."
    },
-   "similar": [],
+   "also": [
+    "ran",
+    "raced",
+    "hurry",
+    "hurried"
+   ],
+   "confusable": [],
    "wrong": [
     "çalmak (hırsızlık)",
     "maruz bırakmak; açığa çıkarmak"
@@ -5811,7 +6157,7 @@
    "word": "reject",
    "rank": 1703,
    "pos": "v",
-   "tr": "reddetmek",
+   "tr": "geri çevirmek, kabul etmemek",
    "note": "accept'in karşıtı: reject an offer.",
    "examples": [
     {
@@ -5823,7 +6169,13 @@
      "tr": "Tavsiyemizi reddetti."
     }
    ],
-   "similar": [
+   "also": [
+    "refuse",
+    "refused",
+    "decline",
+    "declined"
+   ],
+   "confusable": [
     "decline",
     "deny",
     "refuse"
@@ -5849,7 +6201,7 @@
      "tr": "Çalmak yanlıştır."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ortadan kaybolmak",
     "(kural, vergi) koymak, dayatmak"
@@ -5871,9 +6223,12 @@
      "tr": "Bu soru sık sorulur."
     }
    ],
-   "similar": [],
+   "also": [
+    "often"
+   ],
+   "confusable": [],
    "wrong": [
-    "belki, muhtemelen",
+    "belki, olabilir ki",
     "yaklaşık olarak"
    ]
   },
@@ -5893,7 +6248,10 @@
      "tr": "Çekici bir gülümsemesi var."
     }
    ],
-   "similar": [],
+   "also": [
+    "appealing"
+   ],
+   "confusable": [],
    "wrong": [
     "sıradan",
     "zayıf, güçsüz"
@@ -5917,9 +6275,12 @@
    ],
    "pair": {
     "en": "They imposed a tax [on] sugar.",
-    "tr": "Şekere vergi koydular."
+    "tr": "Şekere vergi koydular.",
+    "accept": [
+     "upon"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ortadan kaybolmak",
     "yarışmak, rekabet etmek"
@@ -5929,7 +6290,7 @@
    "word": "ancient",
    "rank": 1727,
    "pos": "adj",
-   "tr": "çok eski, antik",
+   "tr": "çok eski, eski çağdan kalma",
    "note": "old'dan çok daha eski: binlerce yıllık.",
    "examples": [
     {
@@ -5941,7 +6302,7 @@
      "tr": "Bu çok eski bir gelenek."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "uçsuz bucaksız, çok büyük",
     "sıradan"
@@ -5951,7 +6312,7 @@
    "word": "attach",
    "rank": 1742,
    "pos": "v",
-   "tr": "eklemek, iliştirmek",
+   "tr": "iliştirmek, (dosya) eklemek",
    "note": "İsmi attachment: e-posta eki.",
    "examples": [
     {
@@ -5967,7 +6328,11 @@
     "en": "I attached a photo [to] the email.",
     "tr": "E-postaya bir fotoğraf ekledim."
    },
-   "similar": [
+   "also": [
+    "add",
+    "added"
+   ],
+   "confusable": [
     "combine",
     "gather"
    ],
@@ -5980,7 +6345,7 @@
    "word": "acknowledge",
    "rank": 1747,
    "pos": "v",
-   "tr": "kabul etmek, tanımak",
+   "tr": "(doğruluğunu) kabul etmek",
    "note": "k ve d ikisi de yazılır: aCKNowleDGe.",
    "examples": [
     {
@@ -5992,15 +6357,22 @@
      "tr": "Hatalarını asla kabul etmez."
     }
    ],
-   "similar": [
+   "also": [
+    "admit",
+    "admitted",
+    "admits",
+    "accept",
+    "accepted",
+    "accepts"
+   ],
+   "confusable": [
     "admit",
     "approve",
     "confirm",
-    "permit",
-    "recognize"
+    "permit"
    ],
    "wrong": [
-    "reddetmek",
+    "geri çevirmek, kabul etmemek",
     "bağırmak"
    ]
   },
@@ -6020,7 +6392,10 @@
      "tr": "Ödülümüz manzaraydı."
     }
    ],
-   "similar": [
+   "also": [
+    "prize"
+   ],
+   "confusable": [
     "award"
    ],
    "wrong": [
@@ -6041,13 +6416,13 @@
     },
     {
      "en": "She cooked; [meanwhile], he set the table.",
-     "tr": "O yemek yaptı; bu arada diğeri sofrayı kurdu."
+     "tr": "Kadın yemek yaptı; bu arada adam sofrayı kurdu."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "yalnızca",
-    "elbette, herhâlde"
+    "herhâlde (öyle umarak); kesinlikle"
    ]
   },
   {
@@ -6070,12 +6445,12 @@
     "en": "They accused him [of] stealing.",
     "tr": "Onu hırsızlıkla suçladılar."
    },
-   "similar": [
+   "confusable": [
     "blame"
    ],
    "wrong": [
     "acele etmek",
-    "eklemek, iliştirmek"
+    "iliştirmek, (dosya) eklemek"
    ]
   },
   {
@@ -6094,7 +6469,7 @@
      "tr": "Bu şehirde kar nadirdir."
     }
    ],
-   "similar": [
+   "confusable": [
     "rarely",
     "unusual"
    ],
@@ -6123,7 +6498,7 @@
     "en": "I have no intention [of] leaving.",
     "tr": "Gitmeye niyetim yok."
    },
-   "similar": [
+   "confusable": [
     "attempt",
     "purpose"
    ],
@@ -6148,7 +6523,7 @@
      "tr": "İki duvar arasında bir boşluk var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "niyet",
     "koku"
@@ -6170,7 +6545,7 @@
      "tr": "Kitap yaygın olarak bilinir."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "şu anda",
     "daha önce"
@@ -6196,7 +6571,7 @@
     "en": "Don't expose it [to] the sun.",
     "tr": "Onu güneşe maruz bırakma."
    },
-   "similar": [
+   "confusable": [
     "demonstrate",
     "display",
     "indicate",
@@ -6212,7 +6587,7 @@
    "rank": 1774,
    "pos": "adj",
    "tr": "hayatta, canlı",
-   "note": "İsimden önce gelmez: The fish is alive. / a living fish.",
+   "note": "İsimden önce gelmez: The fish is alive. / a live fish.",
    "examples": [
     {
      "en": "Is your grandfather still [alive]?",
@@ -6223,7 +6598,7 @@
      "tr": "Balık hâlâ canlı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "keskin",
     "devasa"
@@ -6245,7 +6620,10 @@
      "tr": "Muazzam bir başarıydı."
     }
    ],
-   "similar": [
+   "also": [
+    "huge"
+   ],
+   "confusable": [
     "entire",
     "plenty",
     "vast"
@@ -6271,9 +6649,9 @@
      "tr": "Hasar kalıcı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
-    "çok eski, antik",
+    "çok eski, eski çağdan kalma",
     "zayıf, güçsüz"
    ]
   },
@@ -6282,7 +6660,7 @@
    "rank": 1784,
    "pos": "v",
    "tr": "peşinden gitmek",
-   "note": "Kariyer, hayal, hırsız pursue edilir.",
+   "note": "Kariyer, hayal ya da hırsız için: pursue a career.",
    "examples": [
     {
      "en": "He wants to [pursue] his dream.",
@@ -6293,7 +6671,7 @@
      "tr": "Polis hırsızın peşine düştü."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "atamak",
     "hayal kırıklığına uğratmak"
@@ -6319,7 +6697,7 @@
     "en": "I urge you [to] rest.",
     "tr": "Dinlenmeni ısrarla öneririm."
    },
-   "similar": [
+   "confusable": [
     "insist",
     "propose",
     "recommend"
@@ -6345,13 +6723,13 @@
      "tr": "Yeni bir yargıç atadılar."
     }
    ],
-   "similar": [
+   "confusable": [
     "establish",
     "launch"
    ],
    "wrong": [
     "(kural, vergi) koymak, dayatmak",
-    "kabul etmek, tanımak"
+    "(doğruluğunu) kabul etmek"
    ]
   },
   {
@@ -6370,11 +6748,11 @@
      "tr": "Burada garip bir koku var."
     }
    ],
-   "pair": {
-    "en": "This soup smells [good].",
-    "tr": "Bu çorba güzel kokuyor."
-   },
-   "similar": [],
+   "also": [
+    "scent",
+    "odor"
+   ],
+   "confusable": [],
    "wrong": [
     "boşluk, fark",
     "acil durum"
@@ -6396,7 +6774,7 @@
      "tr": "Güvenlik en büyük öncelik."
     }
    ],
-   "similar": [
+   "confusable": [
     "expectation"
    ],
    "wrong": [
@@ -6420,10 +6798,14 @@
      "tr": "Yalnızca bir soru soruyorum."
     }
    ],
-   "similar": [],
+   "also": [
+    "only",
+    "just"
+   ],
+   "confusable": [],
    "wrong": [
     "şu anda",
-    "elbette, herhâlde"
+    "herhâlde (öyle umarak); kesinlikle"
    ]
   },
   {
@@ -6442,7 +6824,7 @@
      "tr": "Ciddi bir yaralanma değildi."
     }
    ],
-   "similar": [
+   "confusable": [
     "damage",
     "destroy",
     "fault",
@@ -6469,7 +6851,10 @@
      "tr": "Çok büyük bir araziye sahipler."
     }
    ],
-   "similar": [
+   "also": [
+    "huge"
+   ],
+   "confusable": [
     "enormous",
     "entire",
     "plenty"
@@ -6495,7 +6880,7 @@
      "tr": "Çocukluktan beri arkadaşız."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "koku",
     "ün, itibar"
@@ -6505,7 +6890,7 @@
    "word": "slip",
    "rank": 1810,
    "pos": "v",
-   "tr": "kaymak",
+   "tr": "ayağı kaymak",
    "note": "slip of the tongue: dil sürçmesi. Çift p: slipped.",
    "examples": [
     {
@@ -6517,7 +6902,11 @@
      "tr": "Kaymamaya dikkat et."
     }
    ],
-   "similar": [],
+   "also": [
+    "slide",
+    "slid"
+   ],
+   "confusable": [],
    "wrong": [
     "atamak",
     "karşılaşmak"
@@ -6539,7 +6928,7 @@
      "tr": "Daha yüksek maaş istedi."
     }
    ],
-   "similar": [
+   "confusable": [
     "debt",
     "expense",
     "income",
@@ -6566,7 +6955,7 @@
      "tr": "Geçici bir işi var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "yeterli",
     "hayatta, canlı"
@@ -6588,7 +6977,7 @@
      "tr": "Akşam yemeğinden sonra yürüme alışkanlığım var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "eleştiri",
     "ödül, karşılık"
@@ -6610,7 +6999,7 @@
      "tr": "Randevusunu iptal etti."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "eleştiri",
     "koku"
@@ -6632,7 +7021,7 @@
      "tr": "Gürültü seni rahatsız ediyor mu?"
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ısrarla istemek",
     "nefes almak"
@@ -6654,7 +7043,7 @@
      "tr": "Köpeğin keskin dişleri var."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hayatta, canlı",
     "verimli"
@@ -6676,7 +7065,7 @@
      "tr": "Sonu beni hayal kırıklığına uğrattı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "ödünç almak",
     "peşinden gitmek"
@@ -6698,7 +7087,7 @@
      "tr": "Kapıyı kapat, donuyorum!"
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "suçlamak (itham)",
     "peşinden gitmek"
@@ -6724,7 +7113,7 @@
     "en": "He has a reputation [for] honesty.",
     "tr": "Dürüstlüğüyle tanınır."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "yaralanma",
     "acil durum"
@@ -6750,7 +7139,7 @@
     "en": "You deserve [to] win.",
     "tr": "Kazanmayı hak ediyorsun."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "donmak",
     "rahatsız etmek"
@@ -6772,7 +7161,10 @@
      "tr": "Onun geç kalması alışılmadık bir şey."
     }
    ],
-   "similar": [
+   "also": [
+    "uncommon"
+   ],
+   "confusable": [
     "rare",
     "rarely"
    ],
@@ -6801,7 +7193,7 @@
     "en": "I borrowed this book [from] Ali.",
     "tr": "Bu kitabı Ali'den ödünç aldım."
    },
-   "similar": [
+   "confusable": [
     "hire",
     "owe",
     "purchase"
@@ -6827,10 +7219,10 @@
      "tr": "Her yaz yurt dışına gideriz."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "bu arada",
-    "belki, muhtemelen"
+    "belki, olabilir ki"
    ]
   },
   {
@@ -6853,7 +7245,10 @@
     "en": "She is capable [of] winning.",
     "tr": "Kazanabilecek durumda."
    },
-   "similar": [],
+   "also": [
+    "competent"
+   ],
+   "confusable": [],
    "wrong": [
     "değerli",
     "keskin"
@@ -6879,7 +7274,7 @@
     "en": "We are proud [of] you.",
     "tr": "Seninle gurur duyuyoruz."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kalıcı",
     "keskin"
@@ -6905,7 +7300,7 @@
     "en": "Call me [in] an emergency.",
     "tr": "Acil bir durumda beni ara."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "öncelik",
     "boşluk, fark"
@@ -6927,7 +7322,7 @@
      "tr": "Yüzük çok değerli."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kalıcı",
     "hayatta, canlı"
@@ -6949,9 +7344,14 @@
      "tr": "Yaklaşık 50 kişi geldi."
     }
    ],
-   "similar": [],
+   "also": [
+    "about",
+    "around",
+    "roughly"
+   ],
+   "confusable": [],
    "wrong": [
-    "belki, muhtemelen",
+    "belki, olabilir ki",
     "yalnızca"
    ]
   },
@@ -6960,7 +7360,7 @@
    "rank": 1912,
    "pos": "v",
    "tr": "karşılaşmak",
-   "note": "Beklemeden karşılaşmak. Günlük: come across.",
+   "note": "Beklenmedik biçimde karşılaşmak. Günlük: come across.",
    "examples": [
     {
      "en": "We [encountered] a few problems.",
@@ -6971,7 +7371,7 @@
      "tr": "Ormanda bir ayıyla karşılaştım."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "peşinden gitmek",
     "terk etmek"
@@ -6997,7 +7397,7 @@
     "en": "Take a deep [breath].",
     "tr": "Derin bir nefes al."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "hak etmek",
     "ödünç almak"
@@ -7024,7 +7424,7 @@
     "tr": "Tarih konusunda kafam karıştı.",
     "hint": "confuse"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "karşılaşmak",
     "donmak"
@@ -7046,7 +7446,10 @@
      "tr": "Bir örnek yeterli."
     }
    ],
-   "similar": [
+   "also": [
+    "enough"
+   ],
+   "confusable": [
     "appropriate",
     "essential",
     "necessary"
@@ -7072,7 +7475,7 @@
      "tr": "Sözleri beni teselli etti."
     }
    ],
-   "similar": [
+   "confusable": [
     "relief",
     "silence"
    ],
@@ -7097,7 +7500,7 @@
      "tr": "Plan çok eleştiri aldı."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "alışkanlık",
     "yaralanma"
@@ -7119,7 +7522,11 @@
      "tr": "Ailesini asla terk etmez."
     }
    ],
-   "similar": [
+   "also": [
+    "leave",
+    "left"
+   ],
+   "confusable": [
     "avoid",
     "disappear",
     "escape"
@@ -7147,9 +7554,12 @@
    ],
    "pair": {
     "en": "They ate [in] silence.",
-    "tr": "Sessizce yemek yediler."
+    "tr": "Sessizce yemek yediler.",
+    "accept": [
+     "with"
+    ]
    },
-   "similar": [
+   "confusable": [
     "comfort",
     "relief"
    ],
@@ -7174,7 +7584,11 @@
      "tr": "Teknoloji hızla değişiyor."
     }
    ],
-   "similar": [
+   "also": [
+    "quickly",
+    "fast"
+   ],
+   "confusable": [
     "eventually",
     "immediately",
     "suddenly"
@@ -7200,7 +7614,7 @@
      "tr": "Çok verimli çalışan biri."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kalın",
     "uçsuz bucaksız, çok büyük"
@@ -7226,7 +7640,7 @@
     "en": "I'm grateful [for] your help.",
     "tr": "Yardımın için minnettarım."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "uçsuz bucaksız, çok büyük",
     "yeterli"
@@ -7248,7 +7662,7 @@
      "tr": "Kimin suçuydu?"
     }
    ],
-   "similar": [
+   "confusable": [
     "damage",
     "destroy",
     "injury",
@@ -7264,7 +7678,7 @@
    "rank": 2000,
    "pos": "adj",
    "tr": "kalın",
-   "note": "Kitap, duvar thick; insan için fat ya da big.",
+   "note": "Kitap, duvar, giysi için. Karşıtı thin.",
    "examples": [
     {
      "en": "He wore a [thick] coat.",
@@ -7275,7 +7689,7 @@
      "tr": "Buz yeterince kalın değil."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "üzgün",
     "kalıcı"
@@ -7297,7 +7711,7 @@
      "tr": "Müzakere etmeyi reddettiler."
     }
    ],
-   "similar": [
+   "confusable": [
     "argue",
     "discuss"
    ],
@@ -7311,7 +7725,7 @@
    "rank": 2025,
    "pos": "adj",
    "tr": "üzgün",
-   "note": "upset about: Kızgın değil, üzgün ve sarsılmış.",
+   "note": "upset about: üzgün, canı sıkkın; bazen kızgınlık da taşır.",
    "examples": [
     {
      "en": "Why are you so [upset]?",
@@ -7324,9 +7738,14 @@
    ],
    "pair": {
     "en": "She's upset [about] the news.",
-    "tr": "Habere üzüldü."
+    "tr": "Habere üzüldü.",
+    "accept": [
+     "by",
+     "over",
+     "at"
+    ]
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "dürüst",
     "geçici"
@@ -7348,7 +7767,7 @@
      "tr": "Dürüst olmak gerekirse beğenmedim."
     }
    ],
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "keskin",
     "verimli"
@@ -7374,7 +7793,7 @@
     "en": "You owe me [an] apology.",
     "tr": "Bana bir özür borçlusun."
    },
-   "similar": [
+   "confusable": [
     "borrow",
     "hire",
     "purchase"
@@ -7404,7 +7823,11 @@
     "en": "He persuaded me [to] come.",
     "tr": "Beni gelmeye ikna etti."
    },
-   "similar": [
+   "also": [
+    "convinced",
+    "convince"
+   ],
+   "confusable": [
     "convince",
     "encourage"
    ],
@@ -7429,13 +7852,16 @@
      "tr": "Nadiren evdedir."
     }
    ],
-   "similar": [
+   "also": [
+    "seldom"
+   ],
+   "confusable": [
     "rare",
     "unusual"
    ],
    "wrong": [
     "sık sık",
-    "elbette, herhâlde"
+    "herhâlde (öyle umarak); kesinlikle"
    ]
   },
   {
@@ -7459,7 +7885,11 @@
     "tr": "Köpeklerden korkarım.",
     "hint": "scare"
    },
-   "similar": [
+   "also": [
+    "frighten",
+    "frightened"
+   ],
+   "confusable": [
     "hurt",
     "threaten"
    ],
@@ -7484,7 +7914,7 @@
      "tr": "Bu sorunun üstesinden gelebiliriz."
     }
    ],
-   "similar": [
+   "confusable": [
     "achieve",
     "acquire",
     "earn",
@@ -7512,7 +7942,7 @@
      "tr": "Çocuk gibi davrandı."
     }
    ],
-   "similar": [
+   "confusable": [
     "treat"
    ],
    "wrong": [
@@ -7540,7 +7970,10 @@
     "en": "He apologized [for] being late.",
     "tr": "Geç kaldığı için özür diledi."
    },
-   "similar": [],
+   "also": [
+    "sorry"
+   ],
+   "confusable": [],
    "wrong": [
     "tereddüt etmek",
     "üstesinden gelmek"
@@ -7567,7 +8000,7 @@
     "tr": "Arabamı sattığıma pişmanım.",
     "hint": "sell"
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "kafasını karıştırmak",
     "ödünç almak"
@@ -7593,7 +8026,7 @@
     "en": "He pretended [to] sleep.",
     "tr": "Uyuyormuş gibi yaptı."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "üstesinden gelmek",
     "davranmak"
@@ -7619,7 +8052,7 @@
     "en": "Don't hesitate [to] call me.",
     "tr": "Beni aramaktan çekinme."
    },
-   "similar": [],
+   "confusable": [],
    "wrong": [
     "üstesinden gelmek",
     "kafasını karıştırmak"

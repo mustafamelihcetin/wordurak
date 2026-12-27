@@ -53,7 +53,7 @@ internal partial class SettingsWindow : Window
 
     private void ShowWelcome()
     {
-        var page = new WelcomePage(_book);
+        var page = new WelcomePage();
         page.Chosen += level =>
         {
             _session.Settings = _session.Settings with { Level = level };
@@ -65,7 +65,7 @@ internal partial class SettingsWindow : Window
 
     private void ShowTabs(Level? suggested = null)
     {
-        _settings = new SettingsPage(_book, _session, _host);
+        _settings = new SettingsPage(_session, _host);
         _settings.TestRequested += StartTest;
         if (suggested is { } level)
             _settings.Suggest(level);

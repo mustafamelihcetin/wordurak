@@ -8,13 +8,13 @@ namespace Wordurak.Ui;
 /// <summary>İlk açılıştaki tek soru.</summary>
 internal partial class WelcomePage : UserControl
 {
-    public WelcomePage(WordBook book)
+    public WelcomePage()
     {
         InitializeComponent();
         TestButton.Click += (_, _) => TestRequested?.Invoke();
         foreach (var level in Enum.GetValues<Level>())
         {
-            var examples = new TextBlock { Text = LevelCheck.Examples(book.Words, level), FontSize = 13 };
+            var examples = new TextBlock { Text = LevelCheck.Examples(level), FontSize = 13 };
             examples.SetResourceReference(TextBlock.ForegroundProperty, nameof(Palette.SecondaryText));
             DockPanel.SetDock(examples, Dock.Right);
             var name = new TextBlock { Text = LevelNames.Of(level), Margin = new Thickness(0, 0, 12, 0) };

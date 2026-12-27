@@ -22,11 +22,18 @@
                     <Button x:Name="CheckButton" Margin="4,0" Focusable="False"
                             Style="{StaticResource ReplyButton}" Content="Denetle" />
                 </UniformGrid>
-                <Button x:Name="DoneButton" Style="{StaticResource ReplyButton}" Content="Tamam" />
+                <StackPanel x:Name="DoneFooter">
+                    <UniformGrid Rows="1" Margin="-4,0">
+                        <Button x:Name="EnoughButton" Margin="4,0" Focusable="False" Style="{StaticResource ReplyButton}" />
+                        <Button x:Name="ContinueButton" Margin="4,0" Focusable="False" Style="{StaticResource ReplyButton}" Content="Devam" />
+                    </UniformGrid>
+                    <Button x:Name="ExtendButton" Margin="0,8,0,-6" Padding="8,4" HorizontalAlignment="Center" Focusable="False" FontSize="13"
+                            Style="{StaticResource PlainButton}" Content="Bir kelime daha" />
+                </StackPanel>
             </Grid>
 
             <StackPanel>
-                <DockPanel>
+                <DockPanel MinHeight="32">
                     <Button x:Name="SettingsButton" DockPanel.Dock="Right" Width="28" Height="32" Margin="0,0,-6,0" Focusable="False"
                             Style="{StaticResource PlainButton}" AutomationProperties.Name="Ayarlar" Opacity="0.7"
                             FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Content="&#xE713;" />
@@ -46,6 +53,11 @@
                            Foreground="{DynamicResource Accent}" />
                 <TextBlock x:Name="Note" Margin="0,4,0,0" FontSize="13" LineHeight="18" TextWrapping="Wrap"
                            Foreground="{DynamicResource SecondaryText}" />
+
+                <TextBlock x:Name="WhatNext" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{DynamicResource SecondaryText}" />
+                <TextBlock x:Name="RestText" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{DynamicResource Text}" />
 
                 <StackPanel x:Name="OptionList" Margin="0,8,0,0" />
 

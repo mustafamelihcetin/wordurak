@@ -19,14 +19,18 @@ Windows ekranının köşesinde sessizce duran, bakınca İngilizce kelime öğr
 | | Ne zaman | Ne yaparsın |
 |---|---|---|
 | 1 | ilk gün | cümlede görür, anlamını üç seçenekten tahmin edersin |
-| 2 | en az 1 saat sonra | karışık harflerden kelimeyi kurarsın |
+| 2 | aynı gün; "Devam" demezsen en az 1 saat sonra | karışık harflerden kelimeyi kurarsın |
 | 3 | 1 gün sonra | Türkçesinden yazarsın |
 | 4 | 3 gün sonra | cümledeki boşluğa doğru biçimiyle yazarsın |
 | 5 | 7 gün sonra | yanında gelen kelimeyi yazarsın (apply **for**); yoksa yine boşluk |
 | 6 | 14 gün sonra | Türkçesinden yazarsın; doğruysa "Öğrendim" listesine geçer |
 | 7 | 30 gün sonra | son bir kez yoklanır |
 
-Yanlış yazarsan nerede yanıldığını gösterir ve bir kez daha denersin. Yine olmazsa doğrusunu cümlesi ve kısa bir notla görürsün; kelime ertesi gün yeniden gelir. Hiçbir kelime yanlış yanıtla ilerlemez.
+Yanıtladıktan sonra "Yeter" dersen ya da imleci çekersen kart kapanır. "Devam" dersen sıradaki soru gelir; ilk gün üç yeni kelimeyi tanıyıp harflerinden kurabilirsin. Sorulacak bir şey kalmayınca köşede yalnız küçük bir nokta durur. 3. adımdan sonraki günler "Devam" ile öne çekilemez.
+
+Anlamı tutan başka bir kelime yazarsan (suppose yerine guess) hakkın yanmaz; aradığı kelimenin kaç harfli olduğunu söyler, yeniden denersin.
+
+Yanlış yazarsan nerede yanıldığını gösterir ve bir kez daha denersin. Yine olmazsa doğrusunu cümlesi ve kısa bir notla görürsün; kelime ertesi gün yeniden gelir. İlk adımdaki tahmin yalnız tanıtımdır; ondan sonra hiçbir kelime yanlış yanıtla ilerlemez.
 
 Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günlere yaymanın işe yaradığını gösteren araştırmalar var. Bu yedi adımın sırası ve gün sayıları ise bizim seçimimiz; programın kendisi bir öğrenme deneyiyle sınanmadı.
 

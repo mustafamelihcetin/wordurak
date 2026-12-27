@@ -41,6 +41,8 @@ internal sealed class Companion : IDisposable
         _cardView.ExamRequested += StartExam;
         _cardView.TypingRequested += StartTyping;
         _cardView.CloseRequested += CloseCard;
+        _cardView.ContinueRequested += () => ContinueInCard(() => _session.MoveOn(touring: true));
+        _cardView.ExtendRequested += () => ContinueInCard(_session.Extend);
         _cardView.SettingsRequested += OpenWindow;
         _cardView.SoundRequested += _speaker.Say;
         _card.Abandoned += CloseCard;
@@ -50,14 +52,14 @@ internal sealed class Companion : IDisposable
         _poll.Tick += (_, _) => Poll();
         _hoverPoll.Tick += (_, _) => PollHover();
 
-        if (_session.Current is { } exercise)
-            _strip.Show(exercise);
-
+        _strip.Show(_session.Current);
         _tray = new Tray(OpenWindow, () => _session.HiddenToday, ToggleHidden, () => Application.Current.Shutdown());
     }
 
     public void Start()
     {
+        if (_session.LevelAsked)
+            ShowNext();
         Poll();
         _poll.Start();
         if (!_session.LevelAsked)
@@ -79,13 +81,11 @@ internal sealed class Companion : IDisposable
         RefreshPalette();
 
         var mayShow = !_fullscreen.ShouldHide && !_session.HiddenToday;
-        if (mayShow && _window?.IsChoosingLevel != true && _session.Advance(Desktop.IdleTime(), InUse())
-            && _session.Current is { } exercise)
-        {
-            _strip.Show(exercise);
-            _clearSpot = null;
-        }
-        ShowStrip(mayShow && _session.Current is not null);
+        // Seviye seçilirken beklenir: yanıt, hangi kelimeyle başlanacağını değiştirir.
+        var isChoosing = _window?.IsChoosingLevel == true;
+        if (mayShow && !isChoosing && _session.Advance(Desktop.IdleTime(), InUse()))
+            RefreshStrip();
+        ShowStrip(mayShow && !(isChoosing && _session.Current is null));
     }
 
     private void ShowStrip(bool show)
@@ -99,14 +99,32 @@ internal sealed class Companion : IDisposable
             return;
         }
 
+        ArrangeStrip();
+        if (!_strip.IsVisible)
+            _strip.Show();
+    }
+
+    private void ArrangeStrip()
+    {
         var screens = Desktop.Screens();
         if (_strip.IsDragging || screens.Count == 0)
             return;
-
         var (screen, place) = Layout.Resolve(screens, _session.Settings.Place);
         _strip.Arrange(screen, (width, height) => Locate(screen, place, width, height));
-        if (!_strip.IsVisible)
-            _strip.Show();
+    }
+
+    /// <summary>Kullanıcının dokunuşundan sonra: uygun an beklenmez, sıradaki hemen görünür.</summary>
+    private void ShowNext()
+    {
+        _session.MoveOn();
+        RefreshStrip();
+    }
+
+    private void RefreshStrip()
+    {
+        _strip.Show(_session.Current);
+        _clearSpot = null;
+        ArrangeStrip();
     }
 
     private PixelRect Locate(Screen screen, StripPlace place, int width, int height)
@@ -130,9 +148,7 @@ internal sealed class Companion : IDisposable
     /// <summary>İmleç şeride girince başlar, kart kapanıp imleç ayrılınca durur; boşta işlemci harcamaz.</summary>
     private void PollHover()
     {
-        // Yanıtlanmış kelimenin kartı yeniden açılmaz; açık kart sonucuyla birlikte kalır.
-        var overStrip = _strip.IsVisible && !_strip.IsDragging && (_session.AwaitsReply || _hover.IsOpen)
-            && Desktop.CursorIsIn(_strip.Bounds);
+        var overStrip = _strip.IsVisible && !_strip.IsDragging && Desktop.CursorIsIn(_strip.Bounds);
         var overCard = _card.IsVisible && Desktop.CursorIsIn(Layout.CardWithGap(_card.Bounds, _strip.Bounds));
         _hover.Update(overStrip, overCard);
 
@@ -147,9 +163,32 @@ internal sealed class Companion : IDisposable
 
     private void OpenCard()
     {
-        _cardView.Show(_session.Current!, _session.Draft, _session.PendingRetry);
-        ArrangeCard();
+        ShowQuestion();
         _card.Show();
+    }
+
+    private void ShowQuestion()
+    {
+        if (_session.Current is { } exercise)
+            _cardView.Show(exercise, _session.Draft, _session.PendingRetry, _session.IsFirstEver);
+        else
+            _cardView.ShowRest(_session.Rest);
+        ArrangeCard();
+    }
+
+    /// <summary>Kart kapanmadan sıradaki soruya geçer.</summary>
+    private void ContinueInCard(Action moveOn)
+    {
+        moveOn();
+        RefreshStrip();
+        ShowQuestion();
+        if (!_card.IsActive)
+            return;
+        // Yazarak gelen yazmayı sürdürsün; tıklanan sorularda odağın kartta işi yoktur.
+        if (_session.Current?.Kind == ExerciseKind.Type)
+            StartTyping();
+        else
+            _card.EndTyping();
     }
 
     private void ArrangeCard()
@@ -167,9 +206,12 @@ internal sealed class Companion : IDisposable
             return;
         if (_session.AwaitsReply)
             _session.KeepDraft(_cardView.Draft);
+        else if (_session.IsAnswered)
+            ShowNext(); // karttan önce: yanıtlanmış kelime şeritte bir an bile kalmasın
         // Önce odak geri verilir; etkin pencere gizlenirse Windows öne rastgele birini getirir.
         _card.EndTyping();
         _card.Hide();
+        _cardView.ResetHeight();
     }
 
     private void StartTyping()
@@ -194,10 +236,8 @@ internal sealed class Companion : IDisposable
     {
         _session.StartExam();
         // Şeritte kelimenin kendisi duruyor; yazması istenirken görünmemeli.
-        _strip.Show(_session.Current!);
-        ShowStrip(true);
-        _cardView.Show(_session.Current!, _session.Draft, pending: null);
-        ArrangeCard();
+        RefreshStrip();
+        ShowQuestion();
     }
 
     private void OnDropped()
@@ -250,7 +290,13 @@ internal sealed class Companion : IDisposable
 
         var host = new Host(() => Autostart.IsEnabled, on => Autostart.IsEnabled = on, MoveTo, Poll);
         _window = new SettingsWindow(_book, _session, host) { Icon = IconArt.Draw(32) };
-        _window.Closed += (_, _) => _window = null;
+        _window.Closed += (_, _) =>
+        {
+            _window = null;
+            // İlk açılışta seviye seçilince ilk kelime hemen belirsin.
+            if (_session.Current is null)
+                ShowNext();
+        };
         _palette!.ApplyTo(_window);
         _window.Show();
     }

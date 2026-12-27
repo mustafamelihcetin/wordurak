@@ -48,6 +48,8 @@ internal abstract class QuietWindow : Window
         for (var attempt = 0; attempt < 2; attempt++)
         {
             var content = (UIElement)Content;
+            // Measure tek başına, içeride değişmiş ama sınırı aynı kalmış ögeleri eski boyuyla sayar.
+            content.UpdateLayout();
             content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             var target = locate(
                 (int)Math.Ceiling(content.DesiredSize.Width * screen.Scale),

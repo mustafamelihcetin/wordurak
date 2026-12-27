@@ -19,6 +19,10 @@ public sealed class Progress
     public DateOnly PracticedOn { get; set; }
     public int PracticedCount { get; set; }
 
+    /// <summary>"Bir kelime daha" denen yerel gün ve o gün kaç kez dendiği.</summary>
+    public DateOnly ExtendedOn { get; set; }
+    public int ExtendedCount { get; set; }
+
     /// <summary>İlk açılıştaki "Nereden başlayalım?" sorusu gösterildi.</summary>
     public bool LevelAsked { get; set; }
 
@@ -51,8 +55,8 @@ public sealed class WordProgress
     /// <summary>İlk denemede yazılan yanlış yanıt.</summary>
     public string? WrongTry { get; set; }
 
-    /// <summary>"Bu da olabilir" hakkı kullanıldı.</summary>
-    public bool SimilarForgiven { get; set; }
+    /// <summary>"Bu da olur" hakkı kullanıldı.</summary>
+    public bool AlsoForgiven { get; set; }
 
     /// <summary>Kart kapanırken kutuda kalan yarım yazı.</summary>
     public string? Draft { get; set; }
