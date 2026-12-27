@@ -1,8 +1,21 @@
-# Wordurak
+<p align="center"><img src="docs/kapak-tr.png" alt="Wordurak: Windows ekranının köşesinde duran İngilizce kelime öğrenme programı" width="100%"></p>
 
-Windows ekranının köşesinde sessizce duran, bakınca İngilizce kelime öğreten küçük program. Ücretsiz, açık kaynak, reklamsız.
+<p align="center"><a href="https://github.com/mustafamelihcetin/wordurak/actions/workflows/test.yml"><img src="https://github.com/mustafamelihcetin/wordurak/actions/workflows/test.yml/badge.svg" alt="Test durumu"></a></p>
 
-Şeritte tek kelime durur. Merak edince imleci üstüne getirirsin, küçük bir soru açılır; yanıtlarsın, doğrusunu görürsün, kapanır. Hiç bakmazsan hiçbir şey olmaz.
+<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
+
+# Wordurak: Windows için ücretsiz İngilizce kelime öğrenme programı
+
+Wordurak, bilgisayarda çalışırken İngilizce kelime öğrenmek isteyenler için küçük, ücretsiz ve açık kaynak bir Windows programıdır. Ekranın köşesinde tek bir kelime durur. Merak edince üstüne gelirsin, kısa bir soru açılır, yanıtlarsın. Hiç bakmazsan hiçbir şey olmaz.
+
+Adı *word* ile *durak*tan gelir: kelimenin durağı.
+
+<p align="center"><img src="docs/tanitim-tr.gif" alt="Köşedeki kelimenin üstüne gelince soru açılıyor, yanlış yanıtın nedeni gösteriliyor ve doğrusu öğretiliyor" width="880"></p>
+
+- **Darlamaz.** Bildirim, seri, puan, "bugün çalışmadın" yok. Oyunda ve filmde gizlenir.
+- **Kendini kandırtmaz.** "Bildim" düğmesi yok; yanıtı program denetler.
+- **Yanlışı öğretir.** Hangi harfte ya da biçimde yanıldığını gösterir, sonra doğrusunu ve Türkçe konuşanların sık düştüğü hatayı anlatır.
+- **Senin bilgisayarında kalır.** İnternete bağlanmaz, hesap istemez, reklam göstermez.
 
 ## Seni rahatsız etmez
 
@@ -12,7 +25,9 @@ Windows ekranının köşesinde sessizce duran, bakınca İngilizce kelime öğr
 - Oyun, film ya da sunum tam ekrandayken gizlenir; bitince geri gelir.
 - Günde en çok 3 yeni kelime gelir (1, 2, 3 ya da 5 seçebilirsin). Yanıtlaman gereken 5 kelime varsa yenisi gelmez. Birkaç gün ara verirsen birikenler günlere yayılır.
 
-## Nasıl çalışır
+## Bir kelimeyi nasıl öğretir
+
+<p align="center"><img src="docs/adimlar-tr.png" alt="Altı adım: anlamı tahmin et, harflerinden kur, yaz, cümlede doğru biçimini bul, eşiyle kullan, haftalar sonra hatırla" width="880"></p>
 
 "Bildim" düğmesi yoktur: yanıtı program denetler. Her kelime yedi kez, gittikçe açılan aralarla karşına çıkar:
 
@@ -38,11 +53,15 @@ Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günler
 
 ## Kurulum
 
-1. Sürümler (Releases) sayfasından `Wordurak-win-x64.zip` dosyasını indir ve aç.
+> **Durum:** İlk sürüm hazırlanıyor; indirilecek hazır dosya henüz yok. Denemek için aşağıdaki "Geliştirme" bölümüyle kendin derleyebilirsin.
+
+1. [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasından `Wordurak-win-x64.zip` dosyasını indir ve aç.
 2. `Wordurak.exe` dosyasını kalıcı bir klasöre koy ve çalıştır. Kurulum yoktur, yönetici izni istemez.
 3. Simge saatin yanındadır. Tıklayınca ayarlar açılır: seviye, günde yeni kelime, şeridin köşesi, görünüm ve Windows ile başlatma. "Bugün gizle" ve "Çıkış" sağ tık menüsündedir.
 
 64 bit Windows 10 ya da 11 gerekir. Sesli okunuş için Windows'ta ABD İngilizcesi sesi kurulu olmalıdır; yoksa ses düğmesi görünmez.
+
+<p align="center"><img src="docs/ayarlar.png" alt="Ayarlar penceresi: seviye, günde yeni kelime, köşe, görünüm; koyu ve açık" width="880"></p>
 
 ### Windows uyarı gösterecek
 
@@ -81,13 +100,3 @@ Gerçek ilerlemene dokunmadan denemek için `WORDURAK_DATA_DIR` ortam değişken
 ## Lisans
 
 Kod [MIT](LICENSE), kelime verisi [CC BY-SA 4.0](data/LICENSE.md) lisanslıdır.
-
----
-
-## English
-
-Wordurak is a small, free Windows program that keeps one English word in the corner of your screen for Turkish speakers. Hover over it to answer a short question; the program checks the answer, shows the correct one and brings the word back at growing intervals. It never sends notifications, takes focus only when you click its answer box, hides during full-screen games and films, and makes no network connections. The interface is in Turkish.
-
-The executable is not code-signed: SmartScreen may warn on first launch, and Smart App Control, if enabled, may block it.
-
-Code is MIT licensed. Word data is CC BY-SA 4.0 and based on the New General Service List 1.2.
