@@ -25,13 +25,14 @@ public sealed record Exercise(Word Word, int Step, bool Exam = false)
         _ => ExerciseKind.Type,
     };
 
-    public bool AsksPair => Shape == 5 && Word.Pair is not null;
+    /// <summary>Kelime ile yanındaki birlikte sorulur: apply for.</summary>
+    public bool AsksPair => Shape == 5 && Word.PairGap?.Answer.Contains(' ') == true;
 
     /// <summary>Boşluk doldurulan cümle; kelime tek başına soruluyorsa null.</summary>
     public Sentence? Gap => Shape switch
     {
         4 or 7 => Word.Examples[1],
-        5 => Word.Pair ?? Word.Examples[0],
+        5 => Word.PairGap ?? Word.Examples[0],
         _ => null,
     };
 
@@ -51,7 +52,7 @@ public sealed record Exercise(Word Word, int Step, bool Exam = false)
     public bool StripIsTurkish => Shape is 2 or 3 or 6;
 
     public string StripText => StripIsTurkish ? $"{Word.Tr} · {FirstLetter}"
-        : Shape == 1 || AsksPair ? Word.Text
+        : Shape == 1 ? Word.Text
         : FirstLetter;
 
     /// <summary>Doğru anlam ve iki yanlış, karışık sırada.</summary>

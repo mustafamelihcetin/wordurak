@@ -107,7 +107,7 @@ public sealed class WordBookTests(ITestOutputHelper output)
         IEnumerable<string> Strip(string word) =>
             Enumerable.Range(1, 7).Select(step => new Exercise(_testBook.Find(word)!, step).StripText);
 
-        Assert.Equal(["apply", "başvurmak · a…", "başvurmak · a…", "a…", "apply", "başvurmak · a…", "a…"], Strip("apply"));
+        Assert.Equal(["apply", "başvurmak · a…", "başvurmak · a…", "a…", "a…", "başvurmak · a…", "a…"], Strip("apply"));
         Assert.Equal("d…", Strip("discuss").ElementAt(4)); // eşi yok
     }
 
@@ -124,7 +124,7 @@ public sealed class WordBookTests(ITestOutputHelper output)
         IEnumerable<string> Answers(string word) =>
             Enumerable.Range(2, 6).Select(step => new Exercise(_testBook.Find(word)!, step).Answer);
 
-        Assert.Equal(["apply", "apply", "apply", "for", "apply", "apply"], Answers("apply"));
+        Assert.Equal(["apply", "apply", "apply", "apply for", "apply", "apply"], Answers("apply"));
         Assert.Equal(["discuss", "discuss", "discussed", "discuss", "discuss", "discussed"], Answers("discuss"));
     }
 

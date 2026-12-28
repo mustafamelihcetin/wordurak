@@ -1,9 +1,11 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 namespace Wordurak.Core;
 
 /// <param name="En">Yanıtın köşeli ayraçla işaretlendiği cümle: "They [discussed] it."</param>
-/// <param name="Hint">Boşluğun yanında yalın hâli verilen kelime; yalnız bazı eşlerde vardır.</param>
+/// <param name="Hint">Eşin yalın hâli (avoid eating); varsa sorulan yalnız kelimenin kendisidir.</param>
 /// <param name="Accept">Yaygını işaretli olan yanıtın yanında, doğru sayılan öteki yanıtlar.</param>
 /// <param name="Also">Bu cümlenin boşluğunda anlamca doğru ama aranmayan yanıtlar.</param>
 public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOnlyList<string>? Accept = null, IReadOnlyList<string>? Also = null)
@@ -22,7 +24,7 @@ public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOn
 /// <param name="Wrong">Seçeneklerdeki yanlış anlamlar.</param>
 /// <param name="First">Seviyeye başlayanın ilk kelimelerinden kaçıncısı: kısa ve notu hemen işe yarayanlar.</param>
 public sealed record Word(
-    [property: System.Text.Json.Serialization.JsonPropertyName("word")] string Text,
+    [property: JsonPropertyName("word")] string Text,
     int Rank,
     string Pos,
     Level Level,
@@ -37,6 +39,42 @@ public sealed record Word(
 {
     /// <summary>Kelimenin listemizde geçen bütün biçimleri: discuss, discussed.</summary>
     public IEnumerable<string> Forms => Examples.Select(e => e.Answer).Prepend(Text);
+
+    /// <summary>
+    /// Eş cümlesinde kelimenin kendisini soran boşluk; eşi hemen ardından geliyorsa ikisi birlikte sorulur:
+    /// "She wants to [apply for] the job." Kelime cümlede geçmiyorsa null.
+    /// </summary>
+    [JsonIgnore]
+    public Sentence? PairGap { get; } = FindPairGap(Text, Examples, Pair);
+
+    /// <summary>Bu kelimeden kurallı biçimde türeyenler; "catched" gibi yanlış kurulmuş olanlar da.</summary>
+    public static IEnumerable<string> Derived(string word)
+    {
+        List<string> stems = [word];
+        if (word.EndsWith('e'))
+            stems.Add(word[..^1]);
+        if (word.EndsWith('y'))
+            stems.Add(word[..^1] + "i");
+        return stems.SelectMany(stem => new[] { "es", "d", "ed", "ing" }.Select(ending => stem + ending))
+            .Concat([word + word[^1] + "ed", word + word[^1] + "ing"])
+            .Concat(word.EndsWith('s') ? [] : [word + "s"]);
+    }
+
+    private static Sentence? FindPairGap(string text, IReadOnlyList<Sentence> examples, Sentence? pair)
+    {
+        if (pair is null)
+            return null;
+        var forms = examples.Select(e => e.Answer).Prepend(text).Concat(Derived(text)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var plain = pair.Plain;
+        if (Regex.Matches(plain, "[A-Za-z]+").FirstOrDefault(m => forms.Contains(m.Value)) is not { } found)
+            return null;
+        var end = found.Index + found.Length;
+        var isJoined = pair.Hint is null && end + 1 == pair.Before.Length;
+        if (isJoined)
+            end = pair.Before.Length + pair.Answer.Length;
+        return new($"{plain[..found.Index]}[{plain[found.Index..end]}]{plain[end..]}", pair.Tr,
+            Accept: isJoined ? pair.Accept?.Select(a => $"{found.Value} {a}").ToList() : null);
+    }
 }
 
 /// <param name="Variants">Doğru sayılan başka yazımlar: neighbor için neighbour.</param>

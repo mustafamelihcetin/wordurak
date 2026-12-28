@@ -79,7 +79,7 @@ public sealed class ViewTests : IDisposable
                 var exercise = new Exercise(word, step);
                 card.Show(exercise, "", null);
                 var visible = string.Join("\n", Texts(card));
-                Assert.DoesNotMatch($@"(?i)(?<![a-z]){exercise.Answer}(?![a-z])", AsksWithinPair(exercise) ? "" : visible);
+                Assert.DoesNotMatch($@"(?i)(?<![a-z]){exercise.Answer}(?![a-z])", visible);
                 Assert.DoesNotContain(word.Note, visible);
                 Assert.Equal(Visibility.Collapsed, card.SoundButton.Visibility);
 
@@ -88,10 +88,6 @@ public sealed class ViewTests : IDisposable
                 Assert.Contains(word.Note, Texts(card));
             }
         }
-
-        // "Two plus two is equal to four": yanıt, eşin cümlesinde ya da kelimenin kendisinde de geçebilir.
-        static bool AsksWithinPair(Exercise e) => e.AsksPair && $"{e.Sentence.Before} {e.Sentence.After} {e.Word.Text} {e.Sentence.Hint}"
-            .Split(' ', '.', ',', '?', '!').Contains(e.Answer, StringComparer.OrdinalIgnoreCase);
     });
 
     [Fact]
@@ -494,7 +490,7 @@ public sealed class ViewTests : IDisposable
                 var exercise = new Exercise(word, step);
                 card.Show(exercise, "", null);
                 AssertFits(card, 304, 360);
-                card.ShowOutcome(new Outcome(true, $"Doğrusu “{exercise.Answer}”.", [], true, "Öğrendin. Bir ay sonra son kez sorarım.",
+                card.ShowOutcome(new Outcome(true, $"Doğrusu “{exercise.Answer}”.", [], true, "Öğrendin. Üç ay sonra son kez sorarım.",
                     new Rest("Bugünlük bitti.", "Yarın: responsibility, appreciate, acknowledge, recommendation…", false, true)));
                 AssertFits(card, 304, 400);
                 card.ResetHeight();
@@ -667,22 +663,28 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Baslat_anahtari_ilk_pencerede_kapalidir_dokunulmazsa_yazilmaz_ve_gercegi_gosterir() => Sta.Run(() =>
+    public void Baslat_anahtari_ilk_pencerede_aciktir_ekran_gecilince_yazilir_kapatilirsa_yazilmaz() => Sta.Run(() =>
     {
-        _progress.LevelAsked = false;
-        var page = Find<WelcomePage>(Window());
-        Assert.False(page.AutostartSwitch.IsChecked);
-        Click(page.Levels.Children.OfType<Button>().First());
-        Assert.False(_autostart.IsEnabled);
+        void Pass(bool turnOff, Func<WelcomePage, Button> way)
+        {
+            _progress.LevelAsked = false;
+            var page = Find<WelcomePage>(Window());
+            Assert.True(page.AutostartSwitch.IsChecked);
+            if (turnOff)
+                page.AutostartSwitch.IsChecked = false;
+            var before = _autostart.IsEnabled;
+            Click(page.AutostartSwitch);
+            Assert.Equal(before, _autostart.IsEnabled); // ekran geçilmeden yazılmaz
+            Click(way(page));
+            Assert.Equal(!turnOff, _autostart.IsEnabled);
+        }
 
-        page.AutostartSwitch.IsChecked = true;
-        Click(page.AutostartSwitch);
-        Assert.True(_autostart.IsEnabled);
+        Pass(turnOff: false, p => p.TestButton);
+        Pass(turnOff: true, p => p.TestButton);
+        Pass(turnOff: false, p => p.Levels.Children.OfType<Button>().First());
 
         var trial = new WelcomePage(new Autostart(_runKey, "başka", mayWrite: false));
-        trial.AutostartSwitch.IsChecked = true;
-        Click(trial.AutostartSwitch);
-        Assert.False(trial.AutostartSwitch.IsChecked);
+        Assert.Equal((false, false), (trial.AutostartSwitch.IsChecked == true, trial.AutostartSwitch.IsEnabled));
     });
 
     [Fact]
@@ -723,7 +725,9 @@ public sealed class ViewTests : IDisposable
                 _progress.Words[word.Text] = new WordProgress { Step = 3 };
             var window = Window();
             window.Fit(1, new Rect(0, 0, 1920, 1040));
-            var height = window.Height;
+            Layout(window.Root);
+            var height = window.Root.ActualHeight;
+            Assert.InRange(window.Height - height, 0, 2);
             Find<TabControl>(window).SelectedIndex = 1;
             Layout(window.Root);
             Assert.Equal(height, window.Root.ActualHeight, tolerance: 0.5);
@@ -816,10 +820,10 @@ public sealed class ViewTests : IDisposable
             CardShots("3-dogru", "discuss", 3, "discuss");
             CardShots("3-ikinci", "discuss", 3, "dscuss", "discuss");
             CardShots("3-benzer", "suppose", 3, "guess");
-            CardShots("5-es-kabul", "depend", 5, "upon");
+            CardShots("5-es-kabul", "depend", 5, "depends upon");
             CardShots("3-bos", "discuss", 3, "");
             CardShots("4-yalin", "discuss", 4, "discuss", "disucssed");
-            CardShots("5-es", "apply", 5, "for");
+            CardShots("5-es", "apply", 5, "apply for");
             CardShots("5-es-yalin-kelime", "avoid", 5, "eat");
             CardShots("5-essiz", "discuss", 5, "discuss");
             CardShots("6", "appreciate", 6, "apreciate");
@@ -883,8 +887,8 @@ public sealed class ViewTests : IDisposable
             Shot("pencere-ilk-acilis", Window(palette).Root);
 
             var window = Window(palette);
-            Shot("pencere-ayarlar", window.Root);
             Find<SettingsPage>(window).AutostartSwitch.IsChecked = true;
+            Shot("pencere-ayarlar", window.Root);
             Click(Find<SettingsPage>(window).AboutButton);
             Shot("pencere-ayarlar-surum", window.Root);
             Find<TabControl>(window).SelectedIndex = 1;

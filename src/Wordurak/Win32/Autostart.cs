@@ -8,6 +8,9 @@ internal interface IAutostart
 {
     /// <summary>Kaydın gerçek durumu. Yazma engellenirse atama sessizce boşa gider; okuyan bunu görür.</summary>
     bool IsEnabled { get; set; }
+
+    /// <summary>Açılabilir mi: deneme kopyası değil ve kullanıcı ya da şirket Windows'tan kapatmamış.</summary>
+    bool IsAllowed { get; }
 }
 
 /// <summary>"Windows ile başlat": yalnız bu kullanıcının Run anahtarına yazar.</summary>
@@ -19,6 +22,8 @@ internal sealed class Autostart(string keyPath, string exePath, bool mayWrite) :
     private const string ValueName = "Wordurak";
 
     private readonly string _command = $"\"{exePath}\"";
+
+    public bool IsAllowed => mayWrite;
 
     public bool IsEnabled
     {

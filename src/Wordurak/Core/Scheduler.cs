@@ -23,7 +23,7 @@ public static class Scheduler
     /// <summary>Kelime bu adımı geçmeden karıştırılabilecek olanı tanıtılmaz.</summary>
     private const int LastEarlyStep = 3;
 
-    private const int LongestWaitDays = 30;
+    private const int LongestWaitDays = 90;
 
     /// <summary>Aynı adımda art arda bu kadar başarısızlıkta kelime harf dizmeye iner.</summary>
     private const int FailuresBeforeHelp = 4;

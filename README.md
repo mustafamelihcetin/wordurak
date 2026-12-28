@@ -37,9 +37,9 @@ Adı *word* ile *durak*tan gelir: kelimenin durağı.
 | 2 | aynı gün; "Devam" demezsen en az 1 saat sonra | karışık harflerden kelimeyi kurarsın; tıklayarak ya da klavyeyle |
 | 3 | 1 gün sonra | Türkçesinden yazarsın |
 | 4 | 3 gün sonra | cümledeki boşluğa doğru biçimiyle yazarsın |
-| 5 | 7 gün sonra | yanında gelen kelimeyi yazarsın (apply **for**); yoksa yine boşluk |
+| 5 | 7 gün sonra | kelimeyi yanında gelenle birlikte yazarsın (**apply for**); yoksa başka bir cümledeki boşluğa |
 | 6 | 14 gün sonra | Türkçesinden yazarsın; doğruysa "Öğrendim" listesine geçer |
-| 7 | 30 gün sonra | son bir kez yoklanır |
+| 7 | 90 gün sonra | son bir kez yoklanır |
 
 Yanıtladıktan sonra "Yeter" dersen ya da imleci çekersen kart kapanır. "Devam" dersen sıradaki soru gelir; ilk gün üç yeni kelimeyi tanıyıp harflerinden kurabilirsin. Sorulacak bir şey kalmayınca köşede yalnız küçük bir nokta durur. 3. adımdan sonraki günler "Devam" ile öne çekilemez.
 
@@ -59,6 +59,8 @@ Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günler
 
 1. İndirdiğin dosyayı çalıştır. Soru sormaz, yönetici izni istemez; birkaç saniyede kurulur ve açılır.
 2. Simge saatin yanındadır. Tıklayınca ayarlar açılır; "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan Başlat menüsünden Wordurak'ı yeniden aç; ayarlar öne gelir.
+
+İlk açılışta seviyeni sorar. "Windows ile başlat" açık gelir; istemezsen o ekranda ya da sonra Ayarlar'dan kapatırsın.
 
 Kurmadan denemek istersen [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasındaki `Wordurak-win-Portable.zip` dosyasını bir klasöre açıp içindeki `Wordurak.exe` dosyasını çalıştır. Bu kopya da kendini günceller; kaldırmak için "Windows ile başlat"ı kapatıp klasörü silmen yeter.
 

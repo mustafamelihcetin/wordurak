@@ -62,7 +62,10 @@ Shot 'ayarlar'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $root = [Windows.Automation.AutomationElement]::FromHandle((Mine).MainWindowHandle)
 $byName = { param($n) $root.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), $n)) }
-$switch = & $byName 'Windows ile başlat'
+# Yanındaki yazı da aynı adı taşır; anahtar olan aranır.
+$switch = $root.FindFirst('Descendants', (New-Object Windows.Automation.AndCondition @(
+    (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), 'Windows ile başlat'),
+    (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::IsTogglePatternAvailableProperty), $true))))
 $toggle = $switch.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern)
 Check 'Baslangic kapali gelir' ($toggle.Current.ToggleState -eq 'Off') $toggle.Current.ToggleState
 $toggle.Toggle(); Start-Sleep 2

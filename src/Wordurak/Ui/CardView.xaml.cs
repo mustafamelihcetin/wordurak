@@ -14,6 +14,7 @@ namespace Wordurak.Ui;
 internal partial class CardView : UserControl
 {
     private const string GapText = "____";
+    private const string PairGapText = "____ ____";
     private const double UsualHeight = 264;
     private const int AccidentalClickMilliseconds = 500;
 
@@ -83,7 +84,7 @@ internal partial class CardView : UserControl
         var isGuess = exercise.Kind == ExerciseKind.Guess;
         var gap = exercise.Gap;
         Headline(English, 24, FontWeights.Normal);
-        Heading.Text = isGuess || exercise.AsksPair ? exercise.Word.Text : exercise.FirstLetter;
+        Heading.Text = isGuess ? exercise.Word.Text : exercise.FirstLetter;
         SoundButton.Visibility = VisibleIf(isGuess && _canSpeak);
         // Boşluk sorusunda cümlenin Türkçesi yeter; kelime sorusunda sorulan, anlamın kendisidir.
         ShowText(Meaning, !isGuess && gap is null ? exercise.Word.Tr : "");
@@ -98,7 +99,7 @@ internal partial class CardView : UserControl
         if (isGuess)
             ShowSentence(exercise.Sentence);
         else if (gap is not null)
-            SentenceText.Text = gap.Before + GapText + (gap.Hint is null ? "" : $" ({gap.Hint})") + gap.After;
+            SentenceText.Text = gap.Before + (exercise.AsksPair ? PairGapText : GapText) + gap.After;
 
         OptionList.Visibility = VisibleIf(isGuess);
         GuessFooter.Visibility = VisibleIf(isGuess);
@@ -120,7 +121,9 @@ internal partial class CardView : UserControl
                 SetLetters(exercise.ShuffledLetters(Random.Shared), draft);
                 break;
             case ExerciseKind.Type:
-                Placeholder.Text = gap is null ? "Tıkla, kelimenin tamamını yaz" : "Tıkla, boşluktaki kelimeyi yaz";
+                Placeholder.Text = gap is null ? "Tıkla, kelimenin tamamını yaz"
+                    : exercise.AsksPair ? "Tıkla, iki kelimeyi birlikte yaz"
+                    : "Tıkla, boşluktaki kelimeyi yaz";
                 AnswerBox.Text = draft;
                 AnswerBox.CaretIndex = draft.Length;
                 break;

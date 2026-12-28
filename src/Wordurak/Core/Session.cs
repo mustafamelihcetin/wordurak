@@ -272,7 +272,7 @@ public sealed class Session
             2 => "Harflerinden kurabiliyorsun.",
             3 => "Yazabiliyorsun.",
             4 => "Cümlede doğru yazabiliyorsun.",
-            _ => word.Pair is null ? "Cümlede doğru yazabiliyorsun." : "Eşiyle yazabiliyorsun.",
+            _ => new Exercise(word, 5).AsksPair ? "Eşiyle yazabiliyorsun." : "Cümlede doğru yazabiliyorsun.",
         };
         if (entry.Finished)
             return $"{ability} Artık sormayacağım.";
@@ -346,7 +346,7 @@ public sealed class Session
         if (entry.Finished)
             return "Öğrendin. Bu kelimeyi artık sormayacağım.";
         if (entry.Step == 7)
-            return "Öğrendin. Bir ay sonra son kez sorarım.";
+            return "Öğrendin. Üç ay sonra son kez sorarım.";
         // 2. adıma yeni geçen kelimenin vakti saatle, harfleri yanlış dizilenin yarına verilir.
         if (Current!.Step == 1 && entry.Step == 2)
             return "Sırada harflerinden kurmak var.";

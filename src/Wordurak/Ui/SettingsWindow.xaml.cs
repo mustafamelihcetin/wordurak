@@ -62,13 +62,15 @@ internal partial class SettingsWindow : Window
 
     /// <param name="textScale">Windows'un metin boyutu ayarı.</param>
     /// <param name="area">Pencerenin sığacağı çalışma alanı, WPF birimiyle.</param>
-    public void Fit(double textScale, Rect area)
+    /// <param name="screenScale">Ekranın ölçeği; %100 için 1.</param>
+    public void Fit(double textScale, Rect area, double screenScale = 1)
     {
         _area = area;
         _scale = Math.Min(textScale, area.Width / UnscaledWidth);
         Root.LayoutTransform = new ScaleTransform(_scale, _scale);
         Width = UnscaledWidth * _scale;
         WindowChrome.GetWindowChrome(this).CaptionHeight = 48 * _scale;
+        Crisp.Apply(Root, screenScale * _scale);
         FitHeight();
     }
 
@@ -143,7 +145,8 @@ internal partial class SettingsWindow : Window
             var others = Root.DesiredSize.Height / _scale - _settings.DesiredSize.Height;
             _words!.ListHeight = Math.Max(ShortestList, Math.Min(_settings.DesiredSize.Height, most / _scale - others));
         }
-        Height = Math.Min(Root.DesiredSize.Height, most);
+        // Bir birim pay: piksele yuvarlanan içerik kıl payı taşıp boşuna kaydırma çubuğu göstermesin.
+        Height = Math.Min(Math.Ceiling(Root.DesiredSize.Height) + 1, most);
         // Açıkken büyüyen pencerenin altı ekranın dışında kalmasın.
         if (IsLoaded && _area is { } area)
             Top = Math.Max(area.Top, Math.Min(Top, area.Bottom - Height));

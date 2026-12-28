@@ -75,7 +75,6 @@ public sealed class AnswerCheckTests
         Assert.Equal("Kelime doğru. Burada -ed'li biçimi gerekiyor.", Check("discuss", 4, "discusses").Message);
         Assert.Equal("Kelime doğru. Burada yalın hâli gerekiyor.", Check("discuss", 3, "discussed").Message);
         Assert.Equal("d _ _ _ _ _ _", Check("discuss", 3, "damage").Pattern);
-        Assert.Equal("Kelime doğru, bu cümlede biçimi değişiyor.", Check("avoid", 5, "eat").Message);
     }
 
     [Theory]
@@ -114,8 +113,29 @@ public sealed class AnswerCheckTests
     [Fact]
     public void Es_sorusunda_ilgec_denetlenir_ve_baska_ilgec_harf_hatasi_sayilmaz()
     {
-        Assert.Equal(Verdict.Right, Check("apply", 5, "for").Verdict);
-        Assert.Equal("Bu değil.", Check("depend", 5, "in").Message);
+        Assert.Equal("apply for", new Exercise(_book.Find("apply")!, 5).Answer);
+        Assert.Equal(Verdict.Right, Check("apply", 5, " Apply  for.").Verdict);
+        Assert.Equal((Verdict.Wrong, "“apply” doğru, yanındaki değil."), Outcome("apply to"));
+        Assert.Equal((Verdict.Wrong, "“apply” doğru, yanındaki değil."), Outcome("apply for it"));
+        Assert.Equal((Verdict.Also, "“apply” doğru. Yanına bir kelime daha gerekiyor."), Outcome("apply"));
+        Assert.Equal((Verdict.Wrong, "Bir harf eksik."), Outcome("aply for"));
+        Assert.Equal((Verdict.Wrong, "Kelime doğru. Burada yalın hâli gerekiyor."), Outcome("applied for"));
+
+        (Verdict, string) Outcome(string typed) => (Check("apply", 5, typed).Verdict, Check("apply", 5, typed).Message);
+    }
+
+    [Fact]
+    public void Her_es_cumlesinde_kelimenin_kendisi_sorulur()
+    {
+        var paired = _realBook.Words.Where(w => w.Pair is not null).ToList();
+        // Eş cümlesi kelimenin akrabasını gösteriyorsa (breathe: "Take a deep breath.") ilk örnek sorulur.
+        Assert.Equal(["affect", "breathe", "responsibility"], paired.Where(w => w.PairGap is null).Select(w => w.Text).Order());
+        Assert.All(paired, w => Assert.NotNull(new Exercise(w, 5).Gap));
+        paired.RemoveAll(w => w.PairGap is null);
+        Assert.All(paired, w => Assert.Equal(w.Pair!.Plain, w.PairGap!.Plain));
+        Assert.True(paired.Count(w => new Exercise(w, 5).AsksPair) > 70);
+        foreach (var exercise in paired.Select(w => new Exercise(w, 5)))
+            Assert.Equal(Verdict.Right, AnswerCheck.Run(_realBook, exercise, exercise.Answer).Verdict);
     }
 
     [Fact]
@@ -140,7 +160,6 @@ public sealed class AnswerCheckTests
     public void Anlamdas_yanit_yalniz_kendi_sorusunda_gecerlidir()
     {
         Assert.Equal("Aradığım kelime “a” ile başlıyor.", Check("apologize", 4, "sorry").Message); // He never sorry to her
-        Assert.Equal(Verdict.Wrong, Check("silence", 5, "with").Verdict); // with silence
 
         foreach (var word in _realBook.Words)
         {

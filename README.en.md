@@ -23,7 +23,7 @@ The name joins *word* and *durak*, Turkish for "stop". Said aloud in English, it
 
 <p align="center"><img src="docs/adimlar-en.png" alt="Six steps: guess the meaning, build it from letters, type it, use the right form, learn its partner word, recall it weeks later" width="880"></p>
 
-Each word comes back seven times: twice on the first day, then after 1, 3, 7, 14 and 30 days. A wrong answer never moves a word forward; it returns the next day.
+Each word comes back seven times: twice on the first day, then after 1, 3, 7, 14 and 90 days. A wrong answer never moves a word forward; it returns the next day.
 
 Research supports recalling words by typing, seeing the correct answer after a mistake, and spacing practice over days. The order of these steps and the exact intervals are our own choices, and the app itself hasn't been tested in a learning study.
 
@@ -35,6 +35,8 @@ There are 478 words so far, in three groups by difficulty, with more on the way.
 
 1. Run the file. It asks nothing and doesn't need administrator rights; it installs in a few seconds and starts.
 2. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, start Wordurak again from the Start menu and the settings window comes to the front.
+
+The first screen asks for your level. "Windows ile başlat" (start with Windows) is on by default; you can turn it off there or later in settings.
 
 To try it without installing, unzip `Wordurak-win-Portable.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and run `Wordurak.exe`. That copy updates itself too; to remove it, turn off "Windows ile başlat" (start with Windows) and delete the folder.
 

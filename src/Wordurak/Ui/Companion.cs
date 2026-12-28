@@ -389,7 +389,7 @@ internal sealed class Companion : IDisposable
         {
             var area = screen.WorkArea;
             _window.Fit(_textScale, new Rect(
-                area.Left / screen.Scale, area.Top / screen.Scale, area.Width / screen.Scale, area.Height / screen.Scale));
+                area.Left / screen.Scale, area.Top / screen.Scale, area.Width / screen.Scale, area.Height / screen.Scale), screen.Scale);
         }
     }
 

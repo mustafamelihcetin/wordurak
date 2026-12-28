@@ -19,7 +19,7 @@
                 <Path Data="M0,0 L10,10 M10,0 L0,10" StrokeThickness="1.2"
                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
             </Button>
-            <Viewbox Width="92" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Viewbox Width="104" HorizontalAlignment="Left" VerticalAlignment="Center">
                 <Canvas Width="444.3" Height="74">
                     <Path Data="{x:Static ui:IconArt.WordmarkLetters}" Fill="{DynamicResource Text}" />
                     <Path Data="{x:Static ui:IconArt.WordmarkDot}" Fill="{DynamicResource Accent}" />

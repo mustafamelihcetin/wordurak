@@ -12,13 +12,19 @@ internal partial class WelcomePage : UserControl
     public WelcomePage(IAutostart autostart)
     {
         InitializeComponent();
-        AutostartSwitch.IsChecked = autostart.IsEnabled;
-        AutostartSwitch.Click += (_, _) =>
+        // Açık gelir ama kullanıcı bu ekranı geçene kadar Windows'a hiçbir şey yazılmaz.
+        AutostartSwitch.IsChecked = AutostartSwitch.IsEnabled = autostart.IsAllowed;
+        void SaveAutostart()
         {
-            autostart.IsEnabled = AutostartSwitch.IsChecked == true;
-            AutostartSwitch.IsChecked = autostart.IsEnabled;
+            if (autostart.IsAllowed && AutostartSwitch.IsChecked == true != autostart.IsEnabled)
+                autostart.IsEnabled = AutostartSwitch.IsChecked == true;
+        }
+
+        TestButton.Click += (_, _) =>
+        {
+            SaveAutostart();
+            TestRequested?.Invoke();
         };
-        TestButton.Click += (_, _) => TestRequested?.Invoke();
         foreach (var level in Enum.GetValues<Level>())
         {
             var examples = new TextBlock { Text = LevelCheck.Examples(level), FontSize = 13 };
@@ -35,7 +41,11 @@ internal partial class WelcomePage : UserControl
             };
             button.SetResourceReference(StyleProperty, "ReplyButton");
             AutomationProperties.SetName(button, $"{name.Text}: {examples.Text}");
-            button.Click += (_, _) => Chosen?.Invoke(level);
+            button.Click += (_, _) =>
+            {
+                SaveAutostart();
+                Chosen?.Invoke(level);
+            };
             Levels.Children.Add(button);
         }
     }

@@ -26,6 +26,9 @@ internal sealed class StoreAutostart : IAutostart
 {
     private const string TaskId = "WordurakStartup";
 
+    public bool IsAllowed =>
+        Use(task => Task.FromResult(task.State is not (StartupTaskState.DisabledByUser or StartupTaskState.DisabledByPolicy)));
+
     public bool IsEnabled
     {
         get => Use(task => Task.FromResult(task.State is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy));

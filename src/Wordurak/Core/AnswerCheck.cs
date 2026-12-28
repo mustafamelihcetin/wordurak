@@ -33,11 +33,29 @@ public sealed record AnswerCheck(
         if (typed.Length == 0)
             return new(Verdict.Blank, "", []);
 
-        var accepted = WithVariants(book, exercise.Answer).ToList();
+        if (!exercise.AsksPair)
+            return CheckWord(book, exercise, exercise.Answer, typed);
+
+        var parts = typed.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var cut = exercise.Answer.IndexOf(' ');
+        var (word, partner) = (exercise.Answer[..cut], exercise.Answer[(cut + 1)..]);
+        var check = CheckWord(book, exercise, word, parts[0]);
+        if (check.Verdict != Verdict.Right)
+            return check;
+        if (parts.Length == 1)
+            return new(Verdict.Also, $"“{parts[0]}” doğru. Yanına bir kelime daha gerekiyor.", []);
+        if (parts[1] == Normalize(partner))
+            return check;
+        return exercise.Gap!.Accept?.Select(Normalize).Contains($"{Normalize(word)} {parts[1]}") == true
+            ? new(Verdict.Right, $"“{typed}” da olur, yaygını “{exercise.Answer}”.", [])
+            : new(Verdict.Wrong, $"“{parts[0]}” doğru, yanındaki değil.", []);
+    }
+
+    private static AnswerCheck CheckWord(WordBook book, Exercise exercise, string answer, string typed)
+    {
+        var accepted = WithVariants(book, answer).ToList();
         if (accepted.Contains(typed))
             return new(Verdict.Right, "", []);
-        if (exercise.Gap?.Accept is { } accept && accept.Select(Normalize).Contains(typed))
-            return new(Verdict.Right, $"“{typed}” da olur, yaygını “{exercise.Answer}”.", []);
 
         var pattern = string.Join(' ', accepted[0].Select((letter, i) => i == 0 ? letter : '_'));
         if (exercise.Also.Select(Normalize).Contains(typed))
@@ -49,38 +67,21 @@ public sealed record AnswerCheck(
                 [.. typed.Zip(accepted[0], (t, a) => new LetterMark(t, t == a ? MarkKind.Right : MarkKind.Wrong))]);
         }
 
-        if (exercise.AsksPair)
-        {
-            if (exercise.Word.Pair!.Hint is { } hint && WithVariants(book, hint).Contains(typed))
-                return new(Verdict.Wrong, "Kelime doğru, bu cümlede biçimi değişiyor.", []);
-        }
-        else if (exercise.Word.Forms.SelectMany(f => WithVariants(book, f)).Concat(WithVariants(book, exercise.Word.Text).SelectMany(Derived)).Contains(typed))
+        if (exercise.Word.Forms.SelectMany(f => WithVariants(book, f))
+            .Concat(WithVariants(book, exercise.Word.Text).SelectMany(Word.Derived)).Contains(typed))
         {
             var reason = FormReason(exercise.Word, accepted[0]);
             return new(Verdict.Wrong, "Kelime doğru. " + reason, [], Reason: reason);
         }
 
         var check = Compare(typed, accepted.MinBy(a => Distances(typed, a)[typed.Length, a.Length])!);
-        // Harfleri göstermeye değmeyecek kadar uzak yanıt. Tek ilgeç sorulurken kalıp yanıtı ele verirdi.
-        if (check.Marks.Count > 0 || exercise.AsksPair)
+        // Harfleri göstermeye değmeyecek kadar uzak yanıt.
+        if (check.Marks.Count > 0)
             return check;
         // Karşılık listesi eksik olabilir: ipucundaki harfle başlamayan yanıt, başka bir doğru kelime sayılır.
         return typed[0] != accepted[0][0]
             ? new(Verdict.Also, $"Aradığım kelime “{accepted[0][0]}” ile başlıyor.", [], pattern)
             : check with { Pattern = pattern };
-    }
-
-    /// <summary>Bu kelimeden kurallı biçimde türeyenler; "catched" gibi yanlış kurulmuş olanlar da.</summary>
-    private static IEnumerable<string> Derived(string word)
-    {
-        List<string> stems = [word];
-        if (word.EndsWith('e'))
-            stems.Add(word[..^1]);
-        if (word.EndsWith('y'))
-            stems.Add(word[..^1] + "i");
-        return stems.SelectMany(stem => new[] { "es", "d", "ed", "ing" }.Select(ending => stem + ending))
-            .Concat([word + word[^1] + "ed", word + word[^1] + "ing"])
-            .Concat(word.EndsWith('s') ? [] : [word + "s"]);
     }
 
     /// <summary>Cümle neden bu biçimi istiyor. "Geçmiş" denmez: aynı biçim edilgen cümlede de geçer.</summary>
@@ -111,7 +112,7 @@ public sealed record AnswerCheck(
         var distance = distances[typed.Length, answer.Length];
         var sameLetters = typed.Order().SequenceEqual(answer.Order());
 
-        // Yarısı tutmuyorsa harf harf göstermek yol göstermez; "on" ile "in" de bir harf değil, başka kelimedir.
+        // Yarısı tutmuyorsa harf harf göstermek yol göstermez.
         if (!sameLetters && distance * 2 >= answer.Length)
             return new(Verdict.Wrong, "Bu değil.", []);
 

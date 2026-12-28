@@ -220,7 +220,7 @@ public sealed class SessionTests : IDisposable
     [InlineData(3, true, "3 gün sonra yeniden sorarım.")]
     [InlineData(4, true, "7 gün sonra yeniden sorarım.")]
     [InlineData(5, true, "14 gün sonra yeniden sorarım.")]
-    [InlineData(6, true, "Öğrendin. Bir ay sonra son kez sorarım.")]
+    [InlineData(6, true, "Öğrendin. Üç ay sonra son kez sorarım.")]
     [InlineData(7, true, "Öğrendin. Bu kelimeyi artık sormayacağım.")]
     [InlineData(2, false, "Yarın yeniden sorarım.")]
     [InlineData(6, false, "Yarın yeniden sorarım.")]
@@ -263,7 +263,7 @@ public sealed class SessionTests : IDisposable
     // --- Yol ---
 
     [Fact]
-    public void Dogru_yanitla_7_adim_1_saat_1_3_7_14_30_gun_arayla_gecilir_ve_6_adimda_ogrenilir()
+    public void Dogru_yanitla_7_adim_1_saat_1_3_7_14_90_gun_arayla_gecilir_ve_6_adimda_ogrenilir()
     {
         Advance();
         var entry = Entry;
@@ -283,7 +283,7 @@ public sealed class SessionTests : IDisposable
         Pass(4, LocalMidnight(3));
         Pass(5, LocalMidnight(7));
         Pass(6, LocalMidnight(14));
-        Pass(7, LocalMidnight(30));
+        Pass(7, LocalMidnight(90));
         AnswerRight();
         Assert.True(entry is { Finished: true, Learned: true });
     }
@@ -424,10 +424,10 @@ public sealed class SessionTests : IDisposable
     public void Este_kabul_edilen_oteki_yanit_dogrudur_ve_yaygini_soylenir()
     {
         var entry = Put("depend", 5);
-        Assert.Equal("Doğru. “upon” da olur, yaygını “on”.", _session.Submit("Upon").Message);
+        Assert.Equal("Doğru. “depends upon” da olur, yaygını “depends on”.", _session.Submit("Depends upon").Message);
         Assert.Equal(6, entry.Step);
         Put("depend", 5);
-        Assert.Equal("Doğru.", _session.Submit("on").Message);
+        Assert.Equal("Doğru.", _session.Submit("depends on").Message);
     }
 
     [Fact]
@@ -914,7 +914,7 @@ public sealed class SessionTests : IDisposable
             [3] = "Yazabiliyorsun. 3 gün sonra cümlede soracağım.",
             [4] = "Cümlede doğru yazabiliyorsun. 7 gün sonra cümlede soracağım.",
             [5] = "Cümlede doğru yazabiliyorsun. 14 gün sonra yazmanı isteyeceğim.",
-            [6] = "Öğrendin. 30 gün sonra son kez soracağım.",
+            [6] = "Öğrendin. 90 gün sonra son kez soracağım.",
             [7] = "Öğrendin. Artık sormayacağım.",
         };
         foreach (var word in _book.Words.Where(w => w.Text != "discuss"))
@@ -952,7 +952,7 @@ public sealed class SessionTests : IDisposable
         Assert.Equal(["supply"], words[true].Select(w => w.Text));
     }
 
-    // --- 60 günlük benzetim ---
+    // --- Benzetim ---
 
     /// <summary>Her gün sabah ve akşam oturup gelen her şeyi yanıtlar; "Devam" diyen, turu da bitirir.</summary>
     /// <returns>Gün başına yapılan alıştırma sayısı.</returns>
@@ -993,14 +993,14 @@ public sealed class SessionTests : IDisposable
     public void Benzetim_hep_dogru_yapan_kelime_basina_7_karsilasma_gunde_en_cok_25(bool touring)
     {
         var encounters = new Dictionary<string, int>();
-        var perDay = Simulate(60, _ => false, () => true, encounters, touring);
+        var perDay = Simulate(120, _ => false, () => true, encounters, touring);
 
         Assert.InRange(perDay.Max(), 1, 25);
         var finished = _progress.Words.Where(w => w.Value.Finished).Select(w => w.Key).ToList();
         Assert.True(finished.Count >= 12, $"{finished.Count} kelime bitti");
         Assert.All(finished, word => Assert.Equal(7, encounters[word]));
         Assert.All(encounters.Values, count => Assert.InRange(count, 1, 7));
-        Assert.Equal(180, _progress.Words.Count);
+        Assert.Equal(Math.Min(120 * 3, _book.Words.Count), _progress.Words.Count);
     }
 
     [Theory]

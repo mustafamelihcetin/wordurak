@@ -16,6 +16,7 @@ namespace Wordurak.Ui;
 internal abstract class QuietWindow : Window
 {
     private readonly Border _scaler = new();
+    private double _textScale = 1;
 
     protected QuietWindow()
     {
@@ -41,7 +42,11 @@ internal abstract class QuietWindow : Window
     /// <summary>Windows'un metin boyutu ayarı. Yazıyla birlikte kutular da büyür, orantı korunur.</summary>
     public double TextScale
     {
-        set => _scaler.LayoutTransform = new ScaleTransform(value, value);
+        set
+        {
+            _textScale = value;
+            _scaler.LayoutTransform = new ScaleTransform(value, value);
+        }
     }
 
     public nint Handle => new WindowInteropHelper(this).EnsureHandle();
@@ -71,6 +76,7 @@ internal abstract class QuietWindow : Window
     public void Arrange(Screen screen, Func<int, int, PixelRect> locate)
     {
         var handle = Handle;
+        Crisp.Apply(_scaler, screen.Scale * _textScale);
         // Farklı ölçekli ekrana geçerken WPF pencereyi kendisi yeniden boyutlandırır; ikinci tur bunu düzeltir.
         for (var attempt = 0; attempt < 2; attempt++)
         {
