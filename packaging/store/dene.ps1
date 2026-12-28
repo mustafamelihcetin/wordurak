@@ -24,7 +24,7 @@ $package = "artifacts/store/Wordurak-$Version.0-x64.msix"
 
 $certificate = New-SelfSignedCertificate -Type Custom -Subject $subject -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My `
     -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
-Export-Certificate $certificate -FilePath "$env:RUNNER_TEMP/deneme.cer" | Out-Null
+Export-Certificate -Cert $certificate -FilePath "$env:RUNNER_TEMP/deneme.cer" | Out-Null
 Import-Certificate "$env:RUNNER_TEMP/deneme.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
 $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Select-Object -Last 1 -ExpandProperty FullName
 & $signtool sign /fd SHA256 /sha1 $certificate.Thumbprint $package | Out-Null
