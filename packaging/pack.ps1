@@ -1,4 +1,4 @@
-# Kurulum dosyasını ve güncelleme paketlerini artifacts/releases klasörüne üretir.
+﻿# Kurulum dosyasını ve güncelleme paketlerini artifacts/releases klasörüne üretir.
 # Önceki sürümün paketi o klasördeyse yalnız değişenleri içeren küçük paket de çıkar.
 param(
     [Parameter(Mandatory)] [ValidatePattern('^\d+\.\d+\.\d+$')] [string] $Version,

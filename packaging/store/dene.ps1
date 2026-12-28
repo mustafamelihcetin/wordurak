@@ -1,4 +1,4 @@
-# Store paketini gerçekten kurup sınar. Yönetici izni ister ve ekranda pencere açar: yalnız GitHub'ın
+﻿# Store paketini gerçekten kurup sınar. Yönetici izni ister ve ekranda pencere açar: yalnız GitHub'ın
 # deneme bilgisayarında (.github/workflows/store.yml) koşulur, kişisel bilgisayarda çalıştırma.
 param([string] $Version = '1.0.0', [string] $Out = 'artifacts/store/sonuc')
 $ErrorActionPreference = 'Stop'

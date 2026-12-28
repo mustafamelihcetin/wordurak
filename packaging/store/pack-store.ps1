@@ -1,4 +1,4 @@
-# Microsoft Store paketini (.msix) artifacts/store klasörüne üretir. Paket imzasızdır; Store kendisi imzalar.
+﻿# Microsoft Store paketini (.msix) artifacts/store klasörüne üretir. Paket imzasızdır; Store kendisi imzalar.
 param(
     # Store ilk sayının 0 olmasını kabul etmez ve bunu ancak yüklerken söyler.
     [Parameter(Mandatory)] [ValidatePattern('^[1-9]\d*\.\d+\.\d+$')] [string] $Version,
