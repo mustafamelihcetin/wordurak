@@ -130,6 +130,92 @@ public sealed class ViewTests : IDisposable
         Assert.Equal(2, _progress.Words["discuss"].Step);
     });
 
+    /// <summary>Düğmeye olay göndermek, üstünü örten görünmez bir ögeyi fark etmez; gerçek tıklama fark eder.</summary>
+    [Fact]
+    public void Gorunen_her_dugme_gercekten_tiklanir() => Sta.Run(() =>
+    {
+        void Check(FrameworkElement root)
+        {
+            Layout(root);
+            var buttons = Descendants(root).OfType<ButtonBase>().Where(b => IsShown(b, root) && b.IsHitTestVisible).ToList();
+            Assert.NotEmpty(buttons);
+            foreach (var button in buttons)
+            {
+                var center = button.TranslatePoint(new Point(button.ActualWidth / 2, button.ActualHeight / 2), root);
+                // InputHitTest penceresiz ögede hep boş döner; onun atladıkları burada elle atlanır.
+                DependencyObject? hit = null;
+                VisualTreeHelper.HitTest(root,
+                    item => item is UIElement { IsHitTestVisible: false } or UIElement { Visibility: not Visibility.Visible }
+                        ? HitTestFilterBehavior.ContinueSkipSelfAndChildren
+                        : HitTestFilterBehavior.Continue,
+                    result => { hit = result.VisualHit; return HitTestResultBehavior.Stop; },
+                    new PointHitTestParameters(center));
+                var top = hit;
+                while (hit is not null && hit != button)
+                    hit = VisualTreeHelper.GetParent(hit);
+                Assert.True(hit == button, $"{button.Name} {button.Content}: {center} noktasında {top} var, kök {root.RenderSize}");
+            }
+        }
+
+        for (var step = 1; step <= 7; step++)
+        {
+            var card = Card("discuss", step);
+            Check(card);
+            if (step == 2)
+            {
+                PlaceLetters(card, "disc");
+                Check(card);
+                PlaceLetters(card, "ssu");
+                Check(card);
+            }
+            card.ShowOutcome(_session.AwaitsReply && _session.Current!.Kind == ExerciseKind.Guess ? _session.Guess(null) : _session.GiveUp());
+            Check(card);
+        }
+        _feed.CanUpdate = true;
+        Check(Window().Root);
+        _progress.LevelAsked = false;
+        Check(Window().Root);
+    });
+
+    [Fact]
+    public void Harfler_klavyeyle_de_dizilir() => Sta.Run(() =>
+    {
+        var card = Card("discuss", 2);
+        using var source = new HwndSource(new HwndSourceParameters("test") { WindowStyle = 0, Width = 1, Height = 1 });
+        void Type(string text) => card.RaiseEvent(new TextCompositionEventArgs(
+            Keyboard.PrimaryDevice, new TextComposition(InputManager.Current, card, text)) { RoutedEvent = TextCompositionManager.PreviewTextInputEvent });
+        void Press(Key key) => card.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+
+        Type("d");
+        Assert.Equal("", card.Draft); // kart etkin değilken tuşlar başkasınındır
+        card.TakesKeys = true;
+        Type("D");
+        Type("ı"); // Türkçe klavye
+        Type("x"); // kelimede yok
+        Type(" ");
+        Type("s");
+        Assert.Equal("dis", card.Draft);
+        Press(Key.Back);
+        Assert.Equal("di", card.Draft);
+        foreach (var letter in "scuss")
+            Type(letter.ToString());
+        Assert.Equal("Doğru.", card.Message.Text);
+        Type("d");
+        Press(Key.Back);
+        Assert.Equal("Doğru.", card.Message.Text);
+    });
+
+    [Fact]
+    public void Harfe_ya_da_yuvaya_tiklamak_klavyeyi_ister() => Sta.Run(() =>
+    {
+        var card = Card("discuss", 2);
+        var asked = 0;
+        card.TypingRequested += () => asked++;
+        card.Letters.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.PreviewMouseLeftButtonDownEvent });
+        Assert.Equal(1, asked);
+        Assert.Contains("klavye", card.LettersHint.Text);
+    });
+
     [Fact]
     public void Yarim_yanit_ve_isaretler_kart_yeniden_acilinca_durur() => Sta.Run(() =>
     {

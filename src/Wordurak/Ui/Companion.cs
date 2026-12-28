@@ -29,6 +29,7 @@ internal sealed class Companion : IDisposable
     private Palette? _palette;
     private double _textScale = 1;
     private bool _couldSave = true;
+    private bool _isFinished;
 
     /// <summary>Kullanıcının çalıştığı son pencere; tepsiden açılan kart kapanınca odak oraya döner.</summary>
     private nint _workWindow;
@@ -90,6 +91,7 @@ internal sealed class Companion : IDisposable
     /// <summary>Çıkıştan ya da oturum kapanmadan önce: yarım yanıt saklanır, yazılamamış kayıt son kez denenir.</summary>
     public void Finish()
     {
+        _isFinished = true;
         _poll.Stop();
         CloseCard();
         _hoverPoll.Stop();
@@ -405,6 +407,9 @@ internal sealed class Companion : IDisposable
         _window.Closed += (_, _) =>
         {
             _window = null;
+            // Program kapanırken şerit çoktan yok olmuş olabilir.
+            if (_isFinished)
+                return;
             // İlk açılışta seviye seçilince ilk kelime hemen belirsin.
             if (_session.Current is null)
                 ShowNext();

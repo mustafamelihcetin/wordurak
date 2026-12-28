@@ -42,6 +42,7 @@ internal partial class CardView : UserControl
         SettingsButton.Click += (_, _) => SettingsRequested?.Invoke();
         SoundButton.Click += (_, _) => SoundRequested?.Invoke($"{_exercise.Word.Text}. {_exercise.Sentence.Plain}");
         AnswerBox.PreviewMouseLeftButtonDown += (_, _) => TypingRequested?.Invoke();
+        Letters.PreviewMouseLeftButtonDown += (_, _) => TypingRequested?.Invoke();
         AnswerBox.TextChanged += (_, _) => Placeholder.Visibility = VisibleIf(AnswerBox.Text == "");
     }
 
@@ -91,7 +92,7 @@ internal partial class CardView : UserControl
         ShowText(WhatNext, "");
         ShowText(RestText, "");
         ShowMessage(isGuess ? $"Sence {exercise.Word.Text} ne demek?" : "", space: 12);
-        LettersMessage.Text = "";
+        ShowLettersMessage("");
 
         SentenceText.Visibility = VisibleIf(isGuess || gap is not null);
         if (isGuess)
@@ -243,6 +244,11 @@ internal partial class CardView : UserControl
             e.Handled = true;
             CloseRequested?.Invoke();
         }
+        else if (e.Key == Key.Back && BuildsWithKeys)
+        {
+            e.Handled = true;
+            TakeBack(_placed.Count - 1);
+        }
         else if (e.OriginalSource is Button)
         {
             // Basılı tutulan ya da art arda basılan tuş, az önce belirmiş düğmeye basmasın.
@@ -256,6 +262,20 @@ internal partial class CardView : UserControl
                 Submitted?.Invoke(AnswerBox.Text);
         }
     }
+
+    /// <summary>Harf dizerken yazılan harf, o harfin ilk boştaki taşına basmak gibidir.</summary>
+    protected override void OnPreviewTextInput(TextCompositionEventArgs e)
+    {
+        base.OnPreviewTextInput(e);
+        if (!BuildsWithKeys || AnswerCheck.Normalize(e.Text) is not [var letter])
+            return;
+        e.Handled = true;
+        var tile = Enumerable.Range(0, _letters.Length).FirstOrDefault(i => _letters[i] == letter && !_placed.Contains(i), -1);
+        if (tile >= 0)
+            PlaceLetter(tile);
+    }
+
+    private bool BuildsWithKeys => _takesKeys && !_isDone && _exercise.Kind == ExerciseKind.Build;
 
     private void ShowResult(Outcome outcome)
     {
@@ -292,7 +312,7 @@ internal partial class CardView : UserControl
         OptionList.Visibility = Visibility.Collapsed;
         GuessFooter.Visibility = Visibility.Collapsed;
         Letters.Visibility = Visibility.Collapsed;
-        LettersMessage.Text = "";
+        ShowLettersMessage("");
         Typing.Visibility = Visibility.Collapsed;
         MarkedTry.Visibility = Visibility.Collapsed;
         AnswerFooter.Visibility = Visibility.Collapsed;
@@ -305,7 +325,7 @@ internal partial class CardView : UserControl
             // Bazı harfler geri alındıysa işaretler artık yerlerini tutmaz, uyarının yerinde de taşlar vardır.
             if (_placed.Count < _letters.Length)
                 return;
-            LettersMessage.Text = outcome.Message;
+            ShowLettersMessage(outcome.Message);
             for (var i = 0; i < outcome.Marks.Count; i++)
                 ((Button)Slots.Children[i]).Content = MarkedText([outcome.Marks[i]]);
             return;
@@ -388,7 +408,7 @@ internal partial class CardView : UserControl
 
     private void TakeBack(int position)
     {
-        if (position >= _placed.Count)
+        if (position < 0 || position >= _placed.Count)
             return;
         _placed.RemoveAt(position);
         RefreshLetters();
@@ -420,8 +440,11 @@ internal partial class CardView : UserControl
             slot.IsHitTestVisible = isFull;
             slot.Focusable = isFull && _takesKeys;
         }
-        LettersMessage.Text = "";
+        ShowLettersMessage("");
     }
+
+    /// <summary>Boş yazı da tıklamayı tutar; taşların üstünde dururken ortadan kalkmalı.</summary>
+    private void ShowLettersMessage(string text) => ShowText(LettersMessage, text);
 
     private void ShowSentence(Sentence sentence)
     {

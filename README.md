@@ -21,7 +21,7 @@ Adı *word* ile *durak*tan gelir: kelimenin durağı.
 
 - Bildirim, kendiliğinden ses, animasyon, seri, puan ya da "bugün çalışmadın" yok.
 - Kelime en erken 10 dakikada bir ve yalnız sen kısa bir ara verdiğinde değişir. Yazarken değişmez.
-- Yazdığın yerden odağı almaz. Tek istisna, yanıt yazmak için karttaki kutuya kendin tıklamandır; kart kapanınca kaldığın yere dönersin.
+- Yazdığın yerden odağı almaz. Tek istisna, karttaki yazı kutusuna ya da harflere kendin tıklamandır; kart kapanınca kaldığın yere dönersin.
 - Oyun, film ya da sunum tam ekrandayken gizlenir; bitince geri gelir.
 - Günde en çok 3 yeni kelime gelir (1, 2, 3 ya da 5 seçebilirsin). O gün daha fazlasını istersen "Bir kelime daha" diyebilirsin, en çok 5 kez. Yanıtlaman gereken 5 kelime varsa yenisi kendiliğinden gelmez. Birkaç gün ara verirsen birikenler günlere yayılır.
 
@@ -34,7 +34,7 @@ Adı *word* ile *durak*tan gelir: kelimenin durağı.
 | | Ne zaman | Ne yaparsın |
 |---|---|---|
 | 1 | ilk gün | cümlede görür, anlamını üç seçenekten tahmin edersin |
-| 2 | aynı gün; "Devam" demezsen en az 1 saat sonra | karışık harflerden kelimeyi kurarsın |
+| 2 | aynı gün; "Devam" demezsen en az 1 saat sonra | karışık harflerden kelimeyi kurarsın; tıklayarak ya da klavyeyle |
 | 3 | 1 gün sonra | Türkçesinden yazarsın |
 | 4 | 3 gün sonra | cümledeki boşluğa doğru biçimiyle yazarsın |
 | 5 | 7 gün sonra | yanında gelen kelimeyi yazarsın (apply **for**); yoksa yine boşluk |
