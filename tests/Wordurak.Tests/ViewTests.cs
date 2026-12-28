@@ -860,6 +860,24 @@ public sealed class ViewTests : IDisposable
                 Shot($"serit-{step}", (FrameworkElement)strip.Content);
             }
 
+            // Tanıtım görselleri için: kartlardaki kelimelerin şeritleri ve gerçek kelimelerle liste.
+            foreach (var (text, step) in new[] { ("apply", 5), ("responsibility", 2) })
+            {
+                var strip = new StripWindow();
+                strip.Apply(palette);
+                strip.Show(new Exercise(RealBook.Find(text)!, step));
+                Shot($"serit-{text}", (FrameworkElement)strip.Content);
+            }
+            var learned = new[] { "apply", "avoid", "notice", "worry" };
+            var list = new WordsPage { Width = 392 };
+            list.Show(RealBook.Words.Where(w => w.Level == Level.Easy).Take(9).Concat(learned.Select(w => RealBook.Find(w)!))
+                .Distinct().OrderBy(w => w.Text).ToLookup(w => learned.Contains(w.Text)), _ => "Yazabiliyorsun. 3 gün sonra cümlede soracağım.");
+            list.Lists.Children.OfType<ToggleButton>().ElementAt(1).IsChecked = true;
+            var realWindow = Window(palette);
+            ((TabItem)Find<TabControl>(realWindow).Items[1]!).Content = list;
+            Find<TabControl>(realWindow).SelectedIndex = 1;
+            Shot("pencere-kelimeler-gercek", realWindow.Root);
+
             _progress.Words.Clear();
             _progress.LevelAsked = false;
             Shot("pencere-ilk-acilis", Window(palette).Root);

@@ -21,7 +21,9 @@ jobs:
           global-json-file: global.json
       - name: Pack, install and test
         shell: powershell # 5.1: Appx komutları burada yerleşik
-        run: ./packaging/store/dene.ps1
+        run: |
+          try { ./packaging/store/dene.ps1 }
+          catch { "::error title=Store::$($_.Exception.Message) | $($_.InvocationInfo.PositionMessage -replace '\s+', ' ')"; exit 1 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -31,4 +33,4 @@ jobs:
       - name: Annotations
         if: always()
         shell: pwsh
-        run: Get-Content artifacts/store/sonuc/sonuc.txt | ForEach-Object { "::notice title=Store::$_" }
+        run: Get-Content artifacts/store/sonuc/sonuc.txt -ErrorAction Ignore | ForEach-Object { "::notice title=Store::$_" }
