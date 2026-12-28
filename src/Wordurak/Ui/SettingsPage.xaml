@@ -70,6 +70,19 @@
             <CheckBox x:Name="AutostartSwitch" Style="{DynamicResource Switch}" AutomationProperties.Name="Windows ile başlat" />
         </Grid>
 
+        <StackPanel x:Name="UpdateRows" Margin="0,24,0,0">
+            <Grid>
+                <TextBlock Style="{StaticResource RowLabel}" Text="Kendiliğinden güncelle" />
+                <CheckBox x:Name="UpdateSwitch" Style="{DynamicResource Switch}" AutomationProperties.Name="Kendiliğinden güncelle" />
+            </Grid>
+            <DockPanel Margin="0,6,0,0">
+                <Button x:Name="UpdateButton" DockPanel.Dock="Right" Padding="0,2" FontSize="13" Foreground="{DynamicResource Accent}"
+                        Style="{DynamicResource PlainButton}" />
+                <TextBlock x:Name="UpdateStatus" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"
+                           Foreground="{DynamicResource SecondaryText}" AutomationProperties.LiveSetting="Polite" />
+            </DockPanel>
+        </StackPanel>
+
         <Button x:Name="VoiceButton" Margin="0,16,0,0" Padding="0,4" HorizontalAlignment="Left" FontSize="13"
                 Style="{DynamicResource PlainButton}" Foreground="{DynamicResource Accent}" Content="Okunuş için İngilizce ses yükle"
                 AutomationProperties.HelpText="Windows dil ayarlarını açar; İngilizce (ABD) ekleyip konuşma paketini seç" />
@@ -88,7 +101,7 @@
             </DockPanel>
             <TextBlock Margin="0,8,0,0" FontSize="12" LineHeight="18" TextWrapping="Wrap"
                        Foreground="{DynamicResource SecondaryText}"
-                       Text="Ücretsiz ve açık kaynak (MIT). İnternete bağlanmaz. Kelime sırası: New General Service List 1.2; Browne, Culligan ve Phillips (CC BY-SA 4.0). Listeden seçilen kelimelere Türkçe anlam, not ve cümle eklendi." />
+                       Text="Ücretsiz ve açık kaynak (MIT). İnternete yalnız yeni sürüm için bağlanır. Kelime sırası: New General Service List 1.2; Browne, Culligan ve Phillips (CC BY-SA 4.0). Listeden seçilen kelimelere Türkçe anlam, not ve cümle eklendi." />
         </StackPanel>
     </StackPanel>
 </UserControl>

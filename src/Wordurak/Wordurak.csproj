@@ -12,16 +12,23 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
   </PropertyGroup>
 
-  <!-- Yayın: kurulum istemeyen tek exe. Sıkıştırma belleği artırır, kırpma WPF'te desteklenmez; ikisi de kapalı. -->
+  <!--
+    Yayın: .NET'i yanında taşıyan klasör. Tek exe değil, çünkü güncelleme yalnız değişen dosyaları indirir.
+    Kırpma WPF'te desteklenmez.
+  -->
   <PropertyGroup>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSelfContained>true</PublishSelfContained>
-    <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
     <PublishTrimmed>false</PublishTrimmed>
     <DebugType>embedded</DebugType>
+    <!-- Yeni sürümlerin yeri. Kurulum denemesi için derlerken bir klasör verilebilir. -->
+    <UpdateSource Condition="'$(UpdateSource)' == ''">https://github.com/mustafamelihcetin/wordurak</UpdateSource>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <AssemblyMetadata Include="UpdateSource" Value="$(UpdateSource)" />
+  </ItemGroup>
 
   <ItemGroup>
     <Using Include="System.IO" />

@@ -34,6 +34,19 @@ internal partial class SettingsPage : UserControl
             _host.Autostart.IsEnabled = AutostartSwitch.IsChecked == true;
             Refresh();
         };
+        UpdateRows.Visibility = _host.Updates.CanUpdate ? Visibility.Visible : Visibility.Collapsed;
+        UpdateSwitch.Click += (_, _) =>
+        {
+            _session.Settings = _session.Settings with { AutoUpdate = UpdateSwitch.IsChecked == true };
+            Refresh();
+        };
+        UpdateButton.Click += (_, _) =>
+        {
+            if (_host.Updates.State == UpdateState.Ready)
+                _host.Install();
+            else
+                _ = _host.Updates.Check();
+        };
         HideButton.Click += (_, _) =>
         {
             _session.HiddenToday = !_session.HiddenToday;
@@ -84,8 +97,31 @@ internal partial class SettingsPage : UserControl
         CornerPicker.SelectedIndex = settings.Place is { } place ? (int?)place.Corner ?? -1 : (int)Corner.BottomRight;
         AutostartSwitch.IsChecked = _host.Autostart.IsEnabled;
         SaveNotice.Visibility = _session.CannotSave ? Visibility.Visible : Visibility.Collapsed;
+        UpdateSwitch.IsChecked = settings.AutoUpdate;
+        ShowUpdate(settings.AutoUpdate);
         HideButton.Content = _session.HiddenToday ? "Göster" : "Bugün gizle";
         _refreshing = false;
+    }
+
+    private void ShowUpdate(bool isAutomatic)
+    {
+        var updates = _host.Updates;
+        var status = updates.State switch
+        {
+            UpdateState.Checking => "Denetleniyor…",
+            UpdateState.Downloading => $"{updates.Version} indiriliyor…",
+            UpdateState.UpToDate => "Program güncel.",
+            UpdateState.Ready when isAutomatic => $"{updates.Version} hazır. Sen yokken kurulur.",
+            UpdateState.Ready => $"{updates.Version} hazır.",
+            UpdateState.Failed => "Olmadı. Bağlantına bakıp yeniden dene.",
+            _ => $"Sürüm {Program.Version}",
+        };
+        UpdateButton.Content = updates.State == UpdateState.Ready ? "Şimdi kur" : "Denetle";
+        UpdateButton.IsEnabled = !updates.IsBusy;
+        if (UpdateStatus.Text == status)
+            return;
+        UpdateStatus.Text = status;
+        LiveRegion.Announce(UpdateStatus);
     }
 
     private void OnPick(ListBox picker, Func<int, Settings> change) => picker.SelectionChanged += (_, _) =>

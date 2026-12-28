@@ -5,6 +5,7 @@ artifacts/
 publish/
 TestResults/
 *.zip
+*.nupkg
 *.sha256
 
 # Kullanıcının kendi verisi: depoya asla girmez

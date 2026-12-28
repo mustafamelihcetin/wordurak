@@ -43,6 +43,9 @@ public sealed record Settings
     public int NewWordsPerDay { get; init; } = 3;
     public Appearance Appearance { get; init; } = Appearance.System;
 
+    /// <summary>Yeni sürümü kendiliğinden indirir ve kurar.</summary>
+    public bool AutoUpdate { get; init; } = true;
+
     /// <summary>Boşsa ana ekranın sağ altı.</summary>
     public StripPlace? Place { get; init; }
 }
@@ -65,6 +68,7 @@ internal sealed class SettingsReader : JsonConverter<Settings>
             Level = Value(root, nameof(Settings.Level), defaults.Level, Enum.IsDefined),
             NewWordsPerDay = Value(root, nameof(Settings.NewWordsPerDay), defaults.NewWordsPerDay, Settings.NewWordChoices.Contains),
             Appearance = Value(root, nameof(Settings.Appearance), defaults.Appearance, Enum.IsDefined),
+            AutoUpdate = Value(root, nameof(Settings.AutoUpdate), defaults.AutoUpdate, _ => true),
             Place = Value(root, nameof(Settings.Place), defaults.Place,
                 p => p is null or { Screen: not null } && (p?.Corner is not { } corner || Enum.IsDefined(corner))),
         };
@@ -76,6 +80,7 @@ internal sealed class SettingsReader : JsonConverter<Settings>
         writer.WriteString(nameof(value.Level), value.Level.ToString());
         writer.WriteNumber(nameof(value.NewWordsPerDay), value.NewWordsPerDay);
         writer.WriteString(nameof(value.Appearance), value.Appearance.ToString());
+        writer.WriteBoolean(nameof(value.AutoUpdate), value.AutoUpdate);
         writer.WritePropertyName(nameof(value.Place));
         JsonSerializer.Serialize(writer, value.Place, options);
         writer.WriteEndObject();

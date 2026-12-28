@@ -24,6 +24,8 @@ internal sealed class Companion : IDisposable
     private readonly DispatcherTimer _poll = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _hoverPoll = new() { Interval = TimeSpan.FromMilliseconds(50) };
     private readonly Tray _tray;
+    private readonly Updates _updates;
+    private readonly Func<bool, bool, bool> _installAfterExit;
     private Palette? _palette;
     private double _textScale = 1;
     private bool _couldSave = true;
@@ -36,10 +38,14 @@ internal sealed class Companion : IDisposable
     // bildirimden kaçıp geri dönerek dikkat çekerdi.
     private (Screen Screen, StripPlace Place, int Bottom)? _clearSpot;
 
-    public Companion(WordBook book, Session session, Autostart autostart, CrashReport crash)
+    /// <param name="installAfterExit">(yeniden aç, ayarları göster) => kurucu başladı.</param>
+    public Companion(
+        WordBook book, Session session, Autostart autostart, CrashReport crash, Updates updates, Func<bool, bool, bool> installAfterExit)
     {
-        (_book, _session) = (book, session);
-        _host = new Host(autostart, crash, _speaker.IsAvailable, MoveTo, Poll, Links.Open, Links.ShowInFolder);
+        (_book, _session, _updates, _installAfterExit) = (book, session, updates, installAfterExit);
+        _updates.Changed += () => _window?.Refresh();
+        _host = new Host(autostart, crash, _speaker.IsAvailable, MoveTo, Poll, Links.Open, Links.ShowInFolder,
+            updates, () => Install(showSettings: true));
         _cardView = new CardView(_speaker.IsAvailable);
         _card = new CardWindow(_cardView);
 
@@ -64,6 +70,8 @@ internal sealed class Companion : IDisposable
         _strip.Show(_session.Current);
         _tray = new Tray(OpenWindow, OpenQuestion, () => _session.HiddenToday, ToggleHidden, () =>
         {
+            if (_updates.State == UpdateState.Ready)
+                _installAfterExit(false, false);
             Finish();
             Application.Current.Shutdown();
         });
@@ -90,6 +98,18 @@ internal sealed class Companion : IDisposable
 
     public void Dispose() => _tray.Dispose();
 
+    /// <summary>İnmiş sürümü kurmak için kapanır; kurucu programı yeniden açar.</summary>
+    private void Install(bool showSettings)
+    {
+        if (!_installAfterExit(true, showSettings))
+        {
+            _updates.InstallFailed();
+            return;
+        }
+        Finish();
+        Application.Current.Shutdown();
+    }
+
     private void Poll()
     {
         _session.RetrySave();
@@ -103,6 +123,13 @@ internal sealed class Companion : IDisposable
         {
             _couldSave = !_session.CannotSave;
             _window?.Refresh();
+        }
+
+        _ = _updates.Tick();
+        if (_window is null && !_card.IsVisible && !_fullscreen.ShouldHide && _updates.ShouldInstall(Desktop.IdleTime()))
+        {
+            Install(showSettings: false);
+            return;
         }
 
         var mayShow = !_fullscreen.ShouldHide && !_session.HiddenToday;

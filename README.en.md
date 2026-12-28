@@ -17,7 +17,7 @@ The name joins *word* and *durak*, Turkish for "stop". Said aloud in English, it
 - **It doesn't nag.** No notifications, streaks or points. It hides during full-screen games and films.
 - **It checks your answers.** There is no "I knew it" button to grade yourself with.
 - **It teaches from mistakes.** It shows which letter or form went wrong, then the right answer and a note on errors Turkish speakers often make.
-- **It stays on your computer.** No network connections, no account, no ads.
+- **It stays on your computer.** No account, no tracking, no ads. The only network request is a daily check for a new version, and you can turn it off.
 
 ## How a word is learned
 
@@ -31,13 +31,12 @@ There are 478 words so far, in three groups by frequency, with more on the way. 
 
 ## Install
 
-> **Status:** The first release is on its way; there is no download yet. Until then, you can build it yourself with the steps below.
+**[Download Wordurak](https://github.com/mustafamelihcetin/wordurak/releases/latest/download/Wordurak-win-Setup.exe)** (about 76 MB, 64-bit Windows 10 or 11)
 
-You need 64-bit Windows 10 or 11.
+1. Run the file. It asks nothing and doesn't need administrator rights; it installs in a few seconds and starts.
+2. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, start Wordurak again from the Start menu and the settings window comes to the front.
 
-1. Download `Wordurak-win-x64.zip` (about 66 MB) from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and unzip it.
-2. Move `Wordurak.exe` to a permanent folder and run it. There's no installer and it doesn't need administrator rights.
-3. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, run `Wordurak.exe` again and the settings window comes to the front.
+To try it without installing, unzip `Wordurak-win-Portable.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and run `Wordurak.exe`.
 
 The app isn't code-signed. SmartScreen may warn you the first time; choose "More info", then "Run anyway" if you downloaded it from this page. Smart App Control, if it's on, may block it completely. We don't recommend turning that protection off for Wordurak.
 
@@ -45,7 +44,9 @@ The app isn't code-signed. SmartScreen may warn you the first time; choose "More
 
 ### Updating
 
-The app doesn't update itself or check for new versions. In settings, "Hakkında" (about) then "Yeni sürümler" (new versions) opens the releases page in your browser. To update, choose "Çıkış" (exit) from the menu, replace `Wordurak.exe` in the same folder, and run it again. Your progress is stored separately and stays as it was.
+Wordurak updates itself. Once a day it asks GitHub whether there is a new version, downloads it in the background, and installs it while you're away from the computer or the next time the app starts. It never shows a notification. Your progress is stored separately and stays as it was.
+
+You can turn this off in settings with "Kendiliğinden güncelle" (update automatically), or check at any time with "Denetle" (check). With it off, the app only connects when you choose "Denetle".
 
 ### Moving your progress to another computer
 
@@ -63,10 +64,10 @@ You need Windows and the .NET 10 SDK.
 
 ```
 dotnet test
-dotnet publish src/Wordurak -c Release -o artifacts/publish
+dotnet run --project src/Wordurak
 ```
 
-Written in C# and WPF with no runtime NuGet packages.
+Written in C# and WPF. The installer and updates use [Velopack](https://velopack.io), the only runtime package.
 
 ## License
 

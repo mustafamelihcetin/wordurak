@@ -6,6 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using Wordurak.Core;
 using Wordurak.Ui;
+using Velopack;
 using Wordurak.Win32;
 
 namespace Wordurak;
@@ -16,8 +17,14 @@ internal static class Program
     public static string Version { get; } = typeof(Program).Assembly.GetName().Version!.ToString(3);
 
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        // İlk satır olmalı: kurulum ve kaldırma sırasında program bununla çağrılır ve burada biter.
+        VelopackApp.Build()
+            .SetAutoApplyOnStartup(false) // çalışan kopya varken kurulmasın; aşağıda kilitten sonra kurulur
+            .OnBeforeUninstallFastCallback(_ => RemoveAutostart())
+            .Run();
+
         var folder = DataFolder();
         var crash = new CrashReport(folder);
         // Hata penceresi çıkarmıyoruz; bir sonraki açılışta Ayarlar'da tek satırla söylenir.
@@ -30,6 +37,11 @@ internal static class Program
 
         using var single = SingleInstance.Claim(InstanceName(folder));
         if (single is null)
+            return;
+
+        // Önceki açılışta inmiş sürüm. Kurulamadıysa eskisiyle sürülür, ikinci kez denenmez.
+        var feed = new GithubFeed();
+        if (!args.Contains(GithubFeed.AfterUpdate) && feed.Downloaded is not null && feed.InstallAfterExit(restart: true))
             return;
 
         // Küçük ve durağan iki pencere için ekran kartı belleği ayırtma, oyunla paylaşılmasın.
@@ -58,11 +70,22 @@ internal static class Program
         autostart.FollowExe();
 
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        using var companion = new Companion(book, session, autostart, crash);
+        var updates = new Updates(feed, () => session.Settings.AutoUpdate, TimeProvider.System);
+        using var companion = new Companion(book, session, autostart, crash, updates, feed.InstallAfterExit);
         app.SessionEnding += (_, _) => companion.Finish();
         companion.Start();
+        if (args.Contains(GithubFeed.ShowSettings))
+            companion.OpenWindow();
         single.OnReopened(() => app.Dispatcher.BeginInvoke(companion.OpenWindow));
         app.Run();
+    }
+
+    /// <summary>Kaldırılan programın başlangıç kaydı kalmasın. Başka kopyaya ait kayda dokunulmaz.</summary>
+    private static void RemoveAutostart()
+    {
+        var autostart = new Autostart(Autostart.RunKey, Environment.ProcessPath!, mayWrite: true);
+        if (autostart.IsEnabled)
+            autostart.IsEnabled = false;
     }
 
     /// <summary>Gerçek ilerlemeye ve Windows başlangıç kaydına dokunmadan denemek için.</summary>

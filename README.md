@@ -15,7 +15,7 @@ Adı *word* ile *durak*tan gelir: kelimenin durağı.
 - **Darlamaz.** Bildirim, seri, puan, "bugün çalışmadın" yok. Oyunda ve filmde gizlenir.
 - **Kendini kandırtmaz.** "Bildim" düğmesi yok; yanıtı program denetler.
 - **Yanlışı öğretir.** Hangi harfte ya da biçimde yanıldığını gösterir, sonra doğrusunu ve Türkçe konuşanların sık düştüğü hatayı anlatır.
-- **Senin bilgisayarında kalır.** İnternete bağlanmaz, hesap istemez, reklam göstermez.
+- **Senin bilgisayarında kalır.** Hesap istemez, veri toplamaz, reklam göstermez.
 
 ## Seni rahatsız etmez
 
@@ -53,11 +53,12 @@ Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günler
 
 ## Kurulum
 
-> **Durum:** İlk sürüm hazırlanıyor; indirilecek hazır dosya henüz yok. Denemek için aşağıdaki "Geliştirme" bölümüyle kendin derleyebilirsin.
+**[Wordurak'ı indir](https://github.com/mustafamelihcetin/wordurak/releases/latest/download/Wordurak-win-Setup.exe)** (yaklaşık 76 MB)
 
-1. [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasından `Wordurak-win-x64.zip` dosyasını (yaklaşık 66 MB) indir ve aç.
-2. `Wordurak.exe` dosyasını kalıcı bir klasöre koy ve çalıştır. Kurulum yoktur, yönetici izni istemez.
-3. Simge saatin yanındadır. Tıklayınca ayarlar açılır: seviye, günde yeni kelime, şeridin köşesi, görünüm ve Windows ile başlatma. "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan `Wordurak.exe` dosyasını yeniden aç; ayarlar öne gelir.
+1. İndirdiğin dosyayı çalıştır. Soru sormaz, yönetici izni istemez; birkaç saniyede kurulur ve açılır.
+2. Simge saatin yanındadır. Tıklayınca ayarlar açılır; "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan Başlat menüsünden Wordurak'ı yeniden aç; ayarlar öne gelir.
+
+Kurmadan denemek istersen [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasındaki `Wordurak-win-Portable.zip` dosyasını bir klasöre açıp içindeki `Wordurak.exe` dosyasını çalıştır.
 
 **Klavyeyle:** Sağ tık menüsündeki "Soruyu aç" kartı klavye odağıyla açar. Tab ile gezer, Enter ya da Boşluk ile seçersin. Esc kartı kapatır ve seni çalıştığın pencereye döndürür.
 
@@ -72,15 +73,13 @@ Program ücretli bir kod imzalama sertifikasıyla imzalanmadı. Bu yüzden:
 - **SmartScreen** ilk açılışta "Windows kişisel bilgisayarınızı korudu" diyebilir. Dosyayı bu sayfadan indirdiysen "Ek bilgi", sonra "Yine de çalıştır" ile açabilirsin.
 - **Akıllı Uygulama Denetimi** açıksa Windows programı tamamen engelleyebilir ve tek bir programa izin verme seçeneği sunmaz. Wordurak için bu korumayı kapatmanı önermiyoruz.
 
-İndirdiğin dosyanın bozulmadığını görmek için PowerShell'de `Get-FileHash Wordurak-win-x64.zip` yazıp sonucu sürümdeki `.sha256` dosyasıyla karşılaştırabilirsin.
+Dosyanın bu depodaki koddan derlendiğini [GitHub CLI](https://cli.github.com) ile denetleyebilirsin: `gh attestation verify Wordurak-win-Setup.exe --repo mustafamelihcetin/wordurak`.
 
 ### Güncelleme
 
-Program kendini güncellemez, yeni sürümü de haber vermez. Ayarlar'da "Hakkında", sonra "Yeni sürümler" sayfayı tarayıcında açar.
+Wordurak kendini günceller. Günde bir kez GitHub'da yeni sürüm var mı diye bakar, varsa arka planda indirir. Sen bilgisayar başında değilken ya da program yeniden açılırken kurar; bildirim göstermez. İlerlemen ayrı klasörde olduğu için yerinde durur.
 
-1. Simgenin sağ tık menüsünden "Çıkış" de.
-2. Yeni `Wordurak.exe` dosyasını aynı klasördeki eskisinin yerine koy.
-3. Yeniden aç. İlerlemen ayrı klasörde olduğu için yerinde durur.
+Ayarlar'daki "Kendiliğinden güncelle" anahtarıyla kapatabilir, "Denetle" ile istediğin an bakabilirsin.
 
 ### İlerlemeyi başka bilgisayara taşıma
 
@@ -94,13 +93,17 @@ Dosya `%AppData%\Wordurak\last-error.txt` konumundadır; satırı kapatınca ad�
 
 ## Gizlilik
 
-Wordurak internete bağlanmaz, hesap istemez, başka programlarda yazdıklarını okumaz. Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez. Bir bağlantıya tıklarsan sayfayı program değil tarayıcın açar.
+Wordurak hesap istemez, başka programlarda yazdıklarını okumaz, senin hakkında hiçbir bilgi göndermez.
+
+İnternete tek bir iş için bağlanır: yeni sürüm var mı diye GitHub'a bakmak ve varsa indirmek. Kelimelerin, ilerlemen ya da ayarların bu istekte yer almaz; GitHub, açtığın her sayfa gibi IP adresini görür. Ayarlar'dan kapatırsan yalnız sen "Denetle" dediğinde bağlanır.
+
+Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez. Bir bağlantıya tıklarsan sayfayı program değil tarayıcın açar.
 
 İlerlemen yalnız kendi bilgisayarında, `%AppData%\Wordurak` klasöründedir.
 
 ## Kaldırma
 
-Ayarlarda "Windows ile başlat" açıksa kapat, sonra menüden "Çıkış" de. `Wordurak.exe` dosyasını, `%AppData%\Wordurak` ve `%TEMP%\.net\Wordurak` klasörlerini sil.
+Windows Ayarlar > Uygulamalar > Wordurak > Kaldır. "Windows ile başlat" kaydı da silinir. Yeniden kurarsan kaldığın yerden sürebilmen için ilerlemen durur; onu da silmek istersen `%AppData%\Wordurak` klasörünü sil.
 
 ## Geliştirme
 
@@ -108,8 +111,10 @@ Ayarlarda "Windows ile başlat" açıksa kapat, sonra menüden "Çıkış" de. `
 
 ```
 dotnet test
-dotnet publish src/Wordurak -c Release -o artifacts/publish
+dotnet run --project src/Wordurak
 ```
+
+Kurulum dosyasını `packaging/pack.ps1 -Version 0.1.0` üretir ([Velopack](https://velopack.io)).
 
 - `src/Wordurak/Core`: bütün kurallar. Pencere ve Windows çağrısı içermez, saatle birlikte sınanır.
 - `src/Wordurak/Win32`: masaüstünün durumunu okur, karar vermez.

@@ -418,9 +418,12 @@ public sealed class ViewTests : IDisposable
 
     // --- Ayarlar penceresi ---
 
+    private readonly TestFeed _feed = new();
+
     private SettingsWindow Window(Palette? palette = null)
     {
-        var window = new SettingsWindow(Book, _session, new Host(_autostart, _crash, _hasVoice, _corners.Add, () => { }, _opened.Add, file => _opened.Add("klasör: " + file)));
+        var window = new SettingsWindow(Book, _session, new Host(_autostart, _crash, _hasVoice, _corners.Add, () => { }, _opened.Add, file => _opened.Add("klasör: " + file),
+            new Updates(_feed, () => _session.Settings.AutoUpdate, _clock), () => _opened.Add("kur")));
         (palette ?? Palette.Dark).ApplyTo(window);
         Layout(window.Root);
         return window;
@@ -518,6 +521,9 @@ public sealed class ViewTests : IDisposable
 
         // Kapat + Testle bul, gizle, hakkında + anahtar + dört seçici
         Check(Window(), 1 + 3 + 1 + 4);
+        _feed.CanUpdate = true;
+        Check(Window(), 1 + 3 + 1 + 4 + 2);
+        _feed.CanUpdate = false;
 
         // Kapanma satırının iki düğmesi, ses satırı ve Hakkında'nın iki bağlantısı da
         _hasVoice = false;
@@ -534,6 +540,30 @@ public sealed class ViewTests : IDisposable
 
         _progress.LevelAsked = false;
         Check(Window(), 1 + 4 + 1);
+    });
+
+    [Fact]
+    public void Guncelleme_satiri_denetler_hazirsa_kurar_anahtar_kapanabilir() => Sta.Run(() =>
+    {
+        Assert.Equal(Visibility.Collapsed, Find<SettingsPage>(Window()).UpdateRows.Visibility);
+
+        _feed.CanUpdate = true;
+        _feed.New = "9.9.9";
+        var window = Window();
+        var page = Find<SettingsPage>(window);
+        Assert.Equal((true, "Denetle"), (page.UpdateSwitch.IsChecked, page.UpdateButton.Content));
+        Click(page.UpdateButton);
+        page.Refresh();
+        Assert.Equal(("9.9.9 hazır. Sen yokken kurulur.", "Şimdi kur"), (page.UpdateStatus.Text, page.UpdateButton.Content));
+        Layout(window.Root);
+        Render(window.Root, "pencere-ayarlar-guncelleme-koyu", Palette.Dark);
+
+        page.UpdateSwitch.IsChecked = false;
+        Click(page.UpdateSwitch);
+        Assert.False(new ProgressStore(_folder, _clock).Load().Settings.AutoUpdate);
+        Assert.Equal("9.9.9 hazır.", page.UpdateStatus.Text);
+        Click(page.UpdateButton);
+        Assert.Equal(["kur"], _opened);
     });
 
     [Fact]
