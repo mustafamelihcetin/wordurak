@@ -674,12 +674,13 @@ public sealed class ViewTests : IDisposable
     [Fact]
     public void Tepsi_boylarinda_nokta_tam_piksele_oturur() => Sta.Run(() =>
     {
-        foreach (var (size, center, radius) in new[] { (16, 11, 3), (20, 14, 4), (24, 16, 4) })
+        foreach (var (size, row, left, width) in new[] { (16, 5, 10, 5), (20, 6, 12, 6), (24, 8, 15, 7) })
         {
             var pixels = new byte[size * size * 4];
             IconArt.Draw(size).CopyPixels(pixels, size * 4, 0);
-            bool IsDot(int x) => pixels[(center * size + x) * 4 + 2] > 0xB0; // orta satırın kırmızısı
-            Assert.Equal(Enumerable.Range(center - radius, 2 * radius), Enumerable.Range(0, size).Where(IsDot));
+            // Kırmızısı W'den (F7) düşük, karodan (38) yüksektir.
+            bool IsDot(int x) => x > size / 2 && pixels[(row * size + x) * 4 + 2] is > 0x90 and < 0xD8;
+            Assert.Equal(Enumerable.Range(left, width), Enumerable.Range(0, size).Where(IsDot));
         }
     });
 
@@ -831,7 +832,7 @@ public sealed class ViewTests : IDisposable
         }
 
         if (RenderFolder is not null)
-            File.WriteAllBytes(Path.Combine(RenderFolder, "wordurak.ico"), IconArt.Ico(16, 20, 24, 32, 48, 256));
+            File.WriteAllBytes(Path.Combine(RenderFolder, "wordurak.ico"), IconArt.Ico(16, 20, 24, 32, 40, 48, 64, 128, 256));
     });
 
     // --- Yardımcılar ---

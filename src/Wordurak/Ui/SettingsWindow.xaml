@@ -1,6 +1,7 @@
 <Window x:Class="Wordurak.Ui.SettingsWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:Wordurak.Ui"
         Title="Wordurak" Width="440" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" Background="{DynamicResource Surface}">
     <Window.Resources>
@@ -18,7 +19,12 @@
                 <Path Data="M0,0 L10,10 M10,0 L0,10" StrokeThickness="1.2"
                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
             </Button>
-            <TextBlock VerticalAlignment="Center" FontFamily="Georgia" FontSize="17" Foreground="{DynamicResource Text}" Text="Wordurak" />
+            <Viewbox Width="92" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Canvas Width="444.3" Height="74">
+                    <Path Data="{x:Static ui:IconArt.WordmarkLetters}" Fill="{DynamicResource Text}" />
+                    <Path Data="{x:Static ui:IconArt.WordmarkDot}" Fill="{DynamicResource Accent}" />
+                </Canvas>
+            </Viewbox>
         </DockPanel>
         <!-- Kısa ekranda ya da büyük yazıda pencere ekrandan taşmaz, içi kayar. -->
         <ScrollViewer Style="{StaticResource ThinScroller}">
