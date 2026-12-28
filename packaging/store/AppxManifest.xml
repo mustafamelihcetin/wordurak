@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Taslak. Depoda yeri: packaging/store/AppxManifest.xml
   PARTNER-CENTER- ile başlayan üç değer, Partner Center > Product identity sayfasından harfi harfine alınır
   (büyük-küçük harf ve boşluk önemlidir). Sürümü paketleme betiği yazar; ilk sayı 0, son sayı 0'dan başka olamaz.
 -->

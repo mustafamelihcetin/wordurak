@@ -124,6 +124,22 @@ public sealed class AnswerCheckTests
         (Verdict, string) Outcome(string typed) => (Check("apply", 5, typed).Verdict, Check("apply", 5, typed).Message);
     }
 
+    /// <summary>Öğretmen denetiminde bulunan, doğru oldukları hâlde hak yakan yanıtlar.</summary>
+    [Theory]
+    [InlineData("respond", 5, "reply to")]
+    [InlineData("shout", 5, "scream at")]
+    [InlineData("adapt", 5, "adjusted to")]
+    [InlineData("handle", 5, "hold")]
+    [InlineData("respect", 3, "regard")]
+    [InlineData("review", 4, "revised")]
+    [InlineData("appoint", 4, "assigned")]
+    public void Ayni_harfle_baslayan_es_anlamli_hak_yakmaz(string word, int step, string typed)
+    {
+        var check = AnswerCheck.Run(_realBook, new Exercise(_realBook.Find(word)!, step), typed);
+        Assert.Equal((Verdict.Also, "Bu da olur, ama aradığım başka bir kelime."), (check.Verdict, check.Message));
+        Assert.Equal(typed.Contains(' '), check.Pattern.EndsWith(" + …"));
+    }
+
     [Fact]
     public void Her_es_cumlesinde_kelimenin_kendisi_sorulur()
     {
@@ -149,8 +165,8 @@ public sealed class AnswerCheckTests
                 {
                     var check = Check(word, step, also);
                     Assert.Equal((Verdict.Also, "Bu da olur, ama aradığım başka bir kelime."), (check.Verdict, check.Message));
-                    var answer = new Exercise(word, step).Answer;
-                    Assert.Equal(answer.Length, check.Pattern.Split(' ').Length);
+                    var answer = new Exercise(word, step).Answer.Split(' ')[0];
+                    Assert.Equal(answer.Length, check.Pattern.Replace(" + …", "").Split(' ').Length);
                 }
             }
         }
@@ -163,7 +179,7 @@ public sealed class AnswerCheckTests
 
         foreach (var word in _realBook.Words)
         {
-            var first = word.Pair is null ? word.Examples[0].Also : null;
+            var first = new Exercise(word, 5).Gap!.Also;
             var lists = new Dictionary<int, IReadOnlyList<string>?>
             {
                 [3] = word.Also, [4] = word.Examples[1].Also, [5] = first, [6] = word.Also, [7] = word.Examples[1].Also,

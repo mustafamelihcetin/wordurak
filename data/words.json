@@ -175,7 +175,10 @@
    ],
    "pair": {
     "en": "He wrote it in response [to] my email.",
-    "tr": "Bunu e-postama yanıt olarak yazdı."
+    "tr": "Bunu e-postama yanıt olarak yazdı.",
+    "also": [
+     "reply"
+    ]
    },
    "also": [
     "reply",
@@ -322,7 +325,10 @@
    "pair": {
     "en": "I was [surprised] by the price.",
     "tr": "Fiyata şaşırdım.",
-    "hint": "surprise"
+    "hint": "surprise",
+    "also": [
+     "shocked"
+    ]
    },
    "also": [
     "shock",
@@ -773,7 +779,10 @@
    ],
    "pair": {
     "en": "She is a good influence [on] him.",
-    "tr": "Onun üzerinde iyi bir etkisi var."
+    "tr": "Onun üzerinde iyi bir etkisi var.",
+    "also": [
+     "impact"
+    ]
    },
    "also": [
     "impact",
@@ -807,7 +816,10 @@
    ],
    "pair": {
     "en": "He has no respect [for] the rules.",
-    "tr": "Kurallara saygısı yok."
+    "tr": "Kurallara saygısı yok.",
+    "also": [
+     "regard"
+    ]
    },
    "level": "Easy",
    "confusable": [
@@ -816,6 +828,9 @@
    "wrong": [
     "seçim (oy verilen)",
     "eksiklik"
+   ],
+   "also": [
+    "regard"
    ]
   },
   {
@@ -1401,7 +1416,8 @@
      "tr": "Lütfen raporu gözden geçir.",
      "also": [
       "check",
-      "reread"
+      "reread",
+      "revise"
      ]
     },
     {
@@ -1409,7 +1425,8 @@
      "tr": "Sınavdan önce notlarımı gözden geçirdim.",
      "also": [
       "reread",
-      "checked"
+      "checked",
+      "revised"
      ]
     }
    ],
@@ -4155,7 +4172,8 @@
      "en": "Call me [immediately].",
      "tr": "Beni hemen ara.",
      "also": [
-      "now"
+      "now",
+      "instantly"
      ]
     },
     {
@@ -4645,7 +4663,11 @@
    ],
    "pair": {
     "en": "This isn't appropriate [for] children.",
-    "tr": "Bu çocuklar için uygun değil."
+    "tr": "Bu çocuklar için uygun değil.",
+    "also": [
+     "acceptable",
+     "suitable"
+    ]
    },
    "also": [
     "suitable",
@@ -4874,7 +4896,7 @@
    "word": "handle",
    "rank": 1041,
    "pos": "v",
-   "tr": "başa çıkmak, halletmek",
+   "tr": "başa çıkmak, halletmek; tutmak",
    "note": "Hem başa çıkmak hem elle tutmak: Handle with care.",
    "examples": [
     {
@@ -4888,7 +4910,10 @@
    ],
    "pair": {
     "en": "Please handle it [with] care.",
-    "tr": "Lütfen dikkatli tut."
+    "tr": "Lütfen dikkatli tut.",
+    "also": [
+     "hold"
+    ]
    },
    "level": "Medium",
    "confusable": [
@@ -5180,7 +5205,8 @@
      "en": "She has a positive [attitude].",
      "tr": "Olumlu bir tutumu var.",
      "also": [
-      "outlook"
+      "outlook",
+      "approach"
      ]
     }
    ],
@@ -5386,7 +5412,8 @@
      "en": "The door was [slightly] open.",
      "tr": "Kapı hafifçe açıktı.",
      "also": [
-      "partly"
+      "partly",
+      "somewhat"
      ]
     }
    ],
@@ -5433,7 +5460,10 @@
    ],
    "pair": {
     "en": "Please respond [to] my email.",
-    "tr": "Lütfen e-postama yanıt ver."
+    "tr": "Lütfen e-postama yanıt ver.",
+    "also": [
+     "reply"
+    ]
    },
    "also": [
     "reply"
@@ -6618,12 +6648,18 @@
     },
     {
      "en": "She had a bad [reaction] to the drug.",
-     "tr": "İlaca kötü tepki verdi."
+     "tr": "İlaca kötü tepki verdi.",
+     "also": [
+      "response"
+     ]
     }
    ],
    "pair": {
     "en": "His reaction [to] the news was strange.",
-    "tr": "Habere tepkisi tuhaftı."
+    "tr": "Habere tepkisi tuhaftı.",
+    "also": [
+     "response"
+    ]
    },
    "also": [
     "response"
@@ -7081,7 +7117,10 @@
    ],
    "pair": {
     "en": "We arranged [to] meet at noon.",
-    "tr": "Öğlen buluşmak üzere sözleştik."
+    "tr": "Öğlen buluşmak üzere sözleştik.",
+    "also": [
+     "agreed"
+    ]
    },
    "also": [
     "organize"
@@ -10028,7 +10067,10 @@
    ],
    "pair": {
     "en": "This game is suitable [for] beginners.",
-    "tr": "Bu oyun yeni başlayanlara uygun."
+    "tr": "Bu oyun yeni başlayanlara uygun.",
+    "also": [
+     "suited"
+    ]
    },
    "also": [
     "appropriate"
@@ -10164,7 +10206,11 @@
    ],
    "pair": {
     "en": "Don't shout [at] me!",
-    "tr": "Bana bağırma!"
+    "tr": "Bana bağırma!",
+    "also": [
+     "scream",
+     "yell"
+    ]
    },
    "also": [
     "yell",
@@ -10523,6 +10569,9 @@
     "tr": "Şekere vergi koydular.",
     "accept": [
      "upon"
+    ],
+    "also": [
+     "introduced"
     ]
    },
    "level": "Medium",
@@ -10579,7 +10628,10 @@
    ],
    "pair": {
     "en": "I attached a photo [to] the email.",
-    "tr": "E-postaya bir fotoğraf ekledim."
+    "tr": "E-postaya bir fotoğraf ekledim.",
+    "also": [
+     "added"
+    ]
    },
    "also": [
     "add"
@@ -11025,7 +11077,10 @@
     },
     {
      "en": "They [appointed] a new judge.",
-     "tr": "Yeni bir yargıç atadılar."
+     "tr": "Yeni bir yargıç atadılar.",
+     "also": [
+      "assigned"
+     ]
     }
    ],
    "also": [
@@ -12466,6 +12521,10 @@
     "tr": "Çocuklara battaniye dağıttılar.",
     "accept": [
      "among"
+    ],
+    "also": [
+     "delivered",
+     "gave"
     ]
    },
    "level": "Hard",
@@ -12685,6 +12744,10 @@
      "by",
      "over",
      "at"
+    ],
+    "also": [
+     "unhappy",
+     "sad"
     ]
    },
    "also": [
@@ -12944,7 +13007,10 @@
    ],
    "pair": {
     "en": "Tiredness can be a symptom [of] stress.",
-    "tr": "Yorgunluk stresin belirtisi olabilir."
+    "tr": "Yorgunluk stresin belirtisi olabilir.",
+    "also": [
+     "sign"
+    ]
    },
    "also": [
     "sign"
@@ -13640,7 +13706,10 @@
    ],
    "pair": {
     "en": "It took time to adjust [to] the new job.",
-    "tr": "Yeni işe alışmak zaman aldı."
+    "tr": "Yeni işe alışmak zaman aldı.",
+    "also": [
+     "adapt"
+    ]
    },
    "also": [
     "adapt"
@@ -14055,7 +14124,10 @@
    ],
    "pair": {
     "en": "She adapted [to] city life quickly.",
-    "tr": "Şehir yaşamına çabuk uyum sağladı."
+    "tr": "Şehir yaşamına çabuk uyum sağladı.",
+    "also": [
+     "adjusted"
+    ]
    },
    "also": [
     "adjust"
@@ -14694,13 +14766,17 @@
      "tr": "Okulun sıkı kuralları var.",
      "also": [
       "tough",
-      "firm"
+      "firm",
+      "stern"
      ]
     }
    ],
    "pair": {
     "en": "She is strict [with] her children.",
-    "tr": "Çocuklarına karşı katıdır."
+    "tr": "Çocuklarına karşı katıdır.",
+    "also": [
+     "stern"
+    ]
    },
    "also": [
     "stern"

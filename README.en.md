@@ -36,7 +36,7 @@ There are 478 words so far, in three groups by difficulty, with more on the way.
 1. Run the file. It asks nothing and doesn't need administrator rights; it installs in a few seconds and starts.
 2. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, start Wordurak again from the Start menu and the settings window comes to the front.
 
-The first screen asks for your level. "Windows ile başlat" (start with Windows) is on by default; you can turn it off there or later in settings.
+It is for people who already know basic English. The first screen asks for your level. "Windows ile başlat" (start with Windows) is on by default; you can turn it off there or later in settings.
 
 To try it without installing, unzip `Wordurak-win-Portable.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and run `Wordurak.exe`. That copy updates itself too; to remove it, turn off "Windows ile başlat" (start with Windows) and delete the folder.
 

@@ -60,7 +60,7 @@ Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günler
 1. İndirdiğin dosyayı çalıştır. Soru sormaz, yönetici izni istemez; birkaç saniyede kurulur ve açılır.
 2. Simge saatin yanındadır. Tıklayınca ayarlar açılır; "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan Başlat menüsünden Wordurak'ı yeniden aç; ayarlar öne gelir.
 
-İlk açılışta seviyeni sorar. "Windows ile başlat" açık gelir; istemezsen o ekranda ya da sonra Ayarlar'dan kapatırsın.
+Temel İngilizcesi olanlar içindir; sıfırdan başlatmaz. İlk açılışta seviyeni sorar. "Windows ile başlat" açık gelir; istemezsen o ekranda ya da sonra Ayarlar'dan kapatırsın.
 
 Kurmadan denemek istersen [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasındaki `Wordurak-win-Portable.zip` dosyasını bir klasöre açıp içindeki `Wordurak.exe` dosyasını çalıştır. Bu kopya da kendini günceller; kaldırmak için "Windows ile başlat"ı kapatıp klasörü silmen yeter.
 

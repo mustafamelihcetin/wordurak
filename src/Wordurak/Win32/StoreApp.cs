@@ -52,7 +52,7 @@ internal sealed class StoreAutostart : IAutostart
         {
             return Task.Run(async () => await action(await StartupTask.GetAsync(TaskId))).GetAwaiter().GetResult();
         }
-        catch (COMException)
+        catch (Exception e) when (e is COMException or UnauthorizedAccessException or ArgumentException)
         {
             return false; // ilke engelledi; anahtar kapalı görünür
         }

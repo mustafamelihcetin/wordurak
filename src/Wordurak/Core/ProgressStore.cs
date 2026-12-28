@@ -45,14 +45,16 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
     /// </summary>
     public static void CopyOnce(string from, string to)
     {
-        var source = Path.Combine(from, "progress.json");
-        var target = Path.Combine(to, "progress.json");
-        if (File.Exists(target) || File.Exists(Path.Combine(to, "progress.backup.json")) || !File.Exists(source))
+        // Ana dosya eksik ya da bozuk olabilir; hangisinin sağlam olduğuna Load karar verir.
+        string[] names = ["progress.backup.json", "progress.json"];
+        var found = names.Where(name => File.Exists(Path.Combine(from, name))).ToList();
+        if (found.Count == 0 || names.Any(name => File.Exists(Path.Combine(to, name))))
             return;
         Directory.CreateDirectory(to);
-        var temporary = target + ".new";
-        File.Copy(source, temporary, overwrite: true);
-        File.Move(temporary, target);
+        foreach (var name in found)
+            File.Copy(Path.Combine(from, name), Path.Combine(to, name + ".new"), overwrite: true);
+        foreach (var name in found)
+            File.Move(Path.Combine(to, name + ".new"), Path.Combine(to, name));
     }
 
     public void Save(Progress progress)

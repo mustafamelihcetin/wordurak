@@ -41,7 +41,7 @@ public sealed record AnswerCheck(
         var (word, partner) = (exercise.Answer[..cut], exercise.Answer[(cut + 1)..]);
         var check = CheckWord(book, exercise, word, parts[0]);
         if (check.Verdict != Verdict.Right)
-            return check;
+            return check.Pattern == "" ? check : check with { Pattern = check.Pattern + " + …" };
         if (parts.Length == 1)
             return new(Verdict.Also, $"“{parts[0]}” doğru. Yanına bir kelime daha gerekiyor.", []);
         if (parts[1] == Normalize(partner))

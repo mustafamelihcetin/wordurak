@@ -83,6 +83,22 @@ public sealed class ProgressStoreTests : IDisposable
         Assert.False(Directory.Exists(Path.Combine(_folder, "bos")));
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("{ yarım")]
+    public void Eski_kaydin_asli_eksik_ya_da_bozuksa_yedegi_tasinir(string? main)
+    {
+        _store.Save(WithStep(3));
+        _store.Save(WithStep(4)); // yedekte 3. adım kalır
+        File.Delete(Main);
+        if (main is not null)
+            File.WriteAllText(Main, main);
+
+        var folder = Path.Combine(_folder, "store");
+        ProgressStore.CopyOnce(_folder, folder);
+        Assert.Equal(3, new ProgressStore(folder, new TestClock()).Load().Words["discuss"].Step);
+    }
+
     [Fact]
     public void Yayimlanmis_kayit_bicimi_her_surumde_acilir()
     {

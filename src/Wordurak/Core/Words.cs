@@ -72,7 +72,7 @@ public sealed record Word(
         var isJoined = pair.Hint is null && end + 1 == pair.Before.Length;
         if (isJoined)
             end = pair.Before.Length + pair.Answer.Length;
-        return new($"{plain[..found.Index]}[{plain[found.Index..end]}]{plain[end..]}", pair.Tr,
+        return new($"{plain[..found.Index]}[{plain[found.Index..end]}]{plain[end..]}", pair.Tr, Also: pair.Also,
             Accept: isJoined ? pair.Accept?.Select(a => $"{found.Value} {a}").ToList() : null);
     }
 }
