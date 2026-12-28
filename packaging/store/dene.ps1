@@ -8,7 +8,7 @@ $failed = @()
 function Check($name, $ok, $detail = '') {
     $line = "$(if ($ok) { 'GECTI' } else { 'KALDI' }) | $name | $detail"
     $line; Add-Content "$Out/sonuc.txt" $line -Encoding utf8
-    if (-not $ok) { $script:failed += $name }
+    if (-not $ok) { $script:failed += "$name ($detail)" }
 }
 function Shot($name) {
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing

@@ -688,6 +688,22 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
+    public void Anahtarlar_ekran_okuyucuyla_degistirilince_de_kaydedilir() => Sta.Run(() =>
+    {
+        var page = Find<SettingsPage>(Window());
+        Toggle(page.AutostartSwitch);
+        Assert.Equal((true, true), (page.AutostartSwitch.IsChecked, _autostart.IsEnabled));
+        Toggle(page.AutostartSwitch);
+        Assert.Equal((false, false), (page.AutostartSwitch.IsChecked, _autostart.IsEnabled));
+        Toggle(page.UpdateSwitch);
+        Assert.False(new ProgressStore(_folder, _clock).Load().Settings.AutoUpdate);
+
+        // Click olayını doğurmayan yol: Ekran Okuyucusu böyle değiştirir.
+        static void Toggle(CheckBox box) =>
+            ((System.Windows.Automation.Provider.IToggleProvider)new System.Windows.Automation.Peers.CheckBoxAutomationPeer(box)).Toggle();
+    });
+
+    [Fact]
     public void Destek_satirlari_yalniz_gerekince_gorunur_ve_kendiliginden_bir_sey_acmaz() => Sta.Run(() =>
     {
         var page = Find<SettingsPage>(Window());

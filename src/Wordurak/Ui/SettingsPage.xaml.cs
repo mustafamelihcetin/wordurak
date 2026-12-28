@@ -29,17 +29,9 @@ internal partial class SettingsPage : UserControl
             if (!_refreshing && CornerPicker.SelectedIndex >= 0)
                 _host.MoveTo((Corner)CornerPicker.SelectedIndex);
         };
-        AutostartSwitch.Click += (_, _) =>
-        {
-            _host.Autostart.IsEnabled = AutostartSwitch.IsChecked == true;
-            Refresh();
-        };
+        OnToggle(AutostartSwitch, isOn => _host.Autostart.IsEnabled = isOn);
         UpdateRows.Visibility = _host.Updates.CanUpdate ? Visibility.Visible : Visibility.Collapsed;
-        UpdateSwitch.Click += (_, _) =>
-        {
-            _session.Settings = _session.Settings with { AutoUpdate = UpdateSwitch.IsChecked == true };
-            Refresh();
-        };
+        OnToggle(UpdateSwitch, isOn => _session.Settings = _session.Settings with { AutoUpdate = isOn });
         UpdateButton.Click += (_, _) =>
         {
             if (_host.Updates.State == UpdateState.Ready)
@@ -106,6 +98,21 @@ internal partial class SettingsPage : UserControl
         ShowUpdate(settings.AutoUpdate);
         HideButton.Content = _session.HiddenToday ? "Göster" : "Bugün gizle";
         _refreshing = false;
+    }
+
+    /// <summary>Click değil: Ekran Okuyucusu anahtarı değiştirince Click gelmez.</summary>
+    private void OnToggle(CheckBox toggle, Action<bool> save)
+    {
+        toggle.Checked += (_, _) => Save(true);
+        toggle.Unchecked += (_, _) => Save(false);
+
+        void Save(bool isOn)
+        {
+            if (_refreshing)
+                return;
+            save(isOn);
+            Refresh();
+        }
     }
 
     private void ShowUpdate(bool isAutomatic)
