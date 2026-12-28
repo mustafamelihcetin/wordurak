@@ -33,10 +33,13 @@ internal sealed class Autostart(string keyPath, string exePath, bool mayWrite)
         }
     }
 
-    /// <summary>Exe taşındıysa kayıt yeni yerini gösterir. Kayıt yoksa kullanıcı istememiştir, eklenmez.</summary>
+    /// <summary>
+    /// Exe taşındıysa kayıt yeni yerini gösterir. Kayıt yoksa kullanıcı istememiştir, eklenmez. Kayıttaki dosya
+    /// duruyorsa o başka bir kopyadır (denemek için açılan taşınabilir kopya kurulu olanın yerini almasın).
+    /// </summary>
     public void FollowExe()
     {
-        if (Read() is { } saved && saved != _command)
+        if (Read() is { } saved && saved != _command && !File.Exists(saved.Trim('"')))
             IsEnabled = true;
     }
 

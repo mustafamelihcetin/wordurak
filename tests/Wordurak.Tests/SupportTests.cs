@@ -47,6 +47,16 @@ public sealed class SupportTests : IDisposable
     }
 
     [Fact]
+    public void Duran_baska_kopyanin_baslangic_kaydi_alinmaz()
+    {
+        var other = Path.Combine(_folder, "Wordurak.exe");
+        File.WriteAllText(other, "");
+        Saved = $"\"{other}\"";
+        new Autostart(_key, Exe, mayWrite: true).FollowExe();
+        Assert.Equal($"\"{other}\"", Saved);
+    }
+
+    [Fact]
     public void Baslangic_kaydi_yoksa_eklenmez_anahtar_acilinca_eklenir_kapaninca_silinir()
     {
         var autostart = new Autostart(_key, Exe, mayWrite: true);

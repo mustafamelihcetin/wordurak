@@ -102,6 +102,27 @@ public sealed class UpdatesTests
     }
 
     [Fact]
+    public async Task Kurulamayan_surum_dort_saat_yeniden_denenmez()
+    {
+        _feed.Downloaded = _feed.New = "0.2.0";
+        var updates = new Updates(_feed, () => true, _clock, triedToInstall: true);
+        Assert.Equal((UpdateState.Failed, false), (updates.State, updates.MayInstall));
+        await After(updates, TimeSpan.FromHours(3));
+        Assert.False(updates.ShouldInstall(TimeSpan.FromHours(3)));
+        await After(updates, TimeSpan.FromHours(1));
+        Assert.True(updates.MayInstall);
+    }
+
+    [Fact]
+    public void Kapaliyken_inmis_surum_acilista_ve_cikista_kurulmaz()
+    {
+        _feed.Downloaded = "0.2.0";
+        Assert.True(Create().MayInstall);
+        _automatic = false;
+        Assert.False(Create().MayInstall);
+    }
+
+    [Fact]
     public void Onceden_inmis_surum_acilista_hazirdir()
     {
         _feed.Downloaded = "0.2.0";

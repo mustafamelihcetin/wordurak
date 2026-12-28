@@ -27,7 +27,11 @@ public enum UpdateState
 }
 
 /// <summary>Ne zaman denetleneceğine ve kurulacağına karar verir. Kullanıcıya hiçbir şey sormaz, haber çıkarmaz.</summary>
-public sealed class Updates(IUpdateFeed feed, Func<bool> isAutomatic, TimeProvider clock)
+/// <param name="triedToInstall">
+/// Program az önce güncelleme için yeniden açıldı. Sürüm hâlâ bekliyorsa kurulamamıştır; hemen yeniden
+/// denemek programı aç-kapa döngüsüne sokardı.
+/// </param>
+public sealed class Updates(IUpdateFeed feed, Func<bool> isAutomatic, TimeProvider clock, bool triedToInstall = false)
 {
     /// <summary>Bilgisayar açılırken ağla ve diskle yarışmasın.</summary>
     private static readonly TimeSpan FirstWait = TimeSpan.FromMinutes(2);
@@ -39,12 +43,14 @@ public sealed class Updates(IUpdateFeed feed, Func<bool> isAutomatic, TimeProvid
     private static readonly TimeSpan Away = TimeSpan.FromMinutes(10);
 
     private long _since = clock.GetTimestamp();
-    private TimeSpan _wait = FirstWait;
+    private TimeSpan _wait = triedToInstall && feed.Downloaded is not null ? AfterFailure : FirstWait;
 
     public event Action? Changed;
 
     public bool CanUpdate => feed.CanUpdate;
-    public UpdateState State { get; private set; } = feed.Downloaded is null ? UpdateState.NotChecked : UpdateState.Ready;
+    public UpdateState State { get; private set; } = feed.Downloaded is null ? UpdateState.NotChecked
+        : triedToInstall ? UpdateState.Failed
+        : UpdateState.Ready;
     public string? Version { get; private set; } = feed.Downloaded;
 
     public bool IsBusy => State is UpdateState.Checking or UpdateState.Downloading;
@@ -55,8 +61,11 @@ public sealed class Updates(IUpdateFeed feed, Func<bool> isAutomatic, TimeProvid
             ? Check()
             : Task.CompletedTask;
 
+    /// <summary>Program zaten açılıyor ya da kapanıyorken kurulabilir. Kapatana sormadan kurulmaz.</summary>
+    public bool MayInstall => State == UpdateState.Ready && isAutomatic();
+
     /// <summary>Kendiliğinden kurmanın zamanı mı? Ekranda kart, pencere ya da oyun olmadığını çağıran bilir.</summary>
-    public bool ShouldInstall(TimeSpan idle) => State == UpdateState.Ready && isAutomatic() && idle >= Away;
+    public bool ShouldInstall(TimeSpan idle) => MayInstall && idle >= Away;
 
     /// <summary>"Denetle" düğmesi de bunu çağırır; o zaman kendiliğinden güncelleme kapalı olsa da bakılır.</summary>
     public async Task Check()

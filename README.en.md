@@ -17,7 +17,7 @@ The name joins *word* and *durak*, Turkish for "stop". Said aloud in English, it
 - **It doesn't nag.** No notifications, streaks or points. It hides during full-screen games and films.
 - **It checks your answers.** There is no "I knew it" button to grade yourself with.
 - **It teaches from mistakes.** It shows which letter or form went wrong, then the right answer and a note on errors Turkish speakers often make.
-- **It stays on your computer.** No account, no tracking, no ads. The only network request is a daily check for a new version, and you can turn it off.
+- **It stays on your computer.** No account, no tracking, no ads. The only network request is the check for a new version, and you can turn it off.
 
 ## How a word is learned
 
@@ -36,7 +36,7 @@ There are 478 words so far, in three groups by frequency, with more on the way. 
 1. Run the file. It asks nothing and doesn't need administrator rights; it installs in a few seconds and starts.
 2. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, start Wordurak again from the Start menu and the settings window comes to the front.
 
-To try it without installing, unzip `Wordurak-win-Portable.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and run `Wordurak.exe`.
+To try it without installing, unzip `Wordurak-win-Portable.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and run `Wordurak.exe`. That copy updates itself too; to remove it, turn off "Windows ile başlat" (start with Windows) and delete the folder.
 
 The app isn't code-signed. SmartScreen may warn you the first time; choose "More info", then "Run anyway" if you downloaded it from this page. Smart App Control, if it's on, may block it completely. We don't recommend turning that protection off for Wordurak.
 
@@ -44,7 +44,9 @@ The app isn't code-signed. SmartScreen may warn you the first time; choose "More
 
 ### Updating
 
-Wordurak updates itself. Once a day it asks GitHub whether there is a new version, downloads it in the background, and installs it while you're away from the computer or the next time the app starts. It never shows a notification. Your progress is stored separately and stays as it was.
+Wordurak updates itself. When it starts and once a day it asks GitHub whether there is a new version, downloads it in the background, and installs it while you're away from the computer or the next time the app starts. It never shows a notification. Your progress is stored separately and stays as it was.
+
+Downloads are checked against the SHA-256 hash published with the release. Because the app is unsigned, you are trusting this GitHub repository.
 
 You can turn this off in settings with "Kendiliğinden güncelle" (update automatically), or check at any time with "Denetle" (check). With it off, the app only connects when you choose "Denetle".
 

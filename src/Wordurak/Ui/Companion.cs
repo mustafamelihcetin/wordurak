@@ -70,7 +70,7 @@ internal sealed class Companion : IDisposable
         _strip.Show(_session.Current);
         _tray = new Tray(OpenWindow, OpenQuestion, () => _session.HiddenToday, ToggleHidden, () =>
         {
-            if (_updates.State == UpdateState.Ready)
+            if (_updates.MayInstall)
                 _installAfterExit(false, false);
             Finish();
             Application.Current.Shutdown();

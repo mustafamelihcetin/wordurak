@@ -39,11 +39,6 @@ internal static class Program
         if (single is null)
             return;
 
-        // Önceki açılışta inmiş sürüm. Kurulamadıysa eskisiyle sürülür, ikinci kez denenmez.
-        var feed = new GithubFeed();
-        if (!args.Contains(GithubFeed.AfterUpdate) && feed.Downloaded is not null && feed.InstallAfterExit(restart: true))
-            return;
-
         // Küçük ve durağan iki pencere için ekran kartı belleği ayırtma, oyunla paylaşılmasın.
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
 
@@ -66,11 +61,20 @@ internal static class Program
         }
         var session = new Session(book, progress, store.Save, TimeProvider.System);
 
+        // Önceki açılışta inmiş sürüm şimdi kurulur; pencere daha açılmadı, kimse bölünmez.
+        var feed = new GithubFeed();
+        var updates = new Updates(feed, () => session.Settings.AutoUpdate, TimeProvider.System, args.Contains(GithubFeed.AfterUpdate));
+        if (updates.MayInstall)
+        {
+            if (feed.InstallAfterExit(restart: true))
+                return;
+            updates.InstallFailed();
+        }
+
         var autostart = new Autostart(Autostart.RunKey, Environment.ProcessPath!, mayWrite: CustomFolder is null);
         autostart.FollowExe();
 
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        var updates = new Updates(feed, () => session.Settings.AutoUpdate, TimeProvider.System);
         using var companion = new Companion(book, session, autostart, crash, updates, feed.InstallAfterExit);
         app.SessionEnding += (_, _) => companion.Finish();
         companion.Start();

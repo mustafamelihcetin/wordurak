@@ -58,7 +58,7 @@ Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günler
 1. İndirdiğin dosyayı çalıştır. Soru sormaz, yönetici izni istemez; birkaç saniyede kurulur ve açılır.
 2. Simge saatin yanındadır. Tıklayınca ayarlar açılır; "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan Başlat menüsünden Wordurak'ı yeniden aç; ayarlar öne gelir.
 
-Kurmadan denemek istersen [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasındaki `Wordurak-win-Portable.zip` dosyasını bir klasöre açıp içindeki `Wordurak.exe` dosyasını çalıştır.
+Kurmadan denemek istersen [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasındaki `Wordurak-win-Portable.zip` dosyasını bir klasöre açıp içindeki `Wordurak.exe` dosyasını çalıştır. Bu kopya da kendini günceller; kaldırmak için "Windows ile başlat"ı kapatıp klasörü silmen yeter.
 
 **Klavyeyle:** Sağ tık menüsündeki "Soruyu aç" kartı klavye odağıyla açar. Tab ile gezer, Enter ya da Boşluk ile seçersin. Esc kartı kapatır ve seni çalıştığın pencereye döndürür.
 
@@ -77,7 +77,9 @@ Dosyanın bu depodaki koddan derlendiğini [GitHub CLI](https://cli.github.com) 
 
 ### Güncelleme
 
-Wordurak kendini günceller. Günde bir kez GitHub'da yeni sürüm var mı diye bakar, varsa arka planda indirir. Sen bilgisayar başında değilken ya da program yeniden açılırken kurar; bildirim göstermez. İlerlemen ayrı klasörde olduğu için yerinde durur.
+Wordurak kendini günceller. Açılınca ve günde bir kez GitHub'da yeni sürüm var mı diye bakar, varsa arka planda indirir. Sen bilgisayar başında değilken ya da program yeniden açılırken kurar; bildirim göstermez. İlerlemen ayrı klasörde olduğu için yerinde durur.
+
+İnen dosya, sürümle birlikte yayımlanan SHA-256 özetiyle denetlenir. Program imzasız olduğu için güvence GitHub'daki bu deponun kendisidir.
 
 Ayarlar'daki "Kendiliğinden güncelle" anahtarıyla kapatabilir, "Denetle" ile istediğin an bakabilirsin.
 
