@@ -9,7 +9,7 @@ public sealed class SessionTests : IDisposable
 
     private readonly string _folder = Directory.CreateTempSubdirectory("wordurak-test-").FullName;
     private readonly TestClock _clock = new();
-    private readonly WordBook _book = WordBook.Load();
+    private readonly WordBook _book = TestBook.Create();
     private readonly Progress _progress = new() { Settings = new Settings { Level = Level.Easy } };
     private readonly ProgressStore _store;
     private Session _session;
@@ -576,6 +576,32 @@ public sealed class SessionTests : IDisposable
         var order = LevelCheck.NewWordOrder(_book.Words, Level.Medium).ToList();
         Assert.Equal([_book.Words[100], _book.Words[200], _book.Words[0], _book.Words[99]], [order[0], order[100], order[200], order[299]]);
         Assert.Equal(300, order.Distinct().Count());
+    }
+
+    [Fact]
+    public void Seviye_siniri_sabit_siklik_sirasidir_liste_buyuyunce_kaymaz()
+    {
+        Word[] words = [.. new[] { 1, 1200, 1201, 1900, 1901, 2809 }.Select(rank => TestBook.Filler($"w{rank}", rank))];
+        IEnumerable<int> Ranks(Level level) => LevelCheck.WordsOf(words, level).Select(w => w.Rank);
+        Assert.Equal([1, 1200], Ranks(Level.Easy));
+        Assert.Equal([1201, 1900], Ranks(Level.Medium));
+        Assert.Equal([1901, 2809], Ranks(Level.Hard));
+        Assert.Equal([1901, 2809, 1, 1200, 1201, 1900], LevelCheck.NewWordOrder(words, Level.Hard).Select(w => w.Rank));
+    }
+
+    [Theory]
+    [InlineData(100, 100, 3, 17)]
+    [InlineData(1, 0, 2, 3)]
+    [InlineData(0, 5, 0, 5)]
+    public void Olcum_duzeyde_az_kelime_varken_de_calisir(int easy, int medium, int hard, int expectedQuestions)
+    {
+        IEnumerable<Word> Some(int count, int rank) => Enumerable.Range(rank, count).Select(r => TestBook.Filler($"w{r}", r));
+        Word[] words = [.. Some(easy, 1), .. Some(medium, 1201), .. Some(hard, 1901)];
+        var questions = LevelCheck.Questions(words);
+        Assert.Equal(expectedQuestions, questions.Distinct().Count());
+        Assert.Equal(expectedQuestions, questions.Count);
+        Assert.Equal(Level.Hard, LevelCheck.Choose(words, questions.ToDictionary(w => w, _ => true)));
+        Assert.Equal(easy > 0 ? Level.Easy : Level.Medium, LevelCheck.Choose(words, questions.ToDictionary(w => w, _ => false)));
     }
 
     [Fact]

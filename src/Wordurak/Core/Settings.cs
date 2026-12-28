@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Wordurak.Core;
 
-/// <summary>Sıklık sırasındaki listenin üç eşit parçası. Resmî bir dil düzeyi (A2, B1) değildir.</summary>
+/// <summary>Kelimenin sıklık sırasına göre üç seviye. Resmî bir dil düzeyi (A2, B1) değildir.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<Level>))]
 public enum Level
 {

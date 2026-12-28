@@ -138,8 +138,11 @@ public static class Scheduler
     /// <summary>
     /// Saat geri alınmışsa kayıtları ona göre hazırlar. Saatin geçici mi kaldığı yoksa eskiden mi yanlış
     /// olduğu bilinemez; bu yüzden <see cref="WordProgress.Due"/> hiç değiştirilmez, yanına saatin böyle
-    /// kalması için ikinci bir vakit yazılır. O vakit beklemenin tamamını şimdiden sayar: geç getirebilir,
-    /// erken getirmez.
+    /// kalması için ikinci bir vakit yazılır. O vakit beklemenin tamamını şimdiden sayar; saat
+    /// yanlış kaldığı sürece geç getirebilir, erken getirmez.
+    /// Bilinen sınır: bilgisayar uzun süre kapalı kalıp yanlış, eski bir tarihle açılırsa kapalı geçen süre
+    /// hiçbir yerde görünmez. O sırada yanıtlanan kelimenin vakti son bilinen günden sayılır ve saat
+    /// düzelince erken gelebilir.
     /// </summary>
     /// <param name="jumped">Saat, program açıkken geçen süreye uymayacak kadar oynadı.</param>
     /// <returns>Kaydedilmesi gereken bir şey değiştiyse true.</returns>

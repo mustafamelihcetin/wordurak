@@ -10,7 +10,7 @@ public sealed class ClockChangeTests : IDisposable
 {
     private readonly string _folder = Directory.CreateTempSubdirectory("wordurak-test-").FullName;
     private readonly TestClock _clock = new();
-    private readonly WordBook _book = WordBook.Load();
+    private readonly WordBook _book = TestBook.Create();
     private readonly ProgressStore _store;
     private Progress _progress = new();
     private Session _session = null!;

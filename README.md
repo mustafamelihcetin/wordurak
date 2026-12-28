@@ -49,7 +49,7 @@ Yanlış yazarsan nerede yanıldığını gösterir ve bir kez daha denersin. Yi
 
 Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günlere yaymanın işe yaradığını gösteren araştırmalar var. Bu yedi adımın sırası ve gün sayıları ise bizim seçimimiz; programın kendisi bir öğrenme deneyiyle sınanmadı.
 
-Şimdilik 300 kelime var; sıklık sırasına göre Kolay, Orta ve İleri olarak üçe ayrılır. Bunlar resmî dil düzeyi değildir. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
+Şimdilik 398 kelime var, yenileri ekleniyor. Ne kadar sık kullanıldıklarına göre Kolay, Orta ve İleri olarak ayrılırlar. Bunlar resmî dil düzeyi değildir. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
 
 ## Kurulum
 

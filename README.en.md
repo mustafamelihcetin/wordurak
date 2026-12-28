@@ -27,7 +27,7 @@ Each word comes back seven times: twice on the first day, then after 1, 3, 7, 14
 
 Research supports recalling words by typing, seeing the correct answer after a mistake, and spacing practice over days. The order of these steps and the exact intervals are our own choices, and the app itself hasn't been tested in a learning study.
 
-There are 300 words so far, in three groups by frequency. These are not CEFR levels.
+There are 398 words so far, in three groups by frequency, with more on the way. These are not CEFR levels.
 
 ## Install
 

@@ -4,10 +4,14 @@ namespace Wordurak.Tests;
 
 public sealed class AnswerCheckTests
 {
-    private readonly WordBook _book = WordBook.Load();
+    private readonly WordBook _book = TestBook.Create();
+    private readonly WordBook _realBook = WordBook.Load();
 
     private AnswerCheck Check(string word, int step, string typed) =>
         AnswerCheck.Run(_book, new Exercise(_book.Find(word)!, step), typed);
+
+    private AnswerCheck Check(Word word, int step, string typed) =>
+        AnswerCheck.Run(_realBook, new Exercise(word, step), typed);
 
     /// <summary>Doğru harfler olduğu gibi, yanlışlar parantezde, eksikler alt çizgi.</summary>
     private static string Marks(AnswerCheck check) => string.Concat(check.Marks.Select(m => m.Kind switch
@@ -82,13 +86,13 @@ public sealed class AnswerCheckTests
     [Fact]
     public void Anlamdas_yanitlarin_hicbiri_Bu_degil_iletisi_almaz()
     {
-        foreach (var word in _book.Words)
+        foreach (var word in _realBook.Words)
         {
             foreach (var step in new[] { 3, 4, 5, 6, 7 })
             {
                 foreach (var also in new Exercise(word, step).Also)
                 {
-                    var check = Check(word.Text, step, also);
+                    var check = Check(word, step, also);
                     Assert.Equal((Verdict.Also, "Bu da olur, ama aradığım başka bir kelime."), (check.Verdict, check.Message));
                     var answer = new Exercise(word, step).Answer;
                     Assert.Equal(answer.Length, check.Pattern.Split(' ').Length);
@@ -103,7 +107,7 @@ public sealed class AnswerCheckTests
         Assert.Equal("Bu değil.", Check("apologize", 4, "sorry").Message); // He never sorry to her
         Assert.Equal(Verdict.Wrong, Check("silence", 5, "with").Verdict); // with silence
 
-        foreach (var word in _book.Words)
+        foreach (var word in _realBook.Words)
         {
             var first = word.Pair is null ? word.Examples[0].Also : null;
             var lists = new Dictionary<int, IReadOnlyList<string>?>
@@ -113,7 +117,7 @@ public sealed class AnswerCheckTests
             foreach (var other in lists.Values.SelectMany(l => l ?? []).Distinct())
             {
                 foreach (var (step, own) in lists)
-                    Assert.Equal(own?.Contains(other) == true, Check(word.Text, step, other).Verdict == Verdict.Also);
+                    Assert.Equal(own?.Contains(other) == true, Check(word, step, other).Verdict == Verdict.Also);
             }
         }
     }
@@ -130,7 +134,7 @@ public sealed class AnswerCheckTests
     public void Isaretler_her_zaman_yazilani_geri_verir()
     {
         var random = new Random(7);
-        foreach (var word in _book.Words)
+        foreach (var word in _realBook.Words)
         {
             for (var i = 0; i < 20; i++)
             {
@@ -141,7 +145,7 @@ public sealed class AnswerCheckTests
                 if (random.Next(2) == 0)
                     letters.Insert(random.Next(letters.Count + 1), 'x');
                 var typed = string.Concat(letters);
-                var check = Check(word.Text, 3, typed);
+                var check = Check(word, 3, typed);
                 if (check.Marks.Count > 0)
                 {
                     Assert.Equal(typed, string.Concat(check.Marks.Where(m => m.Kind != MarkKind.Missing).Select(m => m.Letter)));

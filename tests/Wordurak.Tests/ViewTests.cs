@@ -17,7 +17,10 @@ namespace Wordurak.Tests;
 public sealed class ViewTests : IDisposable
 {
     private static readonly string? RenderFolder = Environment.GetEnvironmentVariable("WORDURAK_RENDER_DIR");
-    private static readonly WordBook Book = WordBook.Load();
+    private static readonly WordBook Book = TestBook.Create();
+
+    /// <summary>Yalnız "her kelime" diyen testler için gerçek liste.</summary>
+    private static readonly WordBook RealBook = WordBook.Load();
     private static readonly (string Name, Palette Palette)[] Themes = [("koyu", Palette.Dark), ("acik", Palette.Light)];
 
     private readonly string _folder = Directory.CreateTempSubdirectory("wordurak-test-").FullName;
@@ -54,7 +57,7 @@ public sealed class ViewTests : IDisposable
     public void Soru_yaniti_ele_vermez_ve_ses_yanittan_sonra_gorunur() => OnUiThread(() =>
     {
         var card = new CardView(canSpeak: true);
-        foreach (var word in Book.Words)
+        foreach (var word in RealBook.Words)
         {
             for (var step = 2; step <= 7; step++)
             {
@@ -220,7 +223,7 @@ public sealed class ViewTests : IDisposable
     public void Hicbir_kelime_karttan_tasmaz() => OnUiThread(() =>
     {
         var card = new CardView(true);
-        foreach (var word in Book.Words)
+        foreach (var word in RealBook.Words)
         {
             for (var step = 1; step <= 7; step++)
             {

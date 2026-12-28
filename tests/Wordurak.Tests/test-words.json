@@ -1,0 +1,558 @@
+{
+ "variants": {
+  "behavior": [
+   "behaviour"
+  ],
+  "favor": [
+   "favour"
+  ],
+  "neighbor": [
+   "neighbour"
+  ],
+  "neighbors": [
+   "neighbours"
+  ],
+  "recognize": [
+   "recognise"
+  ],
+  "recognized": [
+   "recognised"
+  ],
+  "apologize": [
+   "apologise"
+  ],
+  "apologized": [
+   "apologised"
+  ]
+ },
+ "words": [
+  {
+   "word": "discuss",
+   "rank": 605,
+   "pos": "v",
+   "tr": "konuşmak, görüşmek",
+   "note": "\"discuss about\" denmez: discuss the plan.",
+   "examples": [
+    {
+     "en": "We need to [discuss] the plan.",
+     "tr": "Planı konuşmamız gerekiyor."
+    },
+    {
+     "en": "They [discussed] it over lunch.",
+     "tr": "Bunu öğle yemeğinde görüştüler."
+    }
+   ],
+   "confusable": [
+    "argue",
+    "negotiate"
+   ],
+   "wrong": [
+    "merak etmek",
+    "kurmak"
+   ]
+  },
+  {
+   "word": "suppose",
+   "rank": 610,
+   "pos": "v",
+   "tr": "sanmak, varsaymak",
+   "note": "\"I suppose\" emin olmadan katılmaktır: \"sanırım öyle\".",
+   "examples": [
+    {
+     "en": "I [suppose] you're right.",
+     "tr": "Sanırım haklısın.",
+     "also": [
+      "guess",
+      "assume",
+      "think"
+     ]
+    },
+    {
+     "en": "I [suppose] we can wait a bit.",
+     "tr": "Sanırım biraz bekleyebiliriz.",
+     "also": [
+      "guess",
+      "think"
+     ]
+    }
+   ],
+   "also": [
+    "assume",
+    "guess"
+   ],
+   "confusable": [
+    "assume",
+    "estimate",
+    "guess"
+   ],
+   "wrong": [
+    "gözden geçirmek",
+    "kaçırmak; özlemek"
+   ]
+  },
+  {
+   "word": "apply",
+   "rank": 611,
+   "pos": "v",
+   "tr": "başvurmak",
+   "note": "İşe başvurmak: apply for a job. Bir kuruma başvurmak: apply to a school.",
+   "examples": [
+    {
+     "en": "She [applied] for the job.",
+     "tr": "İşe başvurdu."
+    },
+    {
+     "en": "You can [apply] online.",
+     "tr": "İnternetten başvurabilirsin."
+    }
+   ],
+   "pair": {
+    "en": "She wants to apply [for] the job.",
+    "tr": "İşe başvurmak istiyor."
+   },
+   "confusable": [],
+   "wrong": [
+    "içermek",
+    "endişelenmek"
+   ]
+  },
+  {
+   "word": "pretty",
+   "rank": 637,
+   "pos": "adv",
+   "tr": "oldukça",
+   "note": "Sıfattan önce \"oldukça\" demektir: pretty good. Tek başına \"güzel, şirin\".",
+   "examples": [
+    {
+     "en": "The test was [pretty] hard.",
+     "tr": "Sınav oldukça zordu."
+    },
+    {
+     "en": "I'm [pretty] sure he left.",
+     "tr": "Gittiğinden oldukça eminim."
+    }
+   ],
+   "confusable": [],
+   "wrong": [
+    "aniden",
+    "ayrı, uzakta"
+   ]
+  },
+  {
+   "word": "affect",
+   "rank": 639,
+   "pos": "v",
+   "tr": "etkilemek",
+   "note": "affect fiildir, effect isimdir: It affects me. / It has an effect.",
+   "examples": [
+    {
+     "en": "Sleep [affects] your mood.",
+     "tr": "Uyku ruh hâlini etkiler."
+    },
+    {
+     "en": "The rain didn't [affect] our plans.",
+     "tr": "Yağmur planlarımızı etkilemedi."
+    }
+   ],
+   "pair": {
+    "en": "The noise had an [effect] on my sleep.",
+    "tr": "Gürültünün uykuma etkisi oldu.",
+    "hint": "affect"
+   },
+   "confusable": [],
+   "wrong": [
+    "fark etmek",
+    "endişelenmek"
+   ]
+  },
+  {
+   "word": "depend",
+   "rank": 731,
+   "pos": "v",
+   "tr": "bağlı olmak",
+   "note": "depend on: It depends on you. (\"depend to\" denmez)",
+   "examples": [
+    {
+     "en": "It [depends] on the weather.",
+     "tr": "Havaya bağlı."
+    },
+    {
+     "en": "Prices [depend] on the season.",
+     "tr": "Fiyatlar mevsime bağlı."
+    }
+   ],
+   "pair": {
+    "en": "It depends [on] the price.",
+    "tr": "Fiyata bağlı.",
+    "accept": [
+     "upon"
+    ]
+   },
+   "confusable": [],
+   "wrong": [
+    "başarmak, ulaşmak",
+    "yayımlamak; serbest bırakmak"
+   ]
+  },
+  {
+   "word": "recognize",
+   "rank": 733,
+   "pos": "v",
+   "tr": "tanımak",
+   "note": "Daha önce gördüğünü tanımak. Yeni tanışmak: meet.",
+   "examples": [
+    {
+     "en": "I didn't [recognize] your voice.",
+     "tr": "Sesini tanımadım."
+    },
+    {
+     "en": "She [recognized] him from the photo.",
+     "tr": "Onu fotoğraftan tanıdı."
+    }
+   ],
+   "confusable": [],
+   "wrong": [
+    "kurmak",
+    "gözden geçirmek"
+   ]
+  },
+  {
+   "word": "argue",
+   "rank": 740,
+   "pos": "v",
+   "tr": "tartışmak",
+   "note": "\"Tartışmak\" ama kavga tonunda. Sakin konuşma: discuss.",
+   "examples": [
+    {
+     "en": "They always [argue] about money.",
+     "tr": "Hep para yüzünden tartışırlar."
+    },
+    {
+     "en": "I don't want to [argue] with you.",
+     "tr": "Seninle tartışmak istemiyorum."
+    }
+   ],
+   "confusable": [
+    "discuss",
+    "negotiate"
+   ],
+   "wrong": [
+    "başarısız olmak",
+    "kurmak"
+   ]
+  },
+  {
+   "word": "supply",
+   "rank": 814,
+   "pos": "v",
+   "tr": "sağlamak",
+   "note": "supply someone with something: They supplied us with water.",
+   "examples": [
+    {
+     "en": "The farm [supplies] milk to the city.",
+     "tr": "Çiftlik şehre süt sağlıyor."
+    },
+    {
+     "en": "They [supplied] us with food.",
+     "tr": "Bize yiyecek sağladılar."
+    }
+   ],
+   "pair": {
+    "en": "They supplied us [with] water.",
+    "tr": "Bize su sağladılar."
+   },
+   "also": [
+    "provide"
+   ],
+   "confusable": [],
+   "wrong": [
+    "aramak",
+    "atmak"
+   ]
+  },
+  {
+   "word": "avoid",
+   "rank": 851,
+   "pos": "v",
+   "tr": "kaçınmak",
+   "note": "Ardından -ing gelir: avoid eating sugar. (\"avoid to eat\" denmez)",
+   "examples": [
+    {
+     "en": "Try to [avoid] sugar.",
+     "tr": "Şekerden kaçınmaya çalış."
+    },
+    {
+     "en": "He [avoided] my question.",
+     "tr": "Sorumu geçiştirdi."
+    }
+   ],
+   "pair": {
+    "en": "Avoid [eating] late at night.",
+    "tr": "Gece geç saatte yemekten kaçın.",
+    "hint": "eat"
+   },
+   "confusable": [],
+   "wrong": [
+    "önermek",
+    "davranmak"
+   ]
+  },
+  {
+   "word": "assume",
+   "rank": 870,
+   "pos": "v",
+   "tr": "varsaymak",
+   "note": "Kanıtsız doğru saymak: I assumed you knew.",
+   "examples": [
+    {
+     "en": "I [assumed] you knew.",
+     "tr": "Bildiğini varsaydım.",
+     "also": [
+      "supposed",
+      "thought"
+     ]
+    },
+    {
+     "en": "Don't [assume] anything.",
+     "tr": "Hiçbir şeyi varsayma."
+    }
+   ],
+   "also": [
+    "suppose"
+   ],
+   "confusable": [
+    "estimate",
+    "guess",
+    "suppose"
+   ],
+   "wrong": [
+    "kastetmek, değinmek",
+    "korumak"
+   ]
+  },
+  {
+   "word": "guess",
+   "rank": 901,
+   "pos": "v",
+   "tr": "tahmin etmek",
+   "note": "Yanıtta: I guess so. \"Sanırım öyle.\"",
+   "examples": [
+    {
+     "en": "[Guess] who called me!",
+     "tr": "Tahmin et beni kim aradı!"
+    },
+    {
+     "en": "I [guessed] the right answer.",
+     "tr": "Doğru yanıtı tahmin ettim."
+    }
+   ],
+   "also": [
+    "estimate"
+   ],
+   "confusable": [
+    "assume",
+    "estimate",
+    "suppose"
+   ],
+   "wrong": [
+    "tanımlamak (anlamını belirtmek)",
+    "önermek"
+   ]
+  },
+  {
+   "word": "responsibility",
+   "rank": 962,
+   "pos": "n",
+   "tr": "sorumluluk",
+   "note": "Birlikte: take responsibility for. Sıfatı responsible for.",
+   "examples": [
+    {
+     "en": "It's a big [responsibility].",
+     "tr": "Bu büyük bir sorumluluk."
+    },
+    {
+     "en": "Nobody took [responsibility] for the error.",
+     "tr": "Hatanın sorumluluğunu kimse almadı."
+    }
+   ],
+   "pair": {
+    "en": "I am responsible [for] the keys.",
+    "tr": "Anahtarlardan ben sorumluyum."
+   },
+   "confusable": [],
+   "wrong": [
+    "rica, talep",
+    "çeşitlilik"
+   ]
+  },
+  {
+   "word": "estimate",
+   "rank": 999,
+   "pos": "v",
+   "tr": "tahmin etmek (hesapla)",
+   "note": "guess'ten farkı: bir hesaba dayanır.",
+   "examples": [
+    {
+     "en": "We [estimate] the cost at $500.",
+     "tr": "Maliyeti 500 dolar olarak tahmin ediyoruz."
+    },
+    {
+     "en": "It's hard to [estimate] the time.",
+     "tr": "Süreyi kestirmek zor."
+    }
+   ],
+   "confusable": [
+    "assume",
+    "guess",
+    "suppose"
+   ],
+   "wrong": [
+    "tavsiye etmek",
+    "güvenmek"
+   ]
+  },
+  {
+   "word": "unless",
+   "rank": 1005,
+   "pos": "conj",
+   "tr": "-medikçe, -mezse",
+   "note": "Zaten olumsuzdur: unless you come. (\"unless you don't come\" ters anlam verir)",
+   "examples": [
+    {
+     "en": "I won't go [unless] you come.",
+     "tr": "Sen gelmezsen gitmem."
+    },
+    {
+     "en": "Don't call [unless] it's urgent.",
+     "tr": "Acil olmadıkça arama."
+    }
+   ],
+   "confusable": [],
+   "wrong": [
+    "tamamen",
+    "aniden"
+   ]
+  },
+  {
+   "word": "neighbor",
+   "rank": 1222,
+   "pos": "n",
+   "tr": "komşu",
+   "note": "gh okunmaz: \"neybır\". İngiliz yazımı neighbour.",
+   "examples": [
+    {
+     "en": "My [neighbor] has two dogs.",
+     "tr": "Komşumun iki köpeği var."
+    },
+    {
+     "en": "The [neighbors] complained about the noise.",
+     "tr": "Komşular gürültüden şikâyet etti."
+    }
+   ],
+   "confusable": [],
+   "wrong": [
+    "(bir davranışın) sonucu",
+    "izleyici, dinleyici"
+   ]
+  },
+  {
+   "word": "appreciate",
+   "rank": 1274,
+   "pos": "v",
+   "tr": "değerini bilmek, minnettar olmak",
+   "note": "I'd appreciate it if...: çok kibar bir ricadır.",
+   "examples": [
+    {
+     "en": "I really [appreciate] your help.",
+     "tr": "Yardımın için gerçekten minnettarım."
+    },
+    {
+     "en": "She doesn't [appreciate] good food.",
+     "tr": "İyi yemeğin değerini bilmiyor."
+    }
+   ],
+   "confusable": [],
+   "wrong": [
+    "saklamak, saklanmak",
+    "toplamak, toplanmak"
+   ]
+  },
+  {
+   "word": "silence",
+   "rank": 1967,
+   "pos": "n",
+   "tr": "sessizlik",
+   "note": "Sıfatı silent. in silence: sessizce.",
+   "examples": [
+    {
+     "en": "They sat in [silence].",
+     "tr": "Sessizlik içinde oturdular."
+    },
+    {
+     "en": "A loud noise broke the [silence].",
+     "tr": "Yüksek bir ses sessizliği bozdu."
+    }
+   ],
+   "pair": {
+    "en": "They ate [in] silence.",
+    "tr": "Sessizce yemek yediler."
+   },
+   "confusable": [],
+   "wrong": [
+    "yaralanma",
+    "ün, itibar"
+   ]
+  },
+  {
+   "word": "negotiate",
+   "rank": 2002,
+   "pos": "v",
+   "tr": "müzakere etmek, pazarlık etmek",
+   "note": "negotiate with someone over something.",
+   "examples": [
+    {
+     "en": "We [negotiated] a better price.",
+     "tr": "Pazarlıkla daha iyi bir fiyat aldık."
+    },
+    {
+     "en": "They refused to [negotiate].",
+     "tr": "Müzakere etmeyi reddettiler."
+    }
+   ],
+   "confusable": [
+    "argue",
+    "discuss"
+   ],
+   "wrong": [
+    "nefes almak",
+    "borçlu olmak"
+   ]
+  },
+  {
+   "word": "apologize",
+   "rank": 2301,
+   "pos": "v",
+   "tr": "özür dilemek",
+   "note": "apologize to someone for something.",
+   "examples": [
+    {
+     "en": "I [apologize] for the mistake.",
+     "tr": "Hata için özür dilerim."
+    },
+    {
+     "en": "He never [apologized] to her.",
+     "tr": "Ondan hiç özür dilemedi."
+    }
+   ],
+   "pair": {
+    "en": "He apologized [for] being late.",
+    "tr": "Geç kaldığı için özür diledi."
+   },
+   "confusable": [],
+   "wrong": [
+    "tereddüt etmek",
+    "üstesinden gelmek"
+   ]
+  }
+ ]
+}

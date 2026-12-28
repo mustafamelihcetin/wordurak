@@ -1,26 +1,26 @@
 namespace Wordurak.Core;
 
-/// <summary>Listenin eşit üçte birleri olan üç seviye ve hangisinin uygun olduğunu bulan 20 soruluk ölçüm.</summary>
+/// <summary>Sıklık sırasına göre üç seviye ve hangisinin uygun olduğunu bulan 20 soruluk ölçüm.</summary>
 public static class LevelCheck
 {
     private const double EnoughRight = 0.7;
 
     public static IReadOnlyList<Word> WordsOf(IReadOnlyList<Word> words, Level level) =>
-        [.. words.Take(Start(words, level + 1)).Skip(Start(words, level))];
+        [.. words.Where(w => LevelOf(w) == level)];
 
     /// <summary>Seçili seviyeden başlayıp zorlaşır; liste bitince atlanan kolay kelimeler gelir.</summary>
     public static IEnumerable<Word> NewWordOrder(IReadOnlyList<Word> words, Level level) =>
-        words.Skip(Start(words, level)).Concat(words.Take(Start(words, level)));
+        words.Where(w => LevelOf(w) >= level).Concat(words.Where(w => LevelOf(w) < level));
 
     /// <summary>Seviyenin havasını veren, elle seçilmiş üç kelime.</summary>
     public static string Examples(Level level) => level switch
     {
         Level.Easy => "avoid · notice · trust",
-        Level.Medium => "ensure · afford · convince",
-        _ => "acknowledge · hesitate · pursue",
+        Level.Medium => "afford · convince · pursue",
+        _ => "hesitate · apologize · pretend",
     };
 
-    /// <summary>Kolaydan zora 7, 7 ve 6 soru.</summary>
+    /// <summary>Kolaydan zora 7, 7 ve 6 soru; seviyede o kadar kelime yoksa olanların hepsi.</summary>
     public static IReadOnlyList<Word> Questions(IReadOnlyList<Word> words) =>
     [
         .. Spread(WordsOf(words, Level.Easy), 7),
@@ -40,8 +40,15 @@ public static class LevelCheck
         return Level.Hard;
     }
 
-    private static int Start(IReadOnlyList<Word> words, Level level) => (int)level * words.Count / 3;
+    /// <summary>Sınırlar sabittir: listenin payına göre olsaydı her kelime eklenişinde kelimeler seviye değiştirirdi.</summary>
+    private static Level LevelOf(Word word) => word.Rank switch
+    {
+        <= 1200 => Level.Easy,
+        <= 1900 => Level.Medium,
+        _ => Level.Hard,
+    };
 
-    private static IEnumerable<Word> Spread(IReadOnlyList<Word> words, int count) =>
-        Enumerable.Range(0, count).Select(i => words[i * (words.Count - 1) / (count - 1)]);
+    private static IEnumerable<Word> Spread(IReadOnlyList<Word> words, int count) => words.Count <= count
+        ? words
+        : Enumerable.Range(0, count).Select(i => words[i * (words.Count - 1) / (count - 1)]);
 }
