@@ -45,11 +45,13 @@ Yanıtladıktan sonra "Yeter" dersen ya da imleci çekersen kart kapanır. "Deva
 
 Anlamı tutan başka bir kelime yazarsan (suppose yerine guess) hakkın yanmaz; aradığı kelimenin kaç harfli olduğunu söyler, yeniden denersin.
 
+Aradığından başka harfle başlayan bir yanıtta da hakkın bir kez yanmaz. Kelime doğru, biçimi yanlışsa (discussed yerine discuss) nedenini söyler.
+
 Yanlış yazarsan nerede yanıldığını gösterir ve bir kez daha denersin. Yine olmazsa doğrusunu cümlesi ve kısa bir notla görürsün; kelime ertesi gün yeniden gelir. İlk adımdaki tahmin yalnız tanıtımdır; ondan sonra hiçbir kelime yanlış yanıtla ilerlemez.
 
 Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günlere yaymanın işe yaradığını gösteren araştırmalar var. Bu yedi adımın sırası ve gün sayıları ise bizim seçimimiz; programın kendisi bir öğrenme deneyiyle sınanmadı.
 
-Şimdilik 478 kelime var, yenileri ekleniyor. Ne kadar sık kullanıldıklarına göre Kolay, Orta ve İleri olarak ayrılırlar. Bunlar resmî dil düzeyi değildir. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
+Şimdilik 478 kelime var, yenileri ekleniyor. Güçlüklerine göre Kolay, Orta ve İleri olarak ayrılırlar; bunlar resmî dil düzeyi değildir. Program temel İngilizcesi olanlar içindir, sıfırdan başlatmaz. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
 
 ## Kurulum
 

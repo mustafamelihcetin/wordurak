@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <UseWPF>true</UseWPF>
     <!-- Yalnız tepsi simgesi için: NotifyIcon, Explorer yeniden başlayınca simgeyi kendisi geri koyar. -->
     <UseWindowsForms>true</UseWindowsForms>
@@ -25,8 +25,23 @@
     <UpdateSource Condition="'$(UpdateSource)' == ''">https://github.com/mustafamelihcetin/wordurak</UpdateSource>
   </PropertyGroup>
 
+  <!--
+    Microsoft Store derlemesi: -p:Store=true. Güncellemeyi Store yaptığı için Velopack bu derlemeye hiç girmez.
+    Windows sürümlü hedef yalnız burada, StartupTask için; öteki derlemeyi 24 MB büyütmesin.
+  -->
+  <PropertyGroup Condition="'$(Store)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);STORE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Store)' == 'true'">
+    <Compile Remove="Win32/GithubFeed.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Store)' != 'true'">
+    <Compile Remove="Win32/StoreApp.cs" />
+  </ItemGroup>
+
   <ItemGroup>
-    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Velopack" Version="1.2.161" Condition="'$(Store)' != 'true'" />
     <AssemblyMetadata Include="UpdateSource" Value="$(UpdateSource)" />
   </ItemGroup>
 

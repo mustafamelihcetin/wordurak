@@ -56,6 +56,11 @@ internal partial class SettingsPage : UserControl
         AboutButton.Click += (_, _) => About.Visibility = About.Visibility == Visibility.Visible
             ? Visibility.Collapsed
             : Visibility.Visible;
+#if STORE
+        // Store kopyası ağa bağlanmaz ve kullanıcıyı başka bir kuruluma götürmez.
+        ReleasesButton.Visibility = Visibility.Collapsed;
+        AboutText.Text = AboutText.Text.Replace("İnternete yalnız yeni sürüm için bağlanır.", "İnternete bağlanmaz.");
+#endif
         ReleasesButton.Click += (_, _) => _host.Open(Links.Releases);
         IssuesButton.Click += (_, _) => _host.Open(Links.Issues);
         VoiceButton.Visibility = _host.HasVoice ? Visibility.Collapsed : Visibility.Visible;

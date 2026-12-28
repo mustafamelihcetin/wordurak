@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "variants": {
   "organize": [
    "organise"
@@ -77,6 +77,7 @@
    "also": [
     "especially"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "biraz, hafifçe",
@@ -110,6 +111,7 @@
     "en": "I need to prepare [for] the meeting.",
     "tr": "Toplantıya hazırlanmam gerek."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sanmak, varsaymak",
@@ -125,13 +127,20 @@
    "examples": [
     {
      "en": "We need to [discuss] the plan.",
-     "tr": "Planı konuşmamız gerekiyor."
+     "tr": "Planı konuşmamız gerekiyor.",
+     "also": [
+      "debate"
+     ]
     },
     {
      "en": "They [discussed] it over lunch.",
-     "tr": "Bunu öğle yemeğinde görüştüler."
+     "tr": "Bunu öğle yemeğinde görüştüler.",
+     "also": [
+      "debated"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "argue",
     "negotiate"
@@ -172,6 +181,7 @@
     "reply",
     "answer"
    ],
+   "level": "Easy",
    "confusable": [
     "reaction"
    ],
@@ -209,6 +219,7 @@
     "assume",
     "guess"
    ],
+   "level": "Easy",
    "confusable": [
     "assume",
     "estimate",
@@ -239,6 +250,7 @@
     "en": "She wants to apply [for] the job.",
     "tr": "İşe başvurmak istiyor."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "etkilemek",
@@ -261,13 +273,17 @@
     },
     {
      "en": "He [managed] to escape.",
-     "tr": "Kaçmayı başardı."
+     "tr": "Kaçmayı başardı.",
+     "also": [
+      "tried"
+     ]
     }
    ],
    "pair": {
     "en": "I managed [to] finish on time.",
     "tr": "Zamanında bitirmeyi başardım."
    },
+   "level": "Easy",
    "confusable": [
     "achieve",
     "cope",
@@ -290,7 +306,9 @@
      "tr": "Haber herkesi şaşırttı.",
      "also": [
       "shocked",
-      "amazed"
+      "amazed",
+      "startled",
+      "astonished"
      ]
     },
     {
@@ -306,7 +324,16 @@
     "tr": "Fiyata şaşırdım.",
     "hint": "surprise"
    },
-   "confusable": [],
+   "also": [
+    "shock",
+    "amaze",
+    "astonish",
+    "startle"
+   ],
+   "level": "Easy",
+   "confusable": [
+    "amaze"
+   ],
    "wrong": [
     "başvurmak",
     "konuşmak, görüşmek"
@@ -321,13 +348,17 @@
    "examples": [
     {
      "en": "The phone has a new [feature].",
-     "tr": "Telefonun yeni bir özelliği var."
+     "tr": "Telefonun yeni bir özelliği var.",
+     "also": [
+      "function"
+     ]
     },
     {
      "en": "This is the car's best [feature].",
      "tr": "Bu, arabanın en iyi özelliği."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "property"
    ],
@@ -345,13 +376,28 @@
    "examples": [
     {
      "en": "The test was [pretty] hard.",
-     "tr": "Sınav oldukça zordu."
+     "tr": "Sınav oldukça zordu.",
+     "also": [
+      "quite",
+      "really",
+      "very"
+     ]
     },
     {
      "en": "I'm [pretty] sure he left.",
-     "tr": "Gittiğinden oldukça eminim."
+     "tr": "Gittiğinden oldukça eminim.",
+     "also": [
+      "quite",
+      "fairly"
+     ]
     }
    ],
+   "also": [
+    "quite",
+    "fairly",
+    "rather"
+   ],
+   "level": "Easy",
    "confusable": [
     "completely",
     "extremely",
@@ -384,6 +430,7 @@
     "tr": "Gürültünün uykuma etkisi oldu.",
     "hint": "affect"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "endişelenmek",
@@ -406,6 +453,7 @@
      "tr": "Son yıllarda fiyatlar yükseldi."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "currently",
     "final",
@@ -434,6 +482,7 @@
      "tr": "İngilizce burada resmî bir dildir."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "uygun",
@@ -456,6 +505,7 @@
      "tr": "Eski arkadaşlarımı özlüyorum."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "merak etmek",
@@ -482,6 +532,7 @@
     "en": "Don't forget [to] lock the door.",
     "tr": "Kapıyı kilitlemeyi unutma."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sanmak, varsaymak",
@@ -511,6 +562,11 @@
      "over"
     ]
    },
+   "also": [
+    "fret"
+   ],
+   "level": "Easy",
+   "first": 2,
    "confusable": [
     "anxious",
     "complain",
@@ -542,6 +598,7 @@
     "en": "[In] my opinion, it's too expensive.",
     "tr": "Bence çok pahalı."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "nüfus",
@@ -563,10 +620,12 @@
      "en": "The dove [represents] peace.",
      "tr": "Güvercin barışı temsil eder.",
      "also": [
-      "symbolizes"
+      "symbolizes",
+      "means"
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "başvurmak",
@@ -589,6 +648,7 @@
      "tr": "Kutuda eski mektuplar vardı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "fark etmek",
@@ -611,6 +671,8 @@
      "tr": "Yeni saç kesimimi kimse fark etmedi."
     }
    ],
+   "level": "Easy",
+   "first": 0,
    "confusable": [
     "explore",
     "observe",
@@ -641,6 +703,7 @@
     "en": "I wonder where he [is].",
     "tr": "Nerede olduğunu merak ediyorum."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "başarısız olmak",
@@ -675,6 +738,7 @@
     "needed",
     "required"
    ],
+   "level": "Easy",
    "confusable": [
     "appropriate",
     "crucial",
@@ -715,6 +779,7 @@
     "impact",
     "effect"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "görüş, fikir",
@@ -734,14 +799,20 @@
     },
     {
      "en": "I have great [respect] for nurses.",
-     "tr": "Hemşirelere büyük saygım var."
+     "tr": "Hemşirelere büyük saygım var.",
+     "also": [
+      "regard"
+     ]
     }
    ],
    "pair": {
     "en": "He has no respect [for] the rules.",
     "tr": "Kurallara saygısı yok."
    },
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "admire"
+   ],
    "wrong": [
     "seçim (oy verilen)",
     "eksiklik"
@@ -756,13 +827,27 @@
    "examples": [
     {
      "en": "We tried [various] methods.",
-     "tr": "Çeşitli yöntemler denedik."
+     "tr": "Çeşitli yöntemler denedik.",
+     "also": [
+      "varied",
+      "different",
+      "several"
+     ]
     },
     {
      "en": "People left for [various] reasons.",
-     "tr": "İnsanlar çeşitli nedenlerle ayrıldı."
+     "tr": "İnsanlar çeşitli nedenlerle ayrıldı.",
+     "also": [
+      "different",
+      "many"
+     ]
     }
    ],
+   "also": [
+    "varied",
+    "diverse"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "resmî",
@@ -792,6 +877,7 @@
    "also": [
     "capture"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "belirlemek",
@@ -814,6 +900,7 @@
      "tr": "İyi bilgisayar becerilerin olmalı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "çevre, ortam",
@@ -836,6 +923,7 @@
      "tr": "İkinci denemesinde geçti."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "intention",
     "purpose"
@@ -868,7 +956,10 @@
     "en": "I sleep seven hours [on] average.",
     "tr": "Ortalama yedi saat uyuyorum."
    },
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "ordinary"
+   ],
    "wrong": [
     "bağımsız",
     "önceki"
@@ -883,13 +974,25 @@
    "examples": [
     {
      "en": "They [established] the company in 1990.",
-     "tr": "Şirketi 1990'da kurdular."
+     "tr": "Şirketi 1990'da kurdular.",
+     "also": [
+      "founded",
+      "started"
+     ]
     },
     {
      "en": "The school was [established] by a teacher.",
-     "tr": "Okul bir öğretmen tarafından kuruldu."
+     "tr": "Okul bir öğretmen tarafından kuruldu.",
+     "also": [
+      "founded",
+      "opened"
+     ]
     }
    ],
+   "also": [
+    "found"
+   ],
+   "level": "Medium",
    "confusable": [
     "appoint",
     "install",
@@ -916,6 +1019,7 @@
      "tr": "Gerçekten çok teşekkür ederim."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "apparently",
     "basically",
@@ -950,6 +1054,7 @@
    "also": [
     "last"
    ],
+   "level": "Easy",
    "confusable": [
     "recent"
    ],
@@ -974,6 +1079,7 @@
      "tr": "Kanepe arabaya sığmaz."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "appropriate",
     "reasonable",
@@ -1000,6 +1106,7 @@
      "tr": "İyi davranış ödüllendirildi."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "saygı",
@@ -1015,13 +1122,23 @@
    "examples": [
     {
      "en": "Price [determines] what people buy.",
-     "tr": "İnsanların ne alacağını fiyat belirler."
+     "tr": "İnsanların ne alacağını fiyat belirler.",
+     "also": [
+      "decides"
+     ]
     },
     {
      "en": "We couldn't [determine] the cause.",
-     "tr": "Nedeni belirleyemedik."
+     "tr": "Nedeni belirleyemedik.",
+     "also": [
+      "find"
+     ]
     }
    ],
+   "also": [
+    "decide"
+   ],
+   "level": "Easy",
    "confusable": [
     "define",
     "identify",
@@ -1048,6 +1165,7 @@
      "tr": "Adanın nüfusu az."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "girişim, deneme",
@@ -1067,9 +1185,13 @@
     },
     {
      "en": "He [failed] his driving test.",
-     "tr": "Ehliyet sınavında başarısız oldu."
+     "tr": "Ehliyet sınavında başarısız oldu.",
+     "also": [
+      "flunked"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kurmak",
@@ -1089,9 +1211,16 @@
     },
     {
      "en": "I like a quiet work [environment].",
-     "tr": "Sessiz bir çalışma ortamını severim."
+     "tr": "Sessiz bir çalışma ortamını severim.",
+     "also": [
+      "atmosphere"
+     ]
     }
    ],
+   "also": [
+    "surroundings"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "girişim, deneme",
@@ -1107,13 +1236,23 @@
    "examples": [
     {
      "en": "The accident [occurred] at night.",
-     "tr": "Kaza gece meydana geldi."
+     "tr": "Kaza gece meydana geldi.",
+     "also": [
+      "happened"
+     ]
     },
     {
      "en": "This problem rarely [occurs].",
-     "tr": "Bu sorun nadiren meydana gelir."
+     "tr": "Bu sorun nadiren meydana gelir.",
+     "also": [
+      "happens"
+     ]
     }
    ],
+   "also": [
+    "happen"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "başarısız olmak",
@@ -1151,6 +1290,7 @@
     "considerable",
     "substantial"
    ],
+   "level": "Medium",
    "confusable": [
     "crucial",
     "essential",
@@ -1181,6 +1321,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "yasal, hukuki",
@@ -1206,6 +1347,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "obviously"
    ],
@@ -1223,7 +1365,10 @@
    "examples": [
     {
      "en": "The problem is a [lack] of time.",
-     "tr": "Sorun zaman eksikliği."
+     "tr": "Sorun zaman eksikliği.",
+     "also": [
+      "shortage"
+     ]
     },
     {
      "en": "He failed because of a [lack] of experience.",
@@ -1234,6 +1379,10 @@
     "en": "There is a lack [of] parking here.",
     "tr": "Burada park yeri az."
    },
+   "also": [
+    "shortage"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "etki (uzun süreli)",
@@ -1264,6 +1413,11 @@
      ]
     }
    ],
+   "also": [
+    "revise",
+    "check"
+   ],
+   "level": "Easy",
    "confusable": [
     "consideration",
     "evaluate",
@@ -1299,7 +1453,10 @@
      "upon"
     ]
    },
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "rely"
+   ],
    "wrong": [
     "başarmak, ulaşmak",
     "yakalamak"
@@ -1321,6 +1478,7 @@
      "tr": "Onu fotoğraftan tanıdı."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "define",
     "determine",
@@ -1348,7 +1506,8 @@
      "tr": "Bu toplantının amacı ne?",
      "also": [
       "aim",
-      "goal"
+      "goal",
+      "point"
      ]
     },
     {
@@ -1366,8 +1525,10 @@
    },
    "also": [
     "aim",
-    "goal"
+    "goal",
+    "point"
    ],
+   "level": "Easy",
    "confusable": [
     "attempt",
     "goal",
@@ -1395,12 +1556,16 @@
     },
     {
      "en": "He [gained] five kilos last winter.",
-     "tr": "Geçen kış beş kilo aldı."
+     "tr": "Geçen kış beş kilo aldı.",
+     "also": [
+      "put on"
+     ]
     }
    ],
    "also": [
     "get"
    ],
+   "level": "Medium",
    "confusable": [
     "achieve",
     "acquire",
@@ -1418,17 +1583,24 @@
    "rank": 740,
    "pos": "v",
    "tr": "tartışmak",
-   "note": "“Tartışmak” ama kavga tonunda. Sakin konuşma: discuss.",
+   "note": "Çoğu kez sinirli tartışma; sakini discuss. argue that: ileri sürmek.",
    "examples": [
     {
      "en": "They always [argue] about money.",
-     "tr": "Hep para yüzünden tartışırlar."
+     "tr": "Hep para yüzünden tartışırlar.",
+     "also": [
+      "fight"
+     ]
     },
     {
      "en": "I don't want to [argue] with you.",
-     "tr": "Seninle tartışmak istemiyorum."
+     "tr": "Seninle tartışmak istemiyorum.",
+     "also": [
+      "fight"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "deny",
     "disagree",
@@ -1468,6 +1640,7 @@
     "accomplish",
     "attain"
    ],
+   "level": "Easy",
    "confusable": [
     "acquire",
     "earn",
@@ -1500,6 +1673,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kayıp, zarar",
@@ -1529,6 +1703,7 @@
    "also": [
     "demonstrate"
    ],
+   "level": "Easy",
    "confusable": [
     "demonstrate"
    ],
@@ -1553,6 +1728,7 @@
      "tr": "Bir sonraki seçim mayısta."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bağ, bağlantı",
@@ -1584,6 +1760,7 @@
    "also": [
     "almost"
    ],
+   "level": "Easy",
    "confusable": [
     "completely",
     "extremely",
@@ -1611,6 +1788,7 @@
      "tr": "Açıklaması çok kısaydı."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "agreement",
     "conclusion",
@@ -1645,6 +1823,10 @@
     "en": "I see no link [between] the two events.",
     "tr": "İki olay arasında bir bağ görmüyorum."
    },
+   "also": [
+    "connection"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "eksiklik",
@@ -1672,6 +1854,7 @@
     "tr": "Yorgun olmasına rağmen devam etti.",
     "hint": "be"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "hariç, dışında",
@@ -1698,6 +1881,7 @@
     "en": "Let me introduce you [to] my sister.",
     "tr": "Seni kız kardeşimle tanıştırayım."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "davranmak",
@@ -1713,13 +1897,23 @@
    "examples": [
     {
      "en": "Being tall is an [advantage] in basketball.",
-     "tr": "Uzun olmak basketbolda avantajdır."
+     "tr": "Uzun olmak basketbolda avantajdır.",
+     "also": [
+      "asset"
+     ]
     },
     {
      "en": "Living here has many [advantages].",
-     "tr": "Burada yaşamanın birçok avantajı var."
+     "tr": "Burada yaşamanın birçok avantajı var.",
+     "also": [
+      "benefits"
+     ]
     }
    ],
+   "also": [
+    "benefit"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "grev",
@@ -1749,6 +1943,7 @@
    "also": [
     "walkout"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "potansiyel, gizil güç",
@@ -1764,16 +1959,26 @@
    "examples": [
     {
      "en": "They are [seeking] a new manager.",
-     "tr": "Yeni bir müdür arıyorlar."
+     "tr": "Yeni bir müdür arıyorlar.",
+     "also": [
+      "looking for",
+      "searching for"
+     ]
     },
     {
      "en": "You should [seek] professional help.",
      "tr": "Bir uzmandan yardım almalısın.",
      "also": [
-      "get"
+      "get",
+      "look for"
      ]
     }
    ],
+   "also": [
+    "search",
+    "look for"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "sağlamak",
@@ -1789,7 +1994,10 @@
    "examples": [
     {
      "en": "He has the [ability] to stay calm.",
-     "tr": "Sakin kalma yeteneği var."
+     "tr": "Sakin kalma yeteneği var.",
+     "also": [
+      "capacity"
+     ]
     },
     {
      "en": "She lost the [ability] to walk.",
@@ -1800,6 +2008,7 @@
     "en": "She has the ability [to] learn fast.",
     "tr": "Hızlı öğrenme yeteneği var."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "amaç",
@@ -1815,13 +2024,25 @@
    "examples": [
     {
      "en": "We finally reached an [agreement].",
-     "tr": "Sonunda bir anlaşmaya vardık."
+     "tr": "Sonunda bir anlaşmaya vardık.",
+     "also": [
+      "accord"
+     ]
     },
     {
      "en": "Both sides signed the [agreement].",
-     "tr": "İki taraf da anlaşmayı imzaladı."
+     "tr": "İki taraf da anlaşmayı imzaladı.",
+     "also": [
+      "deal",
+      "contract"
+     ]
     }
    ],
+   "also": [
+    "accord",
+    "deal"
+   ],
+   "level": "Easy",
    "confusable": [
     "compromise",
     "conclusion",
@@ -1847,9 +2068,13 @@
     },
     {
      "en": "The police [released] him yesterday.",
-     "tr": "Polis onu dün serbest bıraktı."
+     "tr": "Polis onu dün serbest bıraktı.",
+     "also": [
+      "freed"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "import",
     "launch",
@@ -1883,6 +2108,7 @@
      "for"
     ]
    },
+   "level": "Easy",
    "confusable": [
     "agreement",
     "conclusion",
@@ -1909,6 +2135,7 @@
      "tr": "Bana çocuk gibi davranma."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "behave"
    ],
@@ -1926,13 +2153,22 @@
    "examples": [
     {
      "en": "Can you [identify] this bird?",
-     "tr": "Bu kuşun ne olduğunu söyleyebilir misin?"
+     "tr": "Bu kuşun ne olduğunu söyleyebilir misin?",
+     "also": [
+      "recognize",
+      "name"
+     ]
     },
     {
      "en": "We [identified] the problem quickly.",
-     "tr": "Sorunu çabucak saptadık."
+     "tr": "Sorunu çabucak saptadık.",
+     "also": [
+      "found",
+      "spotted"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "define",
     "determine",
@@ -1959,6 +2195,7 @@
      "tr": "Şirket büyük bir zarar açıkladı."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "damage",
     "destroy",
@@ -1979,11 +2216,19 @@
    "examples": [
     {
      "en": "The farm [supplies] milk to the city.",
-     "tr": "Çiftlik şehre süt sağlıyor."
+     "tr": "Çiftlik şehre süt sağlıyor.",
+     "also": [
+      "provides",
+      "delivers",
+      "sells"
+     ]
     },
     {
      "en": "They [supplied] us with food.",
-     "tr": "Bize yiyecek sağladılar."
+     "tr": "Bize yiyecek sağladılar.",
+     "also": [
+      "provided"
+     ]
     }
    ],
    "pair": {
@@ -1993,6 +2238,7 @@
    "also": [
     "provide"
    ],
+   "level": "Easy",
    "confusable": [
     "ensure",
     "import",
@@ -2025,6 +2271,7 @@
     "tr": "Bu film görmeye değer.",
     "hint": "see"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "derin",
@@ -2050,13 +2297,15 @@
      "tr": "Araştırmalar açık bir bağ gösteriyor.",
      "also": [
       "show",
-      "suggest"
+      "suggest",
+      "imply"
      ]
     }
    ],
    "also": [
     "show"
    ],
+   "level": "Easy",
    "confusable": [
     "demonstrate",
     "display",
@@ -2077,13 +2326,20 @@
    "examples": [
     {
      "en": "I can't [attend] the meeting.",
-     "tr": "Toplantıya katılamam."
+     "tr": "Toplantıya katılamam.",
+     "also": [
+      "join"
+     ]
     },
     {
      "en": "Hundreds of people [attended] the wedding.",
      "tr": "Düğüne yüzlerce kişi katıldı."
     }
    ],
+   "also": [
+    "join"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sağlamak",
@@ -2118,6 +2374,7 @@
    "also": [
     "arrange"
    ],
+   "level": "Easy",
    "confusable": [
     "arrange"
    ],
@@ -2135,13 +2392,18 @@
    "examples": [
     {
      "en": "The village is [beyond] the hills.",
-     "tr": "Köy tepelerin ötesinde."
+     "tr": "Köy tepelerin ötesinde.",
+     "also": [
+      "behind",
+      "past"
+     ]
     },
     {
      "en": "This is [beyond] my control.",
      "tr": "Bu benim kontrolümün dışında."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "boyunca",
@@ -2168,7 +2430,10 @@
     "en": "She promised [to] call me.",
     "tr": "Beni arayacağına söz verdi."
    },
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "potential"
+   ],
    "wrong": [
     "itmek",
     "atmak"
@@ -2183,14 +2448,20 @@
    "examples": [
     {
      "en": "She has great [potential].",
-     "tr": "Büyük bir potansiyeli var."
+     "tr": "Büyük bir potansiyeli var.",
+     "also": [
+      "promise"
+     ]
     },
     {
      "en": "He never reached his full [potential].",
      "tr": "Potansiyelinin tamamına hiç ulaşamadı."
     }
    ],
-   "confusable": [],
+   "level": "Medium",
+   "confusable": [
+    "promise"
+   ],
    "wrong": [
     "hedef; gol",
     "görev, iş"
@@ -2212,7 +2483,10 @@
     },
     {
      "en": "He is in big [trouble].",
-     "tr": "Başı büyük dertte."
+     "tr": "Başı büyük dertte.",
+     "also": [
+      "danger"
+     ]
     }
    ],
    "pair": {
@@ -2220,6 +2494,10 @@
     "tr": "Uyumakta zorlanıyorum.",
     "hint": "sleep"
    },
+   "also": [
+    "problem"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "örnek, durum",
@@ -2239,13 +2517,17 @@
     },
     {
      "en": "Many people [suffered] during the war.",
-     "tr": "Savaş sırasında birçok insan acı çekti."
+     "tr": "Savaş sırasında birçok insan acı çekti.",
+     "also": [
+      "struggled"
+     ]
     }
    ],
    "pair": {
     "en": "He suffers [from] headaches.",
     "tr": "Baş ağrısı çekiyor."
    },
+   "level": "Easy",
    "confusable": [
     "complain",
     "struggle",
@@ -2278,6 +2560,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "örnek, durum",
@@ -2300,6 +2583,7 @@
      "tr": "Derin bir uykuya daldı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kocaman",
@@ -2315,13 +2599,26 @@
    "examples": [
     {
      "en": "Everyone came [except] Ali.",
-     "tr": "Ali dışında herkes geldi."
+     "tr": "Ali dışında herkes geldi.",
+     "also": [
+      "excluding",
+      "but"
+     ]
     },
     {
      "en": "We're open every day [except] Sunday.",
-     "tr": "Pazar hariç her gün açığız."
+     "tr": "Pazar hariç her gün açığız.",
+     "also": [
+      "excluding",
+      "but"
+     ]
     }
    ],
+   "also": [
+    "excluding",
+    "but"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "ötesinde",
@@ -2348,6 +2645,7 @@
     "en": "I tend [to] forget names.",
     "tr": "İsimleri unutma eğilimindeyim."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varsaymak",
@@ -2374,6 +2672,7 @@
     "en": "Fill the glass [with] milk.",
     "tr": "Bardağı sütle doldur."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kimliğini belirlemek, saptamak",
@@ -2402,6 +2701,7 @@
    "also": [
     "surgery"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "seçenek",
@@ -2429,10 +2729,13 @@
     "tr": "Gece geç saatte yemekten kaçın.",
     "hint": "eat"
    },
+   "level": "Easy",
+   "first": 1,
    "confusable": [
     "abandon",
     "disappear",
-    "escape"
+    "escape",
+    "prevent"
    ],
    "wrong": [
     "itmek",
@@ -2464,6 +2767,7 @@
    "also": [
     "toss"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "eğiliminde olmak",
@@ -2490,10 +2794,12 @@
      "also": [
       "work",
       "duties",
-      "jobs"
+      "jobs",
+      "assignments"
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "strateji",
@@ -2511,7 +2817,10 @@
      "en": "My [goal] is to run ten miles.",
      "tr": "Hedefim on mil koşmak.",
      "also": [
-      "aim"
+      "aim",
+      "objective",
+      "target",
+      "dream"
      ]
     },
     {
@@ -2520,8 +2829,11 @@
     }
    ],
    "also": [
-    "aim"
+    "aim",
+    "target",
+    "objective"
    ],
+   "level": "Easy",
    "confusable": [
     "objective",
     "purpose"
@@ -2547,12 +2859,16 @@
     },
     {
      "en": "Walking is not an [option].",
-     "tr": "Yürümek bir seçenek değil."
+     "tr": "Yürümek bir seçenek değil.",
+     "also": [
+      "alternative"
+     ]
     }
    ],
    "also": [
     "choice"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sorun, dert",
@@ -2587,6 +2903,7 @@
    "also": [
     "enormous"
    ],
+   "level": "Easy",
    "confusable": [
     "enormous",
     "vast"
@@ -2628,6 +2945,7 @@
     "example",
     "case"
    ],
+   "level": "Medium",
    "confusable": [
     "circumstance"
    ],
@@ -2656,6 +2974,7 @@
     "en": "Who are you referring [to]?",
     "tr": "Kimden söz ediyorsun?"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varsaymak",
@@ -2678,6 +2997,7 @@
      "tr": "Arabayı yokuş yukarı itti."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "düzenlemek, düzene sokmak",
@@ -2707,6 +3027,7 @@
    "also": [
     "suppose"
    ],
+   "level": "Medium",
    "confusable": [
     "estimate",
     "guess",
@@ -2733,6 +3054,7 @@
      "tr": "Tarih konusunda biraz şüphe var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kuram, teori",
@@ -2758,6 +3080,7 @@
      "tr": "Bununla ilgili bir teorim var."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "guess"
    ],
@@ -2791,6 +3114,7 @@
    "also": [
     "suggest"
    ],
+   "level": "Medium",
    "confusable": [
     "insist",
     "recommend",
@@ -2824,6 +3148,7 @@
    "also": [
     "design"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "şüphe",
@@ -2855,6 +3180,7 @@
    "also": [
     "clearly"
    ],
+   "level": "Easy",
    "confusable": [
     "apparently",
     "basically",
@@ -2883,13 +3209,16 @@
      "en": "A river [separates] the two towns.",
      "tr": "İki kasabayı bir nehir ayırıyor.",
      "also": [
-      "divides"
+      "divides",
+      "splits"
      ]
     }
    ],
    "also": [
-    "divide"
+    "divide",
+    "split"
    ],
+   "level": "Easy",
    "confusable": [
     "divide"
    ],
@@ -2923,6 +3252,7 @@
    "also": [
     "during"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "hariç, dışında",
@@ -2945,6 +3275,7 @@
      "tr": "Evi kârla sattılar."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varılan sonuç, yargı",
@@ -2970,6 +3301,7 @@
    "also": [
     "estimate"
    ],
+   "level": "Easy",
    "confusable": [
     "assume",
     "estimate",
@@ -2991,7 +3323,10 @@
    "examples": [
     {
      "en": "Sunglasses [protect] your eyes.",
-     "tr": "Güneş gözlüğü gözlerini korur."
+     "tr": "Güneş gözlüğü gözlerini korur.",
+     "also": [
+      "shield"
+     ]
     },
     {
      "en": "A mother [protects] her children.",
@@ -3005,6 +3340,10 @@
      "against"
     ]
    },
+   "also": [
+    "preserve"
+   ],
+   "level": "Easy",
    "confusable": [
     "escape",
     "preserve",
@@ -3042,6 +3381,7 @@
    "also": [
     "illness"
    ],
+   "level": "Easy",
    "confusable": [
     "illness",
     "symptom"
@@ -3067,6 +3407,7 @@
      "tr": "İşle dinlenme arasında bir denge kurmalısın."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "hastalık",
@@ -3082,13 +3423,24 @@
    "examples": [
     {
      "en": "The storm caused a lot of [damage].",
-     "tr": "Fırtına çok hasara yol açtı."
+     "tr": "Fırtına çok hasara yol açtı.",
+     "also": [
+      "destruction",
+      "harm"
+     ]
     },
     {
      "en": "Is there any [damage] to the car?",
-     "tr": "Arabada hasar var mı?"
+     "tr": "Arabada hasar var mı?",
+     "also": [
+      "harm"
+     ]
     }
    ],
+   "also": [
+    "harm"
+   ],
+   "level": "Easy",
    "confusable": [
     "destroy",
     "fault",
@@ -3122,6 +3474,7 @@
     "en": "She encouraged me [to] try again.",
     "tr": "Yeniden denemem için beni cesaretlendirdi."
    },
+   "level": "Easy",
    "confusable": [
     "convince",
     "inspire",
@@ -3141,13 +3494,21 @@
    "examples": [
     {
      "en": "The lake [reflects] the mountains.",
-     "tr": "Göl dağları yansıtıyor."
+     "tr": "Göl dağları yansıtıyor.",
+     "also": [
+      "mirrors"
+     ]
     },
     {
      "en": "His work [reflects] his character.",
-     "tr": "İşi karakterini yansıtıyor."
+     "tr": "İşi karakterini yansıtıyor.",
+     "also": [
+      "reveals",
+      "shows"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "korumak",
@@ -3176,6 +3537,7 @@
    "also": [
     "earnings"
    ],
+   "level": "Medium",
    "confusable": [
     "debt",
     "expense",
@@ -3206,6 +3568,10 @@
      ]
     }
    ],
+   "also": [
+    "possession"
+   ],
+   "level": "Easy",
    "confusable": [
     "feature"
    ],
@@ -3243,6 +3609,7 @@
    "also": [
     "prior"
    ],
+   "level": "Easy",
    "confusable": [
     "currently",
     "previously",
@@ -3280,6 +3647,7 @@
     "tr": "Yalnız yaşamayı hayal edemiyorum.",
     "hint": "live"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tahmin etmek",
@@ -3302,6 +3670,7 @@
      "tr": "Öğretmenlik yaparak para kazanıyor."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "achieve",
     "acquire",
@@ -3339,6 +3708,7 @@
    "also": [
     "describe"
    ],
+   "level": "Easy",
    "confusable": [
     "determine",
     "identify",
@@ -3369,6 +3739,7 @@
     "en": "We came [to] the same conclusion.",
     "tr": "Aynı sonuca vardık."
    },
+   "level": "Easy",
    "confusable": [
     "agreement",
     "consequence",
@@ -3397,6 +3768,7 @@
      "tr": "O gezi mutlu bir anı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "biçim, şekil",
@@ -3419,6 +3791,7 @@
      "tr": "Yollar bakımlı."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "enable",
     "ensure"
@@ -3451,6 +3824,7 @@
      "over"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "satın almak",
@@ -3473,6 +3847,7 @@
      "tr": "Kalışımı uzatabilir miyim?"
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "tercih etmek",
@@ -3495,6 +3870,7 @@
      "tr": "Rüzgâr yön değiştirdi."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "hasar, zarar",
@@ -3521,6 +3897,7 @@
     "en": "They sell a variety [of] cakes.",
     "tr": "Çeşit çeşit pasta satıyorlar."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "ağırlık, kilo",
@@ -3554,6 +3931,7 @@
     "totally",
     "entirely"
    ],
+   "level": "Easy",
    "confusable": [
     "absolutely",
     "extremely",
@@ -3586,6 +3964,7 @@
     "en": "I am responsible [for] the keys.",
     "tr": "Anahtarlardan ben sorumluyum."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sürüm, uyarlama",
@@ -3608,6 +3987,7 @@
      "tr": "Takımımız iki sayı önde."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "gerçekten de",
@@ -3640,6 +4020,10 @@
     "en": "He is a candidate [for] mayor.",
     "tr": "Belediye başkan adayı."
    },
+   "also": [
+    "applicant"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sürüm, uyarlama",
@@ -3670,6 +4054,7 @@
      "drop"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "mülk; özellik",
@@ -3687,7 +4072,9 @@
      "en": "Is this [legal]?",
      "tr": "Bu yasal mı?",
      "also": [
-      "allowed"
+      "allowed",
+      "lawful",
+      "permitted"
      ]
     },
     {
@@ -3695,6 +4082,10 @@
      "tr": "Hukuki danışmanlığa ihtiyacın var."
     }
    ],
+   "also": [
+    "lawful"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "derin",
@@ -3717,6 +4108,7 @@
      "tr": "Film uyarlamasını tercih ederim."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "öğüt, tavsiye",
@@ -3745,6 +4137,7 @@
    "also": [
     "form"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "anket",
@@ -3776,6 +4169,7 @@
    "also": [
     "instantly"
    ],
+   "level": "Easy",
    "confusable": [
     "eventually",
     "rapidly",
@@ -3806,6 +4200,7 @@
     "en": "Replace the sugar [with] honey.",
     "tr": "Şekerin yerine bal koy."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tercih etmek",
@@ -3816,7 +4211,7 @@
    "word": "judge",
    "rank": 995,
    "pos": "v",
-   "tr": "yargılamak",
+   "tr": "yargılamak; kestirmek",
    "note": "Don't judge a book by its cover: dış görünüşe aldanma.",
    "examples": [
     {
@@ -3833,6 +4228,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [
     "estimate",
     "evaluate",
@@ -3861,6 +4257,7 @@
      "tr": "Araba aniden durdu."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "eventually",
     "immediately",
@@ -3887,6 +4284,7 @@
      "tr": "Bir sonraki kuşak daha az petrol kullanacak."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "çeşitlilik",
@@ -3909,6 +4307,7 @@
      "tr": "Süreyi kestirmek zor."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "assume",
     "guess",
@@ -3945,6 +4344,7 @@
    "also": [
     "buy"
    ],
+   "level": "Medium",
    "confusable": [
     "borrow",
     "hire",
@@ -3975,6 +4375,7 @@
     "en": "He announced it [to] everyone.",
     "tr": "Bunu herkese duyurdu."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "uzatmak",
@@ -3997,6 +4398,7 @@
      "tr": "Acil olmadıkça arama."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tamamen",
@@ -4019,6 +4421,7 @@
      "tr": "Ülke 1960'ta bağımsız oldu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "etkili",
@@ -4057,6 +4460,7 @@
    "also": [
     "suggest"
    ],
+   "level": "Easy",
    "confusable": [
     "insist",
     "propose",
@@ -4094,6 +4498,7 @@
     "poll",
     "questionnaire"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bütçe",
@@ -4120,6 +4525,7 @@
     "en": "The majority [of] people agree.",
     "tr": "İnsanların çoğu aynı fikirde."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "sorumluluk",
@@ -4145,6 +4551,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varılan sonuç, yargı",
@@ -4182,6 +4589,7 @@
    "also": [
     "swap"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tahmin etmek (hesapla)",
@@ -4204,6 +4612,7 @@
      "tr": "Düğünü küçük bir bütçeyle planladık."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çeşitlilik",
@@ -4221,14 +4630,16 @@
      "en": "Wear [appropriate] clothes.",
      "tr": "Uygun giysiler giy.",
      "also": [
-      "suitable"
+      "suitable",
+      "proper"
      ]
     },
     {
      "en": "This film isn't [appropriate] for kids.",
      "tr": "Bu film çocuklar için uygun değil.",
      "also": [
-      "suitable"
+      "suitable",
+      "acceptable"
      ]
     }
    ],
@@ -4237,8 +4648,10 @@
     "tr": "Bu çocuklar için uygun değil."
    },
    "also": [
-    "suitable"
+    "suitable",
+    "proper"
    ],
+   "level": "Medium",
    "confusable": [
     "essential",
     "fit",
@@ -4265,14 +4678,24 @@
     },
     {
      "en": "We couldn't [prevent] the accident.",
-     "tr": "Kazayı önleyemedik."
+     "tr": "Kazayı önleyemedik.",
+     "also": [
+      "avoid",
+      "stop"
+     ]
     }
    ],
    "pair": {
     "en": "The noise prevented me [from] sleeping.",
     "tr": "Gürültü uyumamı engelledi."
    },
+   "also": [
+    "stop",
+    "avoid"
+   ],
+   "level": "Easy",
    "confusable": [
+    "avoid",
     "protect",
     "restrict"
    ],
@@ -4294,10 +4717,16 @@
     },
     {
      "en": "It's an [effective] way to learn.",
-     "tr": "Etkili bir öğrenme yolu."
+     "tr": "Etkili bir öğrenme yolu.",
+     "also": [
+      "efficient"
+     ]
     }
    ],
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "efficient"
+   ],
    "wrong": [
     "yasal, hukuki",
     "adil"
@@ -4333,8 +4762,10 @@
     "hint": "lie"
    },
    "also": [
-    "confess"
+    "confess",
+    "acknowledge"
    ],
+   "level": "Easy",
    "confusable": [
     "acknowledge",
     "approve",
@@ -4372,7 +4803,10 @@
    "also": [
     "defeat"
    ],
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "overcome"
+   ],
    "wrong": [
     "yenisiyle değiştirmek, yerini almak",
     "önlemek"
@@ -4398,6 +4832,7 @@
     "en": "I wasn't aware [of] the problem.",
     "tr": "Sorunun farkında değildim."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "olumsuz",
@@ -4428,6 +4863,7 @@
      "word"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kuşak, nesil",
@@ -4454,6 +4890,7 @@
     "en": "Please handle it [with] care.",
     "tr": "Lütfen dikkatli tut."
    },
+   "level": "Medium",
    "confusable": [
     "cope",
     "overcome",
@@ -4490,6 +4927,7 @@
    "also": [
     "complicated"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bütün, tüm",
@@ -4512,6 +4950,7 @@
      "tr": "Eski tabelayı kaldırdılar."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "lift"
    ],
@@ -4529,13 +4968,23 @@
    "examples": [
     {
      "en": "Hurry up, [otherwise] we'll be late.",
-     "tr": "Acele et, yoksa geç kalacağız."
+     "tr": "Acele et, yoksa geç kalacağız.",
+     "also": [
+      "or"
+     ]
     },
     {
      "en": "Write it down, [otherwise] you'll forget.",
-     "tr": "Bir yere yaz, yoksa unutursun."
+     "tr": "Bir yere yaz, yoksa unutursun.",
+     "also": [
+      "or"
+     ]
     }
    ],
+   "also": [
+    "or"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "sonunda, eninde sonunda",
@@ -4558,6 +5007,7 @@
      "tr": "Pazar günleri teslimat yapıyor musunuz?"
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tavsiye etmek",
@@ -4586,6 +5036,7 @@
    "also": [
     "gather"
    ],
+   "level": "Easy",
    "confusable": [
     "gather"
    ],
@@ -4610,6 +5061,7 @@
      "tr": "O siteye güvenmiyorum."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "belief",
     "confidence",
@@ -4648,6 +5100,7 @@
     "totally",
     "completely"
    ],
+   "level": "Easy",
    "confusable": [
     "completely",
     "surely"
@@ -4673,7 +5126,13 @@
      "tr": "Öğretmen her zaman adildi."
     }
    ],
-   "confusable": [],
+   "also": [
+    "just"
+   ],
+   "level": "Easy",
+   "confusable": [
+    "reasonable"
+   ],
    "wrong": [
     "kısa",
     "olumsuz"
@@ -4695,6 +5154,7 @@
      "tr": "Test negatif çıktı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bütün, tüm",
@@ -4710,7 +5170,11 @@
    "examples": [
     {
      "en": "I don't like his [attitude].",
-     "tr": "Tavrını beğenmiyorum."
+     "tr": "Tavrını beğenmiyorum.",
+     "also": [
+      "manner",
+      "tone"
+     ]
     },
     {
      "en": "She has a positive [attitude].",
@@ -4720,6 +5184,10 @@
      ]
     }
    ],
+   "also": [
+    "approach"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "izleyici, dinleyici",
@@ -4735,13 +5203,23 @@
    "examples": [
     {
      "en": "We [observed] the stars.",
-     "tr": "Yıldızları gözlemledik."
+     "tr": "Yıldızları gözlemledik.",
+     "also": [
+      "watched"
+     ]
     },
     {
      "en": "She likes to [observe] people.",
-     "tr": "İnsanları gözlemlemeyi sever."
+     "tr": "İnsanları gözlemlemeyi sever.",
+     "also": [
+      "watch"
+     ]
     }
    ],
+   "also": [
+    "watch"
+   ],
+   "level": "Medium",
    "confusable": [
     "explore",
     "notice",
@@ -4765,8 +5243,8 @@
      "tr": "İyi ilerliyorsun."
     },
     {
-     "en": "The work is still in [progress].",
-     "tr": "İş hâlâ sürüyor."
+     "en": "We made no [progress] this week.",
+     "tr": "Bu hafta hiç ilerleme kaydetmedik."
     }
    ],
    "pair": {
@@ -4774,7 +5252,10 @@
     "tr": "Bugün çok ilerleme kaydettik.",
     "hint": "make"
    },
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "improvement"
+   ],
    "wrong": [
     "hata",
     "kenar"
@@ -4796,6 +5277,7 @@
      "tr": "Gerçeği kimse bilmiyor."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "genuine"
    ],
@@ -4832,6 +5314,7 @@
    "also": [
     "inspect"
    ],
+   "level": "Easy",
    "confusable": [
     "evaluate",
     "judge",
@@ -4873,6 +5356,7 @@
     "exhibit",
     "show"
    ],
+   "level": "Medium",
    "confusable": [
     "demonstrate",
     "expose",
@@ -4909,6 +5393,7 @@
    "also": [
     "somewhat"
    ],
+   "level": "Easy",
    "confusable": [
     "completely",
     "extremely",
@@ -4953,6 +5438,7 @@
    "also": [
     "reply"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "teslim etmek",
@@ -4975,6 +5461,7 @@
      "tr": "Daha çok bedensel egzersize ihtiyacım var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "uygun",
@@ -4997,6 +5484,7 @@
      "tr": "Evlerin arasında on metre var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tamamen",
@@ -5029,6 +5517,7 @@
    "also": [
     "disclose"
    ],
+   "level": "Medium",
    "confusable": [
     "demonstrate",
     "display",
@@ -5065,6 +5554,13 @@
      ]
     }
    ],
+   "also": [
+    "refuse",
+    "reject",
+    "decrease",
+    "drop"
+   ],
+   "level": "Medium",
    "confusable": [
     "decrease",
     "deny",
@@ -5085,13 +5581,22 @@
    "examples": [
     {
      "en": "They [launched] a new phone.",
-     "tr": "Yeni bir telefon piyasaya sürdüler."
+     "tr": "Yeni bir telefon piyasaya sürdüler.",
+     "also": [
+      "released",
+      "introduced"
+     ]
     },
     {
      "en": "We will [launch] the project in May.",
-     "tr": "Projeyi mayısta başlatacağız."
+     "tr": "Projeyi mayısta başlatacağız.",
+     "also": [
+      "start",
+      "begin"
+     ]
     }
    ],
+   "level": "Medium",
    "confusable": [
     "appoint",
     "establish",
@@ -5128,6 +5633,7 @@
      "against"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "güvenmek",
@@ -5154,6 +5660,7 @@
     "en": "Can you [do] me a favor?",
     "tr": "Bana bir iyilik yapar mısın?"
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "ölçü, boyut",
@@ -5182,6 +5689,7 @@
    "also": [
     "finally"
    ],
+   "level": "Easy",
    "confusable": [
     "currently",
     "immediately",
@@ -5209,9 +5717,13 @@
     },
     {
      "en": "It's a matter of great [importance].",
-     "tr": "Bu çok önemli bir konu."
+     "tr": "Bu çok önemli bir konu.",
+     "also": [
+      "significance"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "çatışma, anlaşmazlık",
@@ -5238,6 +5750,7 @@
     "en": "I saw a light [in] the distance.",
     "tr": "Uzakta bir ışık gördüm."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "yüzey",
@@ -5266,6 +5779,7 @@
    "also": [
     "ache"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kalabalık",
@@ -5298,6 +5812,7 @@
    "also": [
     "error"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "ölçü, boyut",
@@ -5329,6 +5844,7 @@
    "also": [
     "guarantee"
    ],
+   "level": "Medium",
    "confusable": [
     "enable",
     "maintain",
@@ -5359,6 +5875,7 @@
     "en": "I'm satisfied [with] the result.",
     "tr": "Sonuçtan memnunum."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "zorlanmak, mücadele etmek",
@@ -5381,6 +5898,7 @@
      "tr": "Yapraklar yüzeyde yüzüyordu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "izleyici, dinleyici",
@@ -5396,16 +5914,28 @@
    "examples": [
     {
      "en": "Your English is [excellent].",
-     "tr": "İngilizcen mükemmel."
+     "tr": "İngilizcen mükemmel.",
+     "also": [
+      "great",
+      "perfect",
+      "exceptional"
+     ]
     },
     {
      "en": "That's an [excellent] idea!",
      "tr": "Harika bir fikir!",
      "also": [
-      "amazing"
+      "amazing",
+      "exceptional"
      ]
     }
    ],
+   "also": [
+    "exceptional",
+    "perfect",
+    "outstanding"
+   ],
+   "level": "Easy",
    "confusable": [
     "impressive",
     "remarkable"
@@ -5428,10 +5958,19 @@
     },
     {
      "en": "He sat on the [edge] of the bed.",
-     "tr": "Yatağın kenarına oturdu."
+     "tr": "Yatağın kenarına oturdu.",
+     "also": [
+      "end"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "border"
+   ],
+   "level": "Easy",
+   "confusable": [
+    "border"
+   ],
    "wrong": [
     "iyilik",
     "mesafe"
@@ -5442,7 +5981,7 @@
    "rank": 1166,
    "pos": "n",
    "tr": "izleyici, dinleyici",
-   "note": "Salondaki izleyici. TV izleyicisi: viewers.",
+   "note": "Salonda ya da ekran başında, izleyenlerin tümü. Tek kişi: viewer, listener.",
    "examples": [
     {
      "en": "The [audience] laughed loudly.",
@@ -5453,6 +5992,7 @@
      "tr": "Kalabalık bir dinleyici kitlesine konuştu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "savunma",
@@ -5484,6 +6024,7 @@
    "also": [
     "raise"
    ],
+   "level": "Easy",
    "confusable": [
     "remove"
    ],
@@ -5512,6 +6053,7 @@
     "en": "He struggles [with] spelling.",
     "tr": "Yazımda zorlanıyor."
    },
+   "level": "Medium",
    "confusable": [
     "complain",
     "cope",
@@ -5548,6 +6090,7 @@
      "with"
     ]
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "hayatta kalmak",
@@ -5581,6 +6124,7 @@
     "en": "[To] some extent, you're right.",
     "tr": "Bir ölçüde haklısın."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "gelişme, iyileşme",
@@ -5612,6 +6156,7 @@
    "also": [
     "yearly"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "eşit",
@@ -5637,6 +6182,7 @@
      "tr": "Siyahla beyazın zıtlığını seviyorum."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "komşu",
@@ -5652,17 +6198,27 @@
    "examples": [
     {
      "en": "The [conflict] lasted ten years.",
-     "tr": "Çatışma on yıl sürdü."
+     "tr": "Çatışma on yıl sürdü.",
+     "also": [
+      "war",
+      "dispute"
+     ]
     },
     {
      "en": "He tries to avoid [conflict].",
      "tr": "Anlaşmazlıktan kaçınmaya çalışır.",
      "also": [
       "arguments",
-      "fights"
+      "fights",
+      "confrontation"
      ]
     }
    ],
+   "also": [
+    "clash",
+    "dispute"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "mesafe",
@@ -5694,6 +6250,7 @@
    "also": [
     "whole"
    ],
+   "level": "Medium",
    "confusable": [
     "enormous",
     "plenty",
@@ -5720,6 +6277,7 @@
      "tr": "Dışarıda bir kalabalık toplandı."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "koşul, durum",
@@ -5742,6 +6300,7 @@
      "tr": "Onu savunmak için konuştu."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "tepki",
@@ -5764,6 +6323,7 @@
      "tr": "Yangın yayılıyor."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "reddetmek (yapmayı)",
@@ -5779,13 +6339,25 @@
    "examples": [
     {
      "en": "Please [confirm] your address.",
-     "tr": "Lütfen adresinizi doğrulayın."
+     "tr": "Lütfen adresinizi doğrulayın.",
+     "also": [
+      "verify",
+      "check"
+     ]
     },
     {
      "en": "The test [confirmed] the result.",
-     "tr": "Test sonucu doğruladı."
+     "tr": "Test sonucu doğruladı.",
+     "also": [
+      "proved"
+     ]
     }
    ],
+   "also": [
+    "verify",
+    "approve"
+   ],
+   "level": "Medium",
    "confusable": [
     "acknowledge",
     "admit",
@@ -5824,8 +6396,11 @@
     "tr": "Yanıtlamayı reddetti."
    },
    "also": [
-    "decline"
+    "decline",
+    "reject",
+    "turn down"
    ],
+   "level": "Easy",
    "confusable": [
     "decline",
     "deny",
@@ -5852,6 +6427,7 @@
      "tr": "Bitkiler susuz yaşayamaz."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "onaylamak, doğrulamak",
@@ -5881,9 +6457,14 @@
     }
    ],
    "also": [
-    "resolve"
+    "resolve",
+    "sort out"
    ],
-   "confusable": [],
+   "level": "Easy",
+   "confusable": [
+    "overcome",
+    "settle"
+   ],
    "wrong": [
     "benimsemek; evlat edinmek",
     "hayatta kalmak"
@@ -5905,6 +6486,7 @@
      "tr": "Komşular gürültüden şikâyet etti."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "(bir davranışın) sonucu",
@@ -5920,7 +6502,11 @@
    "examples": [
     {
      "en": "I can see a big [improvement].",
-     "tr": "Büyük bir gelişme görüyorum."
+     "tr": "Büyük bir gelişme görüyorum.",
+     "also": [
+      "difference",
+      "change"
+     ]
     },
     {
      "en": "There is still room for [improvement].",
@@ -5931,7 +6517,14 @@
     "en": "There's an improvement [in] your writing.",
     "tr": "Yazında bir gelişme var."
    },
-   "confusable": [],
+   "also": [
+    "progress",
+    "development"
+   ],
+   "level": "Medium",
+   "confusable": [
+    "progress"
+   ],
    "wrong": [
     "komşu",
     "(bir davranışın) sonucu"
@@ -5946,13 +6539,24 @@
    "examples": [
     {
      "en": "Every choice has [consequences].",
-     "tr": "Her seçimin sonuçları vardır."
+     "tr": "Her seçimin sonuçları vardır.",
+     "also": [
+      "results"
+     ]
     },
     {
      "en": "He lost his job as a [consequence].",
-     "tr": "Bunun sonucunda işini kaybetti."
+     "tr": "Bunun sonucunda işini kaybetti.",
+     "also": [
+      "result"
+     ]
     }
    ],
+   "also": [
+    "result",
+    "outcome"
+   ],
+   "level": "Medium",
    "confusable": [
     "conclusion",
     "threat"
@@ -5989,6 +6593,7 @@
     "condition",
     "situation"
    ],
+   "level": "Medium",
    "confusable": [
     "instance"
    ],
@@ -6023,6 +6628,7 @@
    "also": [
     "response"
    ],
+   "level": "Medium",
    "confusable": [
     "response"
    ],
@@ -6044,7 +6650,10 @@
     },
     {
      "en": "Stress can [contribute] to illness.",
-     "tr": "Stres, hastalığa yol açan etkenlerden biri olabilir."
+     "tr": "Stres, hastalığa yol açan etkenlerden biri olabilir.",
+     "also": [
+      "lead"
+     ]
     }
    ],
    "pair": {
@@ -6055,6 +6664,7 @@
      "towards"
     ]
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "reddetmek (yapmayı)",
@@ -6077,6 +6687,10 @@
      "tr": "Sayfanın altını imzala."
     }
    ],
+   "also": [
+    "base"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "komşu",
@@ -6092,13 +6706,17 @@
    "examples": [
     {
      "en": "They [adopted] a new system.",
-     "tr": "Yeni bir sistem benimsediler."
+     "tr": "Yeni bir sistem benimsediler.",
+     "also": [
+      "introduced"
+     ]
     },
     {
      "en": "She [adopted] a little girl.",
      "tr": "Küçük bir kızı evlat edindi."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "acquire",
     "adapt",
@@ -6141,6 +6759,7 @@
    "also": [
     "mix"
    ],
+   "level": "Medium",
    "confusable": [
     "attach",
     "gather"
@@ -6170,6 +6789,7 @@
     "en": "That was a waste [of] time.",
     "tr": "Bu zaman kaybıydı."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "reddetmek (yapmayı)",
@@ -6185,13 +6805,20 @@
    "examples": [
     {
      "en": "Where did you [hide] the present?",
-     "tr": "Hediyeyi nereye sakladın?"
+     "tr": "Hediyeyi nereye sakladın?",
+     "also": [
+      "put"
+     ]
     },
     {
      "en": "The cat likes to [hide] under the bed.",
      "tr": "Kedi yatağın altına saklanmayı sever."
     }
    ],
+   "also": [
+    "conceal"
+   ],
+   "level": "Easy",
    "confusable": [
     "preserve"
    ],
@@ -6216,6 +6843,7 @@
      "tr": "İlk evliliği 2010'da bitti."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "tepki",
@@ -6250,6 +6878,7 @@
     "coworker",
     "co-worker"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "güvenlik (kazaya karşı)",
@@ -6275,6 +6904,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bağlamak, bağlanmak",
@@ -6290,7 +6920,11 @@
    "examples": [
     {
      "en": "Cut it into two [equal] parts.",
-     "tr": "Onu iki eşit parçaya böl."
+     "tr": "Onu iki eşit parçaya böl.",
+     "also": [
+      "even",
+      "identical"
+     ]
     },
     {
      "en": "All people are [equal].",
@@ -6301,6 +6935,10 @@
     "en": "Two plus two is equal [to] four.",
     "tr": "İki artı iki dörde eşittir."
    },
+   "also": [
+    "even"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "korkan",
@@ -6338,6 +6976,7 @@
     "exceedingly",
     "exceptionally"
    ],
+   "level": "Easy",
    "confusable": [
     "completely",
     "nearly",
@@ -6374,6 +7013,7 @@
    "also": [
     "power"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "tepki",
@@ -6407,6 +7047,7 @@
      "with"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "katkıda bulunmak",
@@ -6422,17 +7063,30 @@
    "examples": [
     {
      "en": "I'll [arrange] a meeting.",
-     "tr": "Bir toplantı ayarlayacağım."
+     "tr": "Bir toplantı ayarlayacağım.",
+     "also": [
+      "organize",
+      "schedule",
+      "plan"
+     ]
     },
     {
      "en": "She [arranged] the books by color.",
-     "tr": "Kitapları renge göre dizdi."
+     "tr": "Kitapları renge göre dizdi.",
+     "also": [
+      "organized",
+      "sorted"
+     ]
     }
    ],
    "pair": {
     "en": "We arranged [to] meet at noon.",
     "tr": "Öğlen buluşmak üzere sözleştik."
    },
+   "also": [
+    "organize"
+   ],
+   "level": "Easy",
    "confusable": [
     "organize"
    ],
@@ -6457,6 +7111,7 @@
      "tr": "Otel ne yazık ki dolu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "belki, olabilir ki",
@@ -6479,12 +7134,16 @@
     },
     {
      "en": "Please be [brief].",
-     "tr": "Lütfen kısa tut."
+     "tr": "Lütfen kısa tut.",
+     "also": [
+      "quick"
+     ]
     }
    ],
    "also": [
     "short"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çok önemli; eleştirel",
@@ -6518,6 +7177,7 @@
     "show",
     "prove"
    ],
+   "level": "Medium",
    "confusable": [
     "display",
     "expose",
@@ -6543,10 +7203,19 @@
     },
     {
      "en": "She doesn't [appreciate] good food.",
-     "tr": "İyi yemeğin değerini bilmiyor."
+     "tr": "İyi yemeğin değerini bilmiyor.",
+     "also": [
+      "value"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "value"
+   ],
+   "level": "Medium",
+   "confusable": [
+    "admire"
+   ],
    "wrong": [
     "işe almak, istihdam etmek",
     "bağlamak, bağlanmak"
@@ -6571,6 +7240,7 @@
    "also": [
     "seemingly"
    ],
+   "level": "Medium",
    "confusable": [
     "basically",
     "indeed",
@@ -6605,6 +7275,7 @@
    "also": [
     "first"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "bütün, tüm",
@@ -6633,6 +7304,7 @@
    "also": [
     "crucial"
    ],
+   "level": "Medium",
    "confusable": [
     "crucial"
    ],
@@ -6669,6 +7341,7 @@
     "collect",
     "assemble"
    ],
+   "level": "Medium",
    "confusable": [
     "attach",
     "collect",
@@ -6707,6 +7380,7 @@
     "vital",
     "necessary"
    ],
+   "level": "Medium",
    "confusable": [
     "appropriate",
     "crucial",
@@ -6738,6 +7412,7 @@
      ]
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "(suç) işlemek; adamak",
@@ -6753,13 +7428,25 @@
    "examples": [
     {
      "en": "I am [currently] looking for work.",
-     "tr": "Şu anda iş arıyorum."
+     "tr": "Şu anda iş arıyorum.",
+     "also": [
+      "now",
+      "presently"
+     ]
     },
     {
      "en": "The site is [currently] closed.",
-     "tr": "Site şu anda kapalı."
+     "tr": "Site şu anda kapalı.",
+     "also": [
+      "now"
+     ]
     }
    ],
+   "also": [
+    "now",
+    "presently"
+   ],
+   "level": "Medium",
    "confusable": [
     "eventually",
     "nowadays",
@@ -6794,6 +7481,7 @@
    "also": [
     "hire"
    ],
+   "level": "Easy",
    "confusable": [
     "hire"
    ],
@@ -6818,6 +7506,7 @@
      "tr": "Gösteri çok ziyaretçi çekti."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "engage"
    ],
@@ -6846,6 +7535,7 @@
      "tr": "Uzun bir tartışmaya girdiler."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "attract",
     "entertain"
@@ -6871,6 +7561,7 @@
      "tr": "Krizi birlikte atlattık."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "gelenek",
@@ -6890,10 +7581,21 @@
     },
     {
      "en": "We [settled] the argument quickly.",
-     "tr": "Tartışmayı çabuk tatlıya bağladık."
+     "tr": "Tartışmayı çabuk tatlıya bağladık.",
+     "also": [
+      "resolved",
+      "solved",
+      "ended"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "solve"
+   ],
+   "level": "Medium",
+   "confusable": [
+    "solve"
+   ],
    "wrong": [
     "(suç) işlemek; adamak",
     "çekmek, cezbetmek"
@@ -6915,6 +7617,7 @@
      "tr": "Günde iki kez al."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "neredeyse hiç",
@@ -6937,6 +7640,7 @@
      "tr": "İki saatlik bir gecikme oldu."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "silah",
@@ -6965,6 +7669,7 @@
    "also": [
     "security"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "gecikme",
@@ -6987,6 +7692,7 @@
      "tr": "Onarımları sigorta karşıladı."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "iş arkadaşı",
@@ -7002,17 +7708,30 @@
    "examples": [
     {
      "en": "[Divide] the class into groups.",
-     "tr": "Sınıfı gruplara böl."
+     "tr": "Sınıfı gruplara böl.",
+     "also": [
+      "split",
+      "separate"
+     ]
     },
     {
      "en": "We [divided] the money equally.",
-     "tr": "Parayı eşit böldük."
+     "tr": "Parayı eşit böldük.",
+     "also": [
+      "split",
+      "shared"
+     ]
     }
    ],
    "pair": {
     "en": "Divide the cake [into] six pieces.",
     "tr": "Pastayı altı parçaya böl."
    },
+   "also": [
+    "split",
+    "separate"
+   ],
+   "level": "Medium",
    "confusable": [
     "separate"
    ],
@@ -7037,6 +7756,7 @@
      "tr": "Filmin uzunluğu sorundu."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "güç",
@@ -7068,6 +7788,7 @@
    "also": [
     "inquiry"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "silah",
@@ -7083,13 +7804,21 @@
    "examples": [
     {
      "en": "The company is [expanding].",
-     "tr": "Şirket büyüyor."
+     "tr": "Şirket büyüyor.",
+     "also": [
+      "growing"
+     ]
     },
     {
      "en": "Metal [expands] when it gets hot.",
      "tr": "Metal ısınınca genleşir."
     }
    ],
+   "also": [
+    "enlarge",
+    "grow"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çekmek, cezbetmek",
@@ -7109,9 +7838,14 @@
     },
     {
      "en": "She [committed] herself to her work.",
-     "tr": "Kendini işine adadı."
+     "tr": "Kendini işine adadı.",
+     "also": [
+      "dedicated",
+      "devoted"
+     ]
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "genişlemek, büyümek",
@@ -7137,6 +7871,7 @@
      "tr": "Sözler güçlü bir silah olabilir."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "soruşturma",
@@ -7168,6 +7903,7 @@
    "also": [
     "wide"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "kısa",
@@ -7199,6 +7935,7 @@
    "also": [
     "custom"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "göz önünde bulundurma, düşünme",
@@ -7230,6 +7967,7 @@
    "also": [
     "barely"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "sonunda, eninde sonunda",
@@ -7258,6 +7996,7 @@
    "also": [
     "prize"
    ],
+   "level": "Easy",
    "confusable": [
     "reward"
    ],
@@ -7289,6 +8028,7 @@
     "en": "We took the weather [into] consideration.",
     "tr": "Havayı hesaba kattık."
    },
+   "level": "Medium",
    "confusable": [
     "review"
    ],
@@ -7326,8 +8066,10 @@
     "odd",
     "weird"
    ],
+   "level": "Easy",
    "confusable": [
-    "stranger"
+    "stranger",
+    "unusual"
    ],
    "wrong": [
     "bütün, tüm",
@@ -7351,13 +8093,18 @@
     },
     {
      "en": "He could [possibly] be late.",
-     "tr": "Gecikebilir."
+     "tr": "Gecikebilir.",
+     "also": [
+      "perhaps",
+      "maybe"
+     ]
     }
    ],
    "also": [
     "perhaps",
     "maybe"
    ],
+   "level": "Medium",
    "confusable": [
     "apparently",
     "basically",
@@ -7379,7 +8126,11 @@
    "examples": [
     {
      "en": "Pollution is a [threat] to health.",
-     "tr": "Kirlilik sağlık için bir tehdittir."
+     "tr": "Kirlilik sağlık için bir tehdittir.",
+     "also": [
+      "danger",
+      "risk"
+     ]
     },
     {
      "en": "He ignored their [threats].",
@@ -7390,6 +8141,10 @@
     "en": "Smoking is a threat [to] your health.",
     "tr": "Sigara sağlığın için tehdittir."
    },
+   "also": [
+    "danger"
+   ],
+   "level": "Medium",
    "confusable": [
     "conclusion",
     "consequence"
@@ -7408,17 +8163,29 @@
    "examples": [
     {
      "en": "This app [enables] you to edit photos.",
-     "tr": "Bu uygulama fotoğraf düzenlemeni sağlar."
+     "tr": "Bu uygulama fotoğraf düzenlemeni sağlar.",
+     "also": [
+      "allows",
+      "lets"
+     ]
     },
     {
      "en": "The loan [enabled] us to buy a house.",
-     "tr": "Kredi ev almamızı sağladı."
+     "tr": "Kredi ev almamızı sağladı.",
+     "also": [
+      "allowed",
+      "helped"
+     ]
     }
    ],
    "pair": {
     "en": "The bridge enables us [to] cross.",
     "tr": "Köprü karşıya geçmemizi sağlar."
    },
+   "also": [
+    "allow"
+   ],
+   "level": "Medium",
    "confusable": [
     "ensure",
     "maintain"
@@ -7457,6 +8224,7 @@
    "also": [
     "scared"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "geniş, kapsamlı",
@@ -7482,6 +8250,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "tanıdık",
@@ -7497,7 +8266,10 @@
    "examples": [
     {
      "en": "You [convinced] me.",
-     "tr": "Beni ikna ettin."
+     "tr": "Beni ikna ettin.",
+     "also": [
+      "persuaded"
+     ]
     },
     {
      "en": "I [convinced] her to stay.",
@@ -7514,6 +8286,7 @@
    "also": [
     "persuade"
    ],
+   "level": "Medium",
    "confusable": [
     "encourage",
     "persuade"
@@ -7532,13 +8305,25 @@
    "examples": [
     {
      "en": "Prices [vary] from shop to shop.",
-     "tr": "Fiyatlar dükkândan dükkâna değişir."
+     "tr": "Fiyatlar dükkândan dükkâna değişir.",
+     "also": [
+      "differ",
+      "change"
+     ]
     },
     {
      "en": "The weather [varies] a lot here.",
-     "tr": "Burada hava çok değişir."
+     "tr": "Burada hava çok değişir.",
+     "also": [
+      "changes"
+     ]
     }
    ],
+   "also": [
+    "differ",
+    "change"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "ait olmak",
@@ -7565,6 +8350,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "çok gerekli, temel",
@@ -7591,6 +8377,7 @@
     "en": "Hot is the opposite [of] cold.",
     "tr": "Sıcak, soğuğun zıddıdır."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "silah",
@@ -7613,6 +8400,7 @@
      "tr": "İlk işinden nefret ediyordu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "anımsamak, akla getirmek (resmî)",
@@ -7644,6 +8432,7 @@
    "also": [
     "remember"
    ],
+   "level": "Medium",
    "confusable": [
     "recognize",
     "remind"
@@ -7678,6 +8467,7 @@
      ]
     }
    ],
+   "level": "Medium",
    "confusable": [
     "goal",
     "purpose"
@@ -7707,6 +8497,7 @@
     "en": "This coat belongs [to] me.",
     "tr": "Bu palto bana ait."
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "değişmek, farklılık göstermek",
@@ -7735,13 +8526,18 @@
      "tr": "Ağrı bir saat sonra azaldı.",
      "also": [
       "eased",
-      "lessened"
+      "lessened",
+      "diminished"
      ]
     }
    ],
    "also": [
-    "decline"
+    "decline",
+    "drop",
+    "diminish",
+    "fall"
    ],
+   "level": "Medium",
    "confusable": [
     "decline"
    ],
@@ -7769,10 +8565,15 @@
      "tr": "Seni incitmek istemedim.",
      "also": [
       "offend",
-      "upset"
+      "upset",
+      "harm"
      ]
     }
    ],
+   "also": [
+    "harm"
+   ],
+   "level": "Easy",
    "confusable": [
     "damage",
     "injure",
@@ -7798,7 +8599,11 @@
     },
     {
      "en": "You can't [deny] the facts.",
-     "tr": "Gerçekleri inkâr edemezsin."
+     "tr": "Gerçekleri inkâr edemezsin.",
+     "also": [
+      "dispute",
+      "ignore"
+     ]
     }
    ],
    "pair": {
@@ -7806,10 +8611,12 @@
     "tr": "Parayı aldığını inkâr etti.",
     "hint": "take"
    },
+   "level": "Medium",
    "confusable": [
     "argue",
     "decline",
     "disagree",
+    "ignore",
     "refuse",
     "reject"
    ],
@@ -7834,6 +8641,7 @@
      "tr": "Sık sık dedesinin sözlerini aktarır."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "kaçmak",
@@ -7856,6 +8664,7 @@
      "tr": "Kediler ağaca tırmanmayı sever."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "azalmak",
@@ -7878,6 +8687,7 @@
      "tr": "Aslında daha çok paraya ihtiyacımız var."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "apparently",
     "indeed",
@@ -7906,6 +8716,7 @@
      "tr": "Birkaç kez karşılaştık."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "güven, özgüven",
@@ -7932,6 +8743,7 @@
     "en": "I'm familiar [with] this program.",
     "tr": "Bu programı bilirim."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "dar",
@@ -7954,12 +8766,14 @@
      "tr": "Kırmızı ışığa aldırmadı."
     }
    ],
+   "level": "Medium",
    "confusable": [
+    "deny",
     "neglect"
    ],
    "wrong": [
-    "ait olmak",
-    "parası yetmek"
+    "kaçmak",
+    "şüphelenmek"
    ]
   },
   {
@@ -7971,13 +8785,28 @@
    "examples": [
     {
      "en": "The fire [destroyed] the house.",
-     "tr": "Yangın evi yok etti."
+     "tr": "Yangın evi yok etti.",
+     "also": [
+      "demolished",
+      "devastated",
+      "ruined"
+     ]
     },
     {
      "en": "War [destroys] lives.",
-     "tr": "Savaş hayatları yok eder."
+     "tr": "Savaş hayatları yok eder.",
+     "also": [
+      "ruins"
+     ]
     }
    ],
+   "also": [
+    "demolish",
+    "ruin",
+    "wreck",
+    "devastate"
+   ],
+   "level": "Easy",
    "confusable": [
     "damage",
     "fault",
@@ -8005,6 +8834,7 @@
      "tr": "İnançlarına aykırı davrandı."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "confidence",
     "rely",
@@ -8035,6 +8865,7 @@
     "en": "Remind me [to] buy milk.",
     "tr": "Bana süt almayı hatırlat."
    },
+   "level": "Medium",
    "confusable": [
     "recall",
     "recognize"
@@ -8053,13 +8884,26 @@
    "examples": [
     {
      "en": "She [acquired] new skills.",
-     "tr": "Yeni beceriler edindi."
+     "tr": "Yeni beceriler edindi.",
+     "also": [
+      "gained",
+      "learned",
+      "developed"
+     ]
     },
     {
      "en": "Children [acquire] language quickly.",
-     "tr": "Çocuklar dili çabuk edinir."
+     "tr": "Çocuklar dili çabuk edinir.",
+     "also": [
+      "learn"
+     ]
     }
    ],
+   "also": [
+    "gain",
+    "get"
+   ],
+   "level": "Medium",
    "confusable": [
     "achieve",
     "adopt",
@@ -8082,13 +8926,25 @@
    "examples": [
     {
      "en": "It was a [tough] decision.",
-     "tr": "Zor bir karardı."
+     "tr": "Zor bir karardı.",
+     "also": [
+      "hard",
+      "difficult"
+     ]
     },
     {
      "en": "The meat is too [tough].",
-     "tr": "Et çok sert."
+     "tr": "Et çok sert.",
+     "also": [
+      "hard"
+     ]
     }
    ],
+   "also": [
+    "hard",
+    "difficult"
+   ],
+   "level": "Medium",
    "confusable": [
     "strict"
    ],
@@ -8106,14 +8962,26 @@
    "examples": [
     {
      "en": "We crossed the [border] at night.",
-     "tr": "Sınırı gece geçtik."
+     "tr": "Sınırı gece geçtik.",
+     "also": [
+      "boundary"
+     ]
     },
     {
      "en": "The town is near the [border].",
-     "tr": "Kasaba sınıra yakın."
+     "tr": "Kasaba sınıra yakın.",
+     "also": [
+      "boundary"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "boundary"
+   ],
+   "level": "Medium",
+   "confusable": [
+    "edge"
+   ],
    "wrong": [
     "kira",
     "zıt, (bir şeyin) tersi"
@@ -8132,9 +9000,18 @@
     },
     {
      "en": "His hands were [shaking].",
-     "tr": "Elleri titriyordu."
+     "tr": "Elleri titriyordu.",
+     "also": [
+      "trembling",
+      "shivering"
+     ]
     }
    ],
+   "also": [
+    "shiver",
+    "tremble"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "hatırlatmak",
@@ -8161,6 +9038,10 @@
     "en": "A lion escaped [from] the zoo.",
     "tr": "Hayvanat bahçesinden bir aslan kaçtı."
    },
+   "also": [
+    "flee"
+   ],
+   "level": "Medium",
    "confusable": [
     "abandon",
     "avoid",
@@ -8193,6 +9074,7 @@
     "en": "We can't afford [to] move.",
     "tr": "Taşınmaya paramız yetmez."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "işe almak",
@@ -8215,6 +9097,7 @@
      "tr": "Kimse ondan şüphelenmedi."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "hatırlatmak",
@@ -8234,13 +9117,21 @@
     },
     {
      "en": "I have [confidence] in you.",
-     "tr": "Sana güvenim var."
+     "tr": "Sana güvenim var.",
+     "also": [
+      "faith",
+      "trust"
+     ]
     }
    ],
    "pair": {
     "en": "I have confidence [in] you.",
     "tr": "Sana güvenim var."
    },
+   "also": [
+    "trust"
+   ],
+   "level": "Medium",
    "confusable": [
     "belief",
     "rely",
@@ -8271,6 +9162,10 @@
     "en": "They complained [about] the food.",
     "tr": "Yemekten şikâyet ettiler."
    },
+   "also": [
+    "moan"
+   ],
+   "level": "Easy",
    "confusable": [
     "struggle",
     "suffer",
@@ -8297,6 +9192,7 @@
      "tr": "Mağarayı keşfettiler."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "notice",
     "observe",
@@ -8316,13 +9212,25 @@
    "examples": [
     {
      "en": "The light is too [bright].",
-     "tr": "Işık çok parlak."
+     "tr": "Işık çok parlak.",
+     "also": [
+      "strong"
+     ]
     },
     {
      "en": "She has a [bright] future.",
-     "tr": "Parlak bir geleceği var."
+     "tr": "Parlak bir geleceği var.",
+     "also": [
+      "brilliant",
+      "great"
+     ]
     }
    ],
+   "also": [
+    "brilliant",
+    "shiny"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "zayıf, güçsüz",
@@ -8357,6 +9265,7 @@
     "employ",
     "recruit"
    ],
+   "level": "Medium",
    "confusable": [
     "borrow",
     "employ",
@@ -8388,6 +9297,7 @@
     "en": "He threatened [to] leave.",
     "tr": "Gitmekle tehdit etti."
    },
+   "level": "Medium",
    "confusable": [
     "frighten",
     "hurt",
@@ -8427,7 +9337,10 @@
     "astonish",
     "astound"
    ],
-   "confusable": [],
+   "level": "Medium",
+   "confusable": [
+    "surprise"
+   ],
    "wrong": [
     "ısrar etmek",
     "kaçmak"
@@ -8445,7 +9358,8 @@
      "tr": "Kira en büyük giderim.",
      "also": [
       "expenditure",
-      "cost"
+      "cost",
+      "bill"
      ]
     },
     {
@@ -8461,6 +9375,7 @@
     "expenditure",
     "cost"
    ],
+   "level": "Medium",
    "confusable": [
     "debt",
     "income",
@@ -8492,6 +9407,7 @@
     "en": "We have plenty [of] food.",
     "tr": "Bol bol yemeğimiz var."
    },
+   "level": "Medium",
    "confusable": [
     "enormous",
     "entire",
@@ -8525,6 +9441,7 @@
      "upon"
     ]
    },
+   "level": "Medium",
    "confusable": [
     "propose",
     "recommend",
@@ -8544,13 +9461,21 @@
    "examples": [
     {
      "en": "She [previously] worked in a bank.",
-     "tr": "Daha önce bir bankada çalışıyordu."
+     "tr": "Daha önce bir bankada çalışıyordu.",
+     "also": [
+      "once"
+     ]
     },
     {
      "en": "This road was [previously] closed.",
      "tr": "Bu yol daha önce kapalıydı."
     }
    ],
+   "also": [
+    "before",
+    "earlier"
+   ],
+   "level": "Medium",
    "confusable": [
     "currently",
     "previous",
@@ -8577,6 +9502,7 @@
      "tr": "Kiramızı yine artırdılar."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "debt",
     "expense",
@@ -8597,15 +9523,30 @@
    "examples": [
     {
      "en": "That's a [reasonable] price.",
-     "tr": "Bu makul bir fiyat."
+     "tr": "Bu makul bir fiyat.",
+     "also": [
+      "fair",
+      "good"
+     ]
     },
     {
      "en": "Be [reasonable], it's late.",
-     "tr": "Makul ol, geç oldu."
+     "tr": "Makul ol, geç oldu.",
+     "also": [
+      "realistic",
+      "sensible"
+     ]
     }
    ],
+   "also": [
+    "sensible",
+    "rational",
+    "fair"
+   ],
+   "level": "Medium",
    "confusable": [
     "appropriate",
+    "fair",
     "fit",
     "suitable"
    ],
@@ -8623,7 +9564,11 @@
    "examples": [
     {
      "en": "The manager [approved] my leave.",
-     "tr": "Müdür iznimi onayladı."
+     "tr": "Müdür iznimi onayladı.",
+     "also": [
+      "authorized",
+      "accepted"
+     ]
     },
     {
      "en": "My parents don't [approve] of him.",
@@ -8634,6 +9579,11 @@
     "en": "My father doesn't approve [of] my job.",
     "tr": "Babam işimi onaylamıyor."
    },
+   "also": [
+    "authorize",
+    "confirm"
+   ],
+   "level": "Medium",
    "confusable": [
     "acknowledge",
     "admit",
@@ -8655,11 +9605,18 @@
    "examples": [
     {
      "en": "You can [rely] on her.",
-     "tr": "Ona güvenebilirsin."
+     "tr": "Ona güvenebilirsin.",
+     "also": [
+      "depend",
+      "count"
+     ]
     },
     {
      "en": "We [rely] on the bus to get to work.",
-     "tr": "İşe gitmek için otobüse bel bağlıyoruz."
+     "tr": "İşe gitmek için otobüse bel bağlıyoruz.",
+     "also": [
+      "depend"
+     ]
     }
    ],
    "pair": {
@@ -8669,9 +9626,15 @@
      "upon"
     ]
    },
+   "also": [
+    "depend",
+    "trust"
+   ],
+   "level": "Medium",
    "confusable": [
     "belief",
     "confidence",
+    "depend",
     "trust"
    ],
    "wrong": [
@@ -8695,6 +9658,7 @@
      "tr": "Dar bir patikada yürüdük."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "parlak",
@@ -8721,6 +9685,11 @@
     "en": "She succeeded [in] finding an apartment.",
     "tr": "Daire bulmayı başardı."
    },
+   "also": [
+    "achieve",
+    "manage"
+   ],
+   "level": "Easy",
    "confusable": [
     "achieve",
     "acquire",
@@ -8759,6 +9728,7 @@
    "also": [
     "allow"
    ],
+   "level": "Medium",
    "confusable": [
     "acknowledge",
     "admit",
@@ -8787,6 +9757,7 @@
      "tr": "Boş bir koltuk buldu."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "çok eski, eski çağdan kalma",
@@ -8809,6 +9780,7 @@
      "tr": "Beklentileri yüksek."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "priority"
    ],
@@ -8833,6 +9805,7 @@
      "tr": "Bu arabaların çoğu ithal."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "launch",
     "release",
@@ -8868,6 +9841,7 @@
    "also": [
     "trip"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "kira",
@@ -8890,6 +9864,7 @@
      "tr": "Sınavdan sonra rahatladı."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "comfort",
     "silence"
@@ -8919,6 +9894,7 @@
     "en": "They are [in] debt.",
     "tr": "Borçları var."
    },
+   "level": "Medium",
    "confusable": [
     "expense",
     "income",
@@ -8939,7 +9915,10 @@
    "examples": [
     {
      "en": "Don't [blame] me!",
-     "tr": "Beni suçlama!"
+     "tr": "Beni suçlama!",
+     "also": [
+      "accuse"
+     ]
     },
     {
      "en": "They [blamed] the driver for the accident.",
@@ -8950,6 +9929,10 @@
     "en": "He blamed me [for] the delay.",
     "tr": "Gecikme için beni suçladı."
    },
+   "also": [
+    "accuse"
+   ],
+   "level": "Medium",
    "confusable": [
     "accuse"
    ],
@@ -8971,13 +9954,20 @@
     },
     {
      "en": "It took him a month to [recover].",
-     "tr": "İyileşmesi bir ay sürdü."
+     "tr": "İyileşmesi bir ay sürdü.",
+     "also": [
+      "heal"
+     ]
     }
    ],
    "pair": {
     "en": "She recovered [from] the flu.",
     "tr": "Gribi atlattı."
    },
+   "also": [
+    "heal"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "bağırmak",
@@ -9006,6 +9996,7 @@
      ]
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "sürekli",
@@ -9042,6 +10033,7 @@
    "also": [
     "appropriate"
    ],
+   "level": "Medium",
    "confusable": [
     "appropriate",
     "fit",
@@ -9068,6 +10060,7 @@
      "tr": "Polis bir tanıkla konuştu."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "kira",
@@ -9083,14 +10076,27 @@
    "examples": [
     {
      "en": "It was just an [ordinary] day.",
-     "tr": "Sıradan bir gündü işte."
+     "tr": "Sıradan bir gündü işte.",
+     "also": [
+      "average"
+     ]
     },
     {
      "en": "They are [ordinary] people.",
-     "tr": "Onlar sıradan insanlar."
+     "tr": "Onlar sıradan insanlar.",
+     "also": [
+      "normal"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "normal",
+    "regular"
+   ],
+   "level": "Easy",
+   "confusable": [
+    "average"
+   ],
    "wrong": [
     "minicik",
     "nadir"
@@ -9105,13 +10111,23 @@
    "examples": [
     {
      "en": "My keys have [disappeared].",
-     "tr": "Anahtarlarım ortadan kayboldu."
+     "tr": "Anahtarlarım ortadan kayboldu.",
+     "also": [
+      "vanished"
+     ]
     },
     {
      "en": "The sun [disappeared] behind the clouds.",
-     "tr": "Güneş bulutların arkasında kayboldu."
+     "tr": "Güneş bulutların arkasında kayboldu.",
+     "also": [
+      "vanished"
+     ]
     }
    ],
+   "also": [
+    "vanish"
+   ],
+   "level": "Easy",
    "confusable": [
     "abandon",
     "avoid",
@@ -9154,6 +10170,7 @@
     "yell",
     "scream"
    ],
+   "level": "Easy",
    "confusable": [
     "scream"
    ],
@@ -9190,6 +10207,7 @@
     "continuous",
     "continual"
    ],
+   "level": "Medium",
    "confusable": [
     "constantly",
     "frequently"
@@ -9215,6 +10233,7 @@
      "tr": "Kesinlikle kazanacak."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "absolutely",
     "apparently",
@@ -9251,6 +10270,7 @@
      "against"
     ]
    },
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "acele etmek",
@@ -9273,6 +10293,7 @@
      "tr": "Burada sinyal zayıf."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "weakness"
    ],
@@ -9302,6 +10323,7 @@
     "tr": "Sıkıldım, dışarı çıkalım.",
     "hint": "bore"
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çalmak (hırsızlık)",
@@ -9339,6 +10361,7 @@
    "also": [
     "hurry"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çalmak (hırsızlık)",
@@ -9372,6 +10395,7 @@
     "refuse",
     "decline"
    ],
+   "level": "Medium",
    "confusable": [
     "decline",
     "deny",
@@ -9398,6 +10422,7 @@
      "tr": "Çalmak yanlıştır."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "ortadan kaybolmak",
@@ -9429,6 +10454,7 @@
    "also": [
     "often"
    ],
+   "level": "Medium",
    "confusable": [
     "constant",
     "constantly"
@@ -9463,6 +10489,7 @@
    "also": [
     "appealing"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sıradan",
@@ -9478,11 +10505,17 @@
    "examples": [
     {
      "en": "They [imposed] a new tax.",
-     "tr": "Yeni bir vergi koydular."
+     "tr": "Yeni bir vergi koydular.",
+     "also": [
+      "introduced"
+     ]
     },
     {
      "en": "Don't [impose] your ideas on others.",
-     "tr": "Fikirlerini başkalarına dayatma."
+     "tr": "Fikirlerini başkalarına dayatma.",
+     "also": [
+      "force"
+     ]
     }
    ],
    "pair": {
@@ -9492,6 +10525,7 @@
      "upon"
     ]
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "ortadan kaybolmak",
@@ -9514,6 +10548,7 @@
      "tr": "Bu çok eski bir gelenek."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "uçsuz bucaksız, çok büyük",
@@ -9549,6 +10584,7 @@
    "also": [
     "add"
    ],
+   "level": "Medium",
    "confusable": [
     "combine",
     "gather"
@@ -9585,6 +10621,7 @@
     "admit",
     "accept"
    ],
+   "level": "Medium",
    "confusable": [
     "admit",
     "approve",
@@ -9618,6 +10655,7 @@
    "also": [
     "prize"
    ],
+   "level": "Medium",
    "confusable": [
     "award"
    ],
@@ -9642,6 +10680,7 @@
      "tr": "Kadın yemek yaptı; bu arada adam sofrayı kurdu."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "yalnızca",
@@ -9661,13 +10700,20 @@
     },
     {
      "en": "Are you [accusing] me?",
-     "tr": "Beni mi suçluyorsun?"
+     "tr": "Beni mi suçluyorsun?",
+     "also": [
+      "blaming"
+     ]
     }
    ],
    "pair": {
     "en": "They accused him [of] stealing.",
     "tr": "Onu hırsızlıkla suçladılar."
    },
+   "also": [
+    "blame"
+   ],
+   "level": "Medium",
    "confusable": [
     "blame"
    ],
@@ -9692,6 +10738,7 @@
      "tr": "Bu şehirde kar nadirdir."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "rarely",
     "unlikely",
@@ -9722,6 +10769,7 @@
     "en": "I have no intention [of] leaving.",
     "tr": "Gitmeye niyetim yok."
    },
+   "level": "Medium",
    "confusable": [
     "attempt",
     "purpose"
@@ -9747,6 +10795,7 @@
      "tr": "İki duvar arasında bir boşluk var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "niyet",
@@ -9769,6 +10818,7 @@
      "tr": "Kitap yaygın olarak bilinir."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "yavaş yavaş, giderek",
@@ -9788,13 +10838,17 @@
     },
     {
      "en": "The article [exposed] the truth.",
-     "tr": "Makale gerçeği açığa çıkardı."
+     "tr": "Makale gerçeği açığa çıkardı.",
+     "also": [
+      "revealed"
+     ]
     }
    ],
    "pair": {
     "en": "Don't expose it [to] the sun.",
     "tr": "Onu güneşe maruz bırakma."
    },
+   "level": "Medium",
    "confusable": [
     "demonstrate",
     "display",
@@ -9822,6 +10876,11 @@
      "tr": "Balık hâlâ canlı."
     }
    ],
+   "also": [
+    "living",
+    "live"
+   ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "keskin",
@@ -9833,7 +10892,7 @@
    "rank": 1780,
    "pos": "adj",
    "tr": "devasa",
-   "note": "big < huge < enormous.",
+   "note": "big'den güçlü, huge ile aynı güçte.",
    "examples": [
     {
      "en": "They live in an [enormous] house.",
@@ -9845,8 +10904,10 @@
     }
    ],
    "also": [
-    "huge"
+    "huge",
+    "gigantic"
    ],
+   "level": "Easy",
    "confusable": [
     "entire",
     "huge",
@@ -9874,6 +10935,7 @@
      "tr": "Hasar kalıcı."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çok eski, eski çağdan kalma",
@@ -9889,13 +10951,26 @@
    "examples": [
     {
      "en": "He wants to [pursue] his dream.",
-     "tr": "Hayalinin peşinden gitmek istiyor."
+     "tr": "Hayalinin peşinden gitmek istiyor.",
+     "also": [
+      "follow",
+      "chase"
+     ]
     },
     {
      "en": "The police [pursued] the thief.",
-     "tr": "Polis hırsızın peşine düştü."
+     "tr": "Polis hırsızın peşine düştü.",
+     "also": [
+      "chased",
+      "followed"
+     ]
     }
    ],
+   "also": [
+    "follow",
+    "chase"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "atamak",
@@ -9915,13 +10990,18 @@
     },
     {
      "en": "They [urged] him to stay.",
-     "tr": "Kalması için ısrar ettiler."
+     "tr": "Kalması için ısrar ettiler.",
+     "also": [
+      "begged",
+      "told"
+     ]
     }
    ],
    "pair": {
     "en": "I urge you [to] rest.",
     "tr": "Dinlenmeni ısrarla öneririm."
    },
+   "level": "Medium",
    "confusable": [
     "insist",
     "propose",
@@ -9948,6 +11028,10 @@
      "tr": "Yeni bir yargıç atadılar."
     }
    ],
+   "also": [
+    "assign"
+   ],
+   "level": "Medium",
    "confusable": [
     "establish",
     "launch"
@@ -9985,6 +11069,7 @@
     "scent",
     "odor"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "boşluk, fark",
@@ -10007,6 +11092,7 @@
      "tr": "Güvenlik en büyük öncelik."
     }
    ],
+   "level": "Medium",
    "confusable": [
     "expectation"
    ],
@@ -10043,6 +11129,7 @@
     "only",
     "just"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "yavaş yavaş, giderek",
@@ -10065,6 +11152,7 @@
      "tr": "Ciddi bir yaralanma değildi."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "damage",
     "destroy",
@@ -10101,6 +11189,7 @@
    "also": [
     "huge"
    ],
+   "level": "Medium",
    "confusable": [
     "enormous",
     "entire",
@@ -10128,6 +11217,7 @@
      "tr": "Çocukluktan beri arkadaşız."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "koku",
@@ -10161,6 +11251,7 @@
    "also": [
     "slide"
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "atamak",
@@ -10183,6 +11274,7 @@
      "tr": "Daha yüksek maaş istedi."
     }
    ],
+   "level": "Easy",
    "confusable": [
     "debt",
     "expense",
@@ -10210,6 +11302,7 @@
      "tr": "Geçici bir işi var."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "yeterli",
@@ -10232,6 +11325,7 @@
      "tr": "Akşam yemeğinden sonra yürüme alışkanlığım var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bahane",
@@ -10254,6 +11348,7 @@
      "tr": "Randevusunu iptal etti."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "ödül, karşılık",
@@ -10269,13 +11364,26 @@
    "examples": [
     {
      "en": "Sorry to [bother] you.",
-     "tr": "Rahatsız ettiğim için özür dilerim."
+     "tr": "Rahatsız ettiğim için özür dilerim.",
+     "also": [
+      "disturb",
+      "interrupt"
+     ]
     },
     {
      "en": "Does the noise [bother] you?",
-     "tr": "Gürültü seni rahatsız ediyor mu?"
+     "tr": "Gürültü seni rahatsız ediyor mu?",
+     "also": [
+      "disturb",
+      "annoy"
+     ]
     }
    ],
+   "also": [
+    "disturb",
+    "annoy"
+   ],
+   "level": "Medium",
    "confusable": [
     "disturb",
     "upset"
@@ -10301,6 +11409,7 @@
      "tr": "Köpeğin keskin dişleri var."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "hayatta, canlı",
@@ -10323,6 +11432,7 @@
      "tr": "Sonu beni hayal kırıklığına uğrattı."
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "ödünç almak",
@@ -10345,6 +11455,7 @@
      "tr": "Kapıyı kapat, donuyorum!"
     }
    ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "ısrarla istemek",
@@ -10371,6 +11482,7 @@
     "en": "He has a reputation [for] honesty.",
     "tr": "Dürüstlüğüyle tanınır."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "çocukluk",
@@ -10397,6 +11509,7 @@
     "en": "You deserve [to] win.",
     "tr": "Kazanmayı hak ediyorsun."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "donmak",
@@ -10421,16 +11534,21 @@
      "en": "It's [unusual] for him to be late.",
      "tr": "Onun geç kalması alışılmadık bir şey.",
      "also": [
-      "uncommon"
+      "uncommon",
+      "strange",
+      "rare"
      ]
     }
    ],
    "also": [
-    "uncommon"
+    "uncommon",
+    "strange"
    ],
+   "level": "Easy",
    "confusable": [
     "rare",
     "rarely",
+    "strange",
     "unlikely"
    ],
    "wrong": [
@@ -10458,6 +11576,7 @@
     "en": "I borrowed this book [from] Ali.",
     "tr": "Bu kitabı Ali'den ödünç aldım."
    },
+   "level": "Easy",
    "confusable": [
     "hire",
     "owe",
@@ -10493,6 +11612,7 @@
    "also": [
     "overseas"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "bu arada",
@@ -10508,17 +11628,29 @@
    "examples": [
     {
      "en": "She is [capable] of doing it alone.",
-     "tr": "Bunu tek başına yapabilir."
+     "tr": "Bunu tek başına yapabilir.",
+     "also": [
+      "able"
+     ]
     },
     {
      "en": "He is a very [capable] doctor.",
-     "tr": "Çok yetenekli bir doktor."
+     "tr": "Çok yetenekli bir doktor.",
+     "also": [
+      "competent",
+      "skilled"
+     ]
     }
    ],
    "pair": {
     "en": "She is capable [of] winning.",
     "tr": "Kazanabilecek durumda."
    },
+   "also": [
+    "competent",
+    "able"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "değerli",
@@ -10545,6 +11677,7 @@
     "en": "We are proud [of] you.",
     "tr": "Seninle gurur duyuyoruz."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "uçsuz bucaksız, çok büyük",
@@ -10571,6 +11704,7 @@
     "en": "Call me [in] an emergency.",
     "tr": "Acil bir durumda beni ara."
    },
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "maaş",
@@ -10586,13 +11720,25 @@
    "examples": [
     {
      "en": "Your time is [valuable].",
-     "tr": "Zamanın değerli."
+     "tr": "Zamanın değerli.",
+     "also": [
+      "precious",
+      "important"
+     ]
     },
     {
      "en": "The ring is very [valuable].",
-     "tr": "Yüzük çok değerli."
+     "tr": "Yüzük çok değerli.",
+     "also": [
+      "precious",
+      "expensive"
+     ]
     }
    ],
+   "also": [
+    "precious"
+   ],
+   "level": "Medium",
    "confusable": [],
    "wrong": [
     "uçsuz bucaksız, çok büyük",
@@ -10629,6 +11775,7 @@
     "handle",
     "manage"
    ],
+   "level": "Hard",
    "confusable": [
     "handle",
     "manage",
@@ -10671,6 +11818,7 @@
     "around",
     "roughly"
    ],
+   "level": "Hard",
    "confusable": [
     "accurate",
     "precise"
@@ -10696,6 +11844,7 @@
      "tr": "Senin için bir istisna yapabilirim."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "ün, itibar",
@@ -10711,13 +11860,28 @@
    "examples": [
     {
      "en": "We [encountered] a few problems.",
-     "tr": "Birkaç sorunla karşılaştık."
+     "tr": "Birkaç sorunla karşılaştık.",
+     "also": [
+      "experienced",
+      "met",
+      "faced",
+      "had"
+     ]
     },
     {
      "en": "I [encountered] a bear in the forest.",
-     "tr": "Ormanda bir ayıyla karşılaştım."
+     "tr": "Ormanda bir ayıyla karşılaştım.",
+     "also": [
+      "met",
+      "saw"
+     ]
     }
    ],
+   "also": [
+    "meet",
+    "face"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "dağıtmak",
@@ -10744,6 +11908,7 @@
     "en": "Take a deep [breath].",
     "tr": "Derin bir nefes al."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "hesaplamak",
@@ -10770,6 +11935,7 @@
     "en": "What's your excuse [for] missing class?",
     "tr": "Dersi kaçırmak için bahanen ne?"
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "işsizlik",
@@ -10785,7 +11951,10 @@
    "examples": [
     {
      "en": "These rules [confuse] me.",
-     "tr": "Bu kurallar kafamı karıştırıyor."
+     "tr": "Bu kurallar kafamı karıştırıyor.",
+     "also": [
+      "puzzle"
+     ]
     },
     {
      "en": "People always [confuse] the twins.",
@@ -10797,6 +11966,7 @@
     "tr": "Tarih konusunda kafam karıştı.",
     "hint": "confuse"
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kurmak, yüklemek",
@@ -10827,6 +11997,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [
     "establish"
    ],
@@ -10860,6 +12031,7 @@
    "also": [
     "compute"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "dağıtmak",
@@ -10891,6 +12063,7 @@
    "also": [
     "enough"
    ],
+   "level": "Hard",
    "confusable": [
     "appropriate",
     "essential",
@@ -10926,6 +12099,7 @@
    "also": [
     "protect"
    ],
+   "level": "Hard",
    "confusable": [
     "hide",
     "protect"
@@ -10961,6 +12135,7 @@
     "disease",
     "sickness"
    ],
+   "level": "Easy",
    "confusable": [
     "disease",
     "symptom"
@@ -10995,6 +12170,7 @@
    "also": [
     "reporter"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "istisna",
@@ -11027,6 +12203,7 @@
    "also": [
     "coherent"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "hayati, belirleyici",
@@ -11049,6 +12226,7 @@
      "tr": "Sözleri beni teselli etti."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "relief",
     "silence"
@@ -11074,6 +12252,7 @@
      "tr": "Plan çok eleştiri aldı."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "bahane",
@@ -11102,6 +12281,10 @@
      ]
     }
    ],
+   "also": [
+    "leave"
+   ],
+   "level": "Hard",
    "confusable": [
     "avoid",
     "disappear",
@@ -11132,6 +12315,7 @@
     "en": "They ate [in] silence.",
     "tr": "Sessizce yemek yediler."
    },
+   "level": "Hard",
    "confusable": [
     "comfort",
     "relief"
@@ -11169,6 +12353,7 @@
     "quickly",
     "fast"
    ],
+   "level": "Hard",
    "confusable": [
     "eventually",
     "immediately",
@@ -11188,14 +12373,28 @@
    "examples": [
     {
      "en": "This is a more [efficient] way.",
-     "tr": "Bu daha verimli bir yol."
+     "tr": "Bu daha verimli bir yol.",
+     "also": [
+      "effective"
+     ]
     },
     {
      "en": "She is a very [efficient] worker.",
-     "tr": "Çok verimli çalışan biri."
+     "tr": "Çok verimli çalışan biri.",
+     "also": [
+      "effective",
+      "productive"
+     ]
     }
    ],
-   "confusable": [],
+   "also": [
+    "effective",
+    "productive"
+   ],
+   "level": "Hard",
+   "confusable": [
+    "effective"
+   ],
    "wrong": [
     "hayati, belirleyici",
     "alışılmadık"
@@ -11210,17 +12409,29 @@
    "examples": [
     {
      "en": "I'm [grateful] for your support.",
-     "tr": "Desteğin için minnettarım."
+     "tr": "Desteğin için minnettarım.",
+     "also": [
+      "thankful"
+     ]
     },
     {
      "en": "He was [grateful] to be alive.",
-     "tr": "Hayatta olduğu için şükrediyordu."
+     "tr": "Hayatta olduğu için şükrediyordu.",
+     "also": [
+      "glad",
+      "thankful",
+      "happy"
+     ]
     }
    ],
    "pair": {
     "en": "I'm grateful [for] your help.",
     "tr": "Yardımın için minnettarım."
    },
+   "also": [
+    "thankful"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "çok sayıda",
@@ -11257,6 +12468,7 @@
      "among"
     ]
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kurmak, yüklemek",
@@ -11294,6 +12506,7 @@
     "vital",
     "essential"
    ],
+   "level": "Hard",
    "confusable": [
     "critical",
     "essential",
@@ -11321,6 +12534,7 @@
      "tr": "Kasabada işsizlik yüksek."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "varış, geliş",
@@ -11343,6 +12557,11 @@
      "tr": "Kimin suçuydu?"
     }
    ],
+   "also": [
+    "flaw",
+    "defect"
+   ],
+   "level": "Hard",
    "confusable": [
     "damage",
     "destroy",
@@ -11371,6 +12590,7 @@
      "tr": "Buz yeterince kalın değil."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "minnettar",
@@ -11393,6 +12613,7 @@
      "tr": "Müzakere etmeyi reddettiler."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "argue",
     "discuss"
@@ -11425,6 +12646,7 @@
      ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varış, geliş",
@@ -11440,11 +12662,20 @@
    "examples": [
     {
      "en": "Why are you so [upset]?",
-     "tr": "Neden bu kadar üzgünsün?"
+     "tr": "Neden bu kadar üzgünsün?",
+     "also": [
+      "sad",
+      "unhappy",
+      "angry"
+     ]
     },
     {
      "en": "She was [upset] about the news.",
-     "tr": "Habere üzülmüştü."
+     "tr": "Habere üzülmüştü.",
+     "also": [
+      "sad",
+      "unhappy"
+     ]
     }
    ],
    "pair": {
@@ -11456,6 +12687,11 @@
      "at"
     ]
    },
+   "also": [
+    "unhappy",
+    "sad"
+   ],
+   "level": "Hard",
    "confusable": [
     "bother",
     "disturb",
@@ -11485,6 +12721,7 @@
      "tr": "Düğün için hazırlıklar başladı."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kirlilik",
@@ -11500,13 +12737,22 @@
    "examples": [
     {
      "en": "Be [honest] with me.",
-     "tr": "Bana karşı dürüst ol."
+     "tr": "Bana karşı dürüst ol.",
+     "also": [
+      "open",
+      "straight"
+     ]
     },
     {
      "en": "To be [honest], I didn't like it.",
      "tr": "Dürüst olmak gerekirse beğenmedim."
     }
    ],
+   "also": [
+    "truthful",
+    "sincere"
+   ],
+   "level": "Hard",
    "confusable": [
     "genuine"
    ],
@@ -11538,6 +12784,7 @@
     "en": "She is unlikely [to] win.",
     "tr": "Kazanması pek olası değil."
    },
+   "level": "Hard",
    "confusable": [
     "rare",
     "unusual"
@@ -11572,6 +12819,7 @@
    "also": [
     "limit"
    ],
+   "level": "Hard",
    "confusable": [
     "prevent"
    ],
@@ -11585,7 +12833,7 @@
    "rank": 2053,
    "pos": "v",
    "tr": "borçlu olmak",
-   "note": "owe someone something: I owe you money.",
+   "note": "owe someone money ya da owe money to someone.",
    "examples": [
     {
      "en": "I [owe] you ten dollars.",
@@ -11597,9 +12845,10 @@
     }
    ],
    "pair": {
-    "en": "You owe me [an] apology.",
-    "tr": "Bana bir özür borçlusun."
+    "en": "I owe money [to] the bank.",
+    "tr": "Bankaya borcum var."
    },
+   "level": "Hard",
    "confusable": [
     "borrow",
     "hire",
@@ -11629,6 +12878,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "işsizlik",
@@ -11663,6 +12913,7 @@
     "many",
     "countless"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kalın",
@@ -11698,6 +12949,7 @@
    "also": [
     "sign"
    ],
+   "level": "Hard",
    "confusable": [
     "disease",
     "illness"
@@ -11733,6 +12985,7 @@
     "en": "My teeth are sensitive [to] cold.",
     "tr": "Dişlerim soğuğa duyarlı."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "çok sayıda",
@@ -11759,6 +13012,7 @@
     "en": "Nobody was excluded [from] the game.",
     "tr": "Kimse oyunun dışında bırakılmadı."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "değerlendirmek",
@@ -11794,6 +13048,7 @@
    "also": [
     "convince"
    ],
+   "level": "Hard",
    "confusable": [
     "convince",
     "encourage"
@@ -11819,6 +13074,7 @@
      "tr": "İyi öğretmenler öğrencilerine ilham verir."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "encourage"
    ],
@@ -11854,6 +13110,7 @@
     "help",
     "aid"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "haklı çıkarmak",
@@ -11883,6 +13140,10 @@
      ]
     }
    ],
+   "also": [
+    "repair"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "çığlık atmak",
@@ -11914,6 +13175,12 @@
      ]
     }
    ],
+   "also": [
+    "change",
+    "transform",
+    "turn"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "borçlu olmak",
@@ -11942,6 +13209,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "korkutmak",
@@ -11968,6 +13236,7 @@
     "en": "He was found guilty [of] theft.",
     "tr": "Hırsızlıktan suçlu bulundu."
    },
+   "level": "Hard",
    "confusable": [
     "fault"
    ],
@@ -12001,6 +13270,7 @@
    "also": [
     "assess"
    ],
+   "level": "Hard",
    "confusable": [
     "examine",
     "judge",
@@ -12036,6 +13306,7 @@
    "also": [
     "seldom"
    ],
+   "level": "Hard",
    "confusable": [
     "rare",
     "unusual"
@@ -12075,6 +13346,7 @@
     "continuously",
     "continually"
    ],
+   "level": "Hard",
    "confusable": [
     "constant",
     "frequently"
@@ -12114,6 +13386,7 @@
    "also": [
     "frighten"
    ],
+   "level": "Hard",
    "confusable": [
     "frighten",
     "hurt",
@@ -12151,6 +13424,7 @@
    "also": [
     "shriek"
    ],
+   "level": "Hard",
    "confusable": [
     "shout"
    ],
@@ -12175,6 +13449,7 @@
      "tr": "Yasa kirliliği azaltmayı amaçlıyor."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varış, geliş",
@@ -12197,6 +13472,7 @@
      "tr": "Bütün mobilya çok eskiydi."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "sessizlik",
@@ -12228,6 +13504,7 @@
    "also": [
     "slowly"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "yaklaşık olarak",
@@ -12260,6 +13537,7 @@
    "also": [
     "extraordinary"
    ],
+   "level": "Hard",
    "confusable": [
     "excellent",
     "impressive"
@@ -12294,6 +13572,7 @@
    "also": [
     "invite"
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "varış, geliş",
@@ -12325,6 +13604,7 @@
    "also": [
     "scare"
    ],
+   "level": "Hard",
    "confusable": [
     "scare",
     "threaten"
@@ -12365,6 +13645,7 @@
    "also": [
     "adapt"
    ],
+   "level": "Hard",
    "confusable": [
     "adapt",
     "adopt"
@@ -12393,6 +13674,7 @@
      "tr": "Yaratıcı bir çözüme ihtiyacımız var."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "minnettar",
@@ -12421,6 +13703,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [
     "currently",
     "recent"
@@ -12439,20 +13722,31 @@
    "examples": [
     {
      "en": "She [overcame] her fear.",
-     "tr": "Korkusunun üstesinden geldi."
+     "tr": "Korkusunun üstesinden geldi.",
+     "also": [
+      "conquered",
+      "beat"
+     ]
     },
     {
      "en": "We can [overcome] this problem.",
-     "tr": "Bu sorunun üstesinden gelebiliriz."
+     "tr": "Bu sorunun üstesinden gelebiliriz.",
+     "also": [
+      "solve",
+      "beat"
+     ]
     }
    ],
+   "level": "Hard",
    "confusable": [
     "achieve",
     "acquire",
+    "beat",
     "cope",
     "earn",
     "gain",
     "handle",
+    "solve",
     "struggle",
     "succeed"
    ],
@@ -12483,6 +13777,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "danışmak",
@@ -12512,6 +13807,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "değerlendirmek",
@@ -12531,9 +13827,16 @@
     },
     {
      "en": "He [behaved] like a child.",
-     "tr": "Çocuk gibi davrandı."
+     "tr": "Çocuk gibi davrandı.",
+     "also": [
+      "acted"
+     ]
     }
    ],
+   "also": [
+    "act"
+   ],
+   "level": "Easy",
    "confusable": [
     "treat"
    ],
@@ -12567,6 +13870,7 @@
    "also": [
     "bother"
    ],
+   "level": "Hard",
    "confusable": [
     "bother",
     "upset"
@@ -12592,6 +13896,7 @@
      "tr": "Program çocuk yoksulluğuyla mücadele ediyor."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "suç, kusur",
@@ -12626,6 +13931,7 @@
    "also": [
     "correct"
    ],
+   "level": "Hard",
    "confusable": [
     "approximately",
     "precise"
@@ -12655,6 +13961,7 @@
      "tr": "Altının keşfi kasabayı değiştirdi."
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "zayıflık, zayıf yön",
@@ -12681,6 +13988,7 @@
     "en": "He apologized [for] being late.",
     "tr": "Geç kaldığı için özür diledi."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "pişman olmak",
@@ -12696,18 +14004,31 @@
    "examples": [
     {
      "en": "I [admire] her courage.",
-     "tr": "Cesaretine hayranım."
+     "tr": "Cesaretine hayranım.",
+     "also": [
+      "appreciate",
+      "respect"
+     ]
     },
     {
      "en": "Everyone [admired] his work.",
-     "tr": "Herkes onun işine hayran oldu."
+     "tr": "Herkes onun işine hayran oldu.",
+     "also": [
+      "respected",
+      "praised",
+      "loved"
+     ]
     }
    ],
    "pair": {
     "en": "I admire him [for] his honesty.",
     "tr": "Dürüstlüğü için ona hayranım."
    },
-   "confusable": [],
+   "level": "Hard",
+   "confusable": [
+    "appreciate",
+    "respect"
+   ],
    "wrong": [
     "uyum sağlamak; uyarlamak",
     "rahatsız etmek; (uykuyu, işi) bölmek"
@@ -12739,6 +14060,7 @@
    "also": [
     "adjust"
    ],
+   "level": "Hard",
    "confusable": [
     "adjust",
     "adopt"
@@ -12777,6 +14099,7 @@
    "also": [
     "save"
    ],
+   "level": "Hard",
    "confusable": [
     "escape",
     "protect"
@@ -12807,6 +14130,7 @@
     "tr": "Arabamı sattığıma pişmanım.",
     "hint": "sell"
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "yaralamak",
@@ -12832,6 +14156,10 @@
      ]
     }
    ],
+   "also": [
+    "oppose"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "cesaret etmek",
@@ -12854,6 +14182,7 @@
      "tr": "Mektubu açmaya cesaret edemedi."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "yerine getirmek",
@@ -12886,6 +14215,7 @@
    "also": [
     "permit"
    ],
+   "level": "Easy",
    "confusable": [
     "approve",
     "permit"
@@ -12911,6 +14241,7 @@
      "tr": "Görünür bir hasar yoktu."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "doğru, hatasız",
@@ -12933,6 +14264,7 @@
      "tr": "Müzenin etkileyici bir koleksiyonu var."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "excellent",
     "remarkable"
@@ -12961,6 +14293,7 @@
      "tr": "Toplumdaki farkındalık artıyor."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kirlilik",
@@ -12989,6 +14322,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "pişman olmak",
@@ -13017,6 +14351,7 @@
    "also": [
     "consensus"
    ],
+   "level": "Hard",
    "confusable": [
     "agreement",
     "cooperation"
@@ -13042,6 +14377,7 @@
      "tr": "Ağlamayı zayıflık işareti sayardı."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "weak"
    ],
@@ -13075,6 +14411,7 @@
    "also": [
     "shame"
    ],
+   "level": "Hard",
    "confusable": [
     "ashamed"
    ],
@@ -13112,6 +14449,7 @@
    "also": [
     "compliment"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "utandırmak",
@@ -13143,6 +14481,7 @@
    "also": [
     "amuse"
    ],
+   "level": "Hard",
    "confusable": [
     "engage"
    ],
@@ -13176,6 +14515,7 @@
    "also": [
     "hurt"
    ],
+   "level": "Hard",
    "confusable": [
     "damage",
     "hurt"
@@ -13205,6 +14545,7 @@
     "en": "I disagree [with] your plan.",
     "tr": "Planınla aynı fikirde değilim."
    },
+   "level": "Easy",
    "confusable": [
     "argue",
     "deny"
@@ -13239,6 +14580,7 @@
    "also": [
     "surpass"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "tereddüt etmek",
@@ -13272,6 +14614,7 @@
     "dependable",
     "trustworthy"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "doğru, hatasız",
@@ -13287,13 +14630,17 @@
    "examples": [
     {
      "en": "The elevator is closed for [maintenance].",
-     "tr": "Asansör bakım nedeniyle kapalı."
+     "tr": "Asansör bakım nedeniyle kapalı.",
+     "also": [
+      "repairs"
+     ]
     },
     {
      "en": "Old houses need a lot of [maintenance].",
      "tr": "Eski evler çok bakım ister."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "kirlilik",
@@ -13320,6 +14667,7 @@
     "en": "He pretended [to] sleep.",
     "tr": "Uyuyormuş gibi yaptı."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "icat etmek",
@@ -13357,6 +14705,7 @@
    "also": [
     "stern"
    ],
+   "level": "Hard",
    "confusable": [
     "tough"
    ],
@@ -13381,6 +14730,7 @@
      "tr": "Bahçesini yıllarca ihmal etti."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "ignore"
    ],
@@ -13414,6 +14764,7 @@
    "also": [
     "collaboration"
    ],
+   "level": "Hard",
    "confusable": [
     "agreement",
     "compromise"
@@ -13439,6 +14790,7 @@
      "tr": "Umarım yarın görüşürüz."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "yavaş yavaş, giderek",
@@ -13458,9 +14810,14 @@
     },
     {
      "en": "They [invented] a new way to clean water.",
-     "tr": "Suyu temizlemek için yeni bir yöntem icat ettiler."
+     "tr": "Suyu temizlemek için yeni bir yöntem icat ettiler.",
+     "also": [
+      "found",
+      "developed"
+     ]
     }
    ],
+   "level": "Easy",
    "confusable": [],
    "wrong": [
     "aynı fikirde olmamak",
@@ -13487,6 +14844,7 @@
     "en": "Don't hesitate [to] call me.",
     "tr": "Beni aramaktan çekinme."
    },
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "özetlemek",
@@ -13516,6 +14874,7 @@
      ]
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "davet, davetiye",
@@ -13548,6 +14907,7 @@
    "also": [
     "use"
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "özetlemek",
@@ -13584,6 +14944,7 @@
    "also": [
     "worried"
    ],
+   "level": "Hard",
    "confusable": [
     "worry"
    ],
@@ -13607,10 +14968,14 @@
      ]
     },
     {
-     "en": "She looked at me in [confusion].",
-     "tr": "Bana şaşkın şaşkın baktı."
+     "en": "There was some [confusion] about the date.",
+     "tr": "Tarih konusunda biraz karışıklık oldu."
     }
    ],
+   "also": [
+    "chaos"
+   ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "davet, davetiye",
@@ -13645,6 +15010,7 @@
     "real",
     "authentic"
    ],
+   "level": "Hard",
    "confusable": [
     "honest",
     "truth"
@@ -13670,6 +15036,7 @@
      "tr": "Kauçuk esnek bir malzemedir."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "doğru, hatasız",
@@ -13702,6 +15069,7 @@
    "also": [
     "exact"
    ],
+   "level": "Hard",
    "confusable": [
     "accurate",
     "approximately"
@@ -13727,6 +15095,7 @@
      "tr": "Tanımadığım biri çantaları taşımama yardım etti."
     }
    ],
+   "level": "Hard",
    "confusable": [
     "strange"
    ],
@@ -13754,6 +15123,7 @@
      "tr": "Toplantıyı bir sayfada özetledi."
     }
    ],
+   "level": "Hard",
    "confusable": [],
    "wrong": [
     "aynı fikirde olmamak",
@@ -13783,6 +15153,7 @@
     "en": "I'm ashamed [of] what I said.",
     "tr": "Söylediğimden utanıyorum."
    },
+   "level": "Hard",
    "confusable": [
     "embarrass"
    ],

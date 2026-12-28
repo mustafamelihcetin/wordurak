@@ -16,7 +16,7 @@ namespace Wordurak.Ui;
 /// <param name="ShowInFolder">Dosyayı klasöründe seçili gösterir.</param>
 /// <param name="Install">İnmiş sürümü kurar ve programı yeniden açar.</param>
 internal sealed record Host(
-    Autostart Autostart, CrashReport Crash, bool HasVoice, Action<Corner> MoveTo, Action Apply, Action<string> Open, Action<string> ShowInFolder,
+    IAutostart Autostart, CrashReport Crash, bool HasVoice, Action<Corner> MoveTo, Action Apply, Action<string> Open, Action<string> ShowInFolder,
     Updates Updates, Action Install);
 
 /// <summary>Programın tek olağan penceresi: ilk soru, ayarlar, kelimeler ve seviye ölçümü.</summary>

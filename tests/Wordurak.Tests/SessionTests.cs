@@ -347,7 +347,8 @@ public sealed class SessionTests : IDisposable
         var retry = _session.Submit("discus");
         Assert.Equal((false, "Bir harf eksik."), (retry.IsFinal, retry.Message));
 
-        Assert.Equal("Oldu.", _session.Submit("discuss").Message);
+        var second = _session.Submit("discuss");
+        Assert.Equal(("Oldu.", "Pekişsin diye yarın bir kez daha sorarım."), (second.Message, second.WhatNext));
         Assert.Equal((3, LocalMidnight(1), null), (entry.Step, entry.Due, entry.WrongTry));
     }
 
@@ -375,6 +376,36 @@ public sealed class SessionTests : IDisposable
         Assert.Null(entry.WrongTry);
         Assert.Equal("Doğru.", _session.Submit("suppose").Message);
         Assert.Equal(4, entry.Step);
+    }
+
+    [Fact]
+    public void Baska_harfle_baslayan_yanit_bir_kez_hak_yakmaz()
+    {
+        var entry = Put("discuss", 3);
+        var first = _session.Submit("talk");
+        Assert.Equal((false, "Aradığım kelime “d” ile başlıyor.", "d _ _ _ _ _ _"), (first.IsFinal, first.Message, first.Pattern));
+        Assert.Null(entry.WrongTry);
+        Assert.False(_session.Submit("speak").IsFinal);
+        Assert.Equal("speak", entry.WrongTry);
+        Assert.True(_session.Submit("chat").IsFinal);
+        Assert.Equal(3, entry.Step);
+    }
+
+    [Fact]
+    public void Son_yanlista_bicimin_nedeni_de_soylenir()
+    {
+        Put("discuss", 4);
+        Assert.Equal("Kelime doğru. Burada -ed'li biçimi gerekiyor.", _session.Submit("discuss").Message);
+        Assert.Equal("Doğrusu “discussed”. Burada -ed'li biçimi gerekiyor.", _session.Submit("discusses").Message);
+    }
+
+    [Fact]
+    public void Kolay_secenin_ilk_uc_kelimesi_ellidir()
+    {
+        var book = WordBook.Load();
+        Assert.Equal(["notice", "avoid", "worry"], LevelCheck.NewWordOrder(book.Words, Level.Easy).Take(3).Select(w => w.Text));
+        Assert.All(new[] { "borrow", "empty", "hate", "furniture", "illness" }, w => Assert.Equal(Level.Easy, book.Find(w)!.Level));
+        Assert.All(new[] { "seek", "reveal", "extent", "assume" }, w => Assert.Equal(Level.Medium, book.Find(w)!.Level));
     }
 
     [Fact]
@@ -436,7 +467,7 @@ public sealed class SessionTests : IDisposable
 
     [Theory]
     [InlineData("discus", "discuss")]
-    [InlineData("qqq", "qqq")]
+    [InlineData("damage", "damage")]
     [InlineData("")]
     public void Bunu_biliyorum_ilk_denemede_dogru_degilse_1_adimdan_surer(params string[] answers)
     {
@@ -665,9 +696,13 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
-    public void Seviye_siniri_sabit_siklik_sirasidir_liste_buyuyunce_kaymaz()
+    public void Seviye_elle_verilir_icindeki_sira_sikliktir_ve_en_yakin_seviyeyle_surer()
     {
-        Word[] words = [.. new[] { 1, 1200, 1201, 1900, 1901, 2809 }.Select(rank => TestBook.Filler($"w{rank}", rank))];
+        Word[] words =
+        [
+            .. new[] { (1, Level.Easy), (1200, Level.Easy), (1201, Level.Medium), (1900, Level.Medium), (1901, Level.Hard), (2809, Level.Hard) }
+                .Select(w => TestBook.Filler(w.Item2, $"w{w.Item1}", w.Item1)),
+        ];
         IEnumerable<int> Ranks(Level level) => LevelCheck.WordsOf(words, level).Select(w => w.Rank);
         Assert.Equal([1, 1200], Ranks(Level.Easy));
         Assert.Equal([1201, 1900], Ranks(Level.Medium));
@@ -683,8 +718,8 @@ public sealed class SessionTests : IDisposable
     [InlineData(0, 5, 0, 5)]
     public void Olcum_duzeyde_az_kelime_varken_de_calisir(int easy, int medium, int hard, int expectedQuestions)
     {
-        IEnumerable<Word> Some(int count, int rank) => Enumerable.Range(rank, count).Select(r => TestBook.Filler($"w{r}", r));
-        Word[] words = [.. Some(easy, 1), .. Some(medium, 1201), .. Some(hard, 1901)];
+        IEnumerable<Word> Some(Level level, int count, int rank) => Enumerable.Range(rank, count).Select(r => TestBook.Filler(level, $"w{r}", r));
+        Word[] words = [.. Some(Level.Easy, easy, 1), .. Some(Level.Medium, medium, 1201), .. Some(Level.Hard, hard, 1901)];
         var questions = LevelCheck.Questions(words);
         Assert.Equal(expectedQuestions, questions.Distinct().Count());
         Assert.Equal(expectedQuestions, questions.Count);
@@ -843,7 +878,7 @@ public sealed class SessionTests : IDisposable
         }
 
         _session.MoveOn();
-        Assert.Equal(Level.Hard, LevelCheck.LevelOf(Current.Word));
+        Assert.Equal(Level.Hard, Current.Word.Level);
         Assert.Equal("", _session.Notice);
 
         Assert.Equal("İleri bitti, Orta kelimelerle sürüyoruz.", NextDay());
@@ -878,7 +913,7 @@ public sealed class SessionTests : IDisposable
             [2] = "Harflerinden kurabiliyorsun. Yarın yazmanı isteyeceğim.",
             [3] = "Yazabiliyorsun. 3 gün sonra cümlede soracağım.",
             [4] = "Cümlede doğru yazabiliyorsun. 7 gün sonra cümlede soracağım.",
-            [5] = "Cümlede kullanabiliyorsun. 14 gün sonra yazmanı isteyeceğim.",
+            [5] = "Cümlede doğru yazabiliyorsun. 14 gün sonra yazmanı isteyeceğim.",
             [6] = "Öğrendin. 30 gün sonra son kez soracağım.",
             [7] = "Öğrendin. Artık sormayacağım.",
         };

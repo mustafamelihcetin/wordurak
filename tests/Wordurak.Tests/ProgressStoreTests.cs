@@ -65,6 +65,25 @@ public sealed class ProgressStoreTests : IDisposable
     /// sürüm onu aynı kelime, adım ve ayarla açmak zorundadır.
     /// </summary>
     [Fact]
+    public void Github_surumunun_ilerlemesi_bir_kez_tasinir_eskisi_degismez()
+    {
+        _store.Save(WithStep(4));
+        var old = File.ReadAllBytes(Main);
+        var folder = Path.Combine(_folder, "store");
+        ProgressStore.CopyOnce(_folder, folder);
+        var store = new ProgressStore(folder, new TestClock());
+        Assert.Equal(4, store.Load().Words["discuss"].Step);
+
+        store.Save(WithStep(5));
+        ProgressStore.CopyOnce(_folder, folder); // ikinci açılış yeni kaydı ezmez
+        Assert.Equal(5, store.Load().Words["discuss"].Step);
+        Assert.Equal(old, File.ReadAllBytes(Main));
+
+        ProgressStore.CopyOnce(Path.Combine(_folder, "yok"), Path.Combine(_folder, "bos"));
+        Assert.False(Directory.Exists(Path.Combine(_folder, "bos")));
+    }
+
+    [Fact]
     public void Yayimlanmis_kayit_bicimi_her_surumde_acilir()
     {
         using (var sample = typeof(ProgressStoreTests).Assembly.GetManifestResourceStream("saved-v2.json")!)

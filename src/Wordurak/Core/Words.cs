@@ -14,20 +14,26 @@ public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOn
     public string Plain => Before + Answer + After;
 }
 
+/// <param name="Pos">Sözcük türü: n, v, adj, adv, prep, conj.</param>
+/// <param name="Level">Elle verilir: sık geçen kelime kolay kelime demek değildir (seek sık ama zor, borrow seyrek ama kolay).</param>
 /// <param name="Pair">Kelimenin yanında gelen ilgeci ya da biçimi soran cümle; her kelimede yoktur.</param>
 /// <param name="Confusable">Karışmasın diye aynı günlerde tanıtılmayan kelimeler. Yanıt denetiminde yeri yoktur.</param>
 /// <param name="Also">Yalnız Türkçesinden yazılırken anlamca doğru ama aranmayan yanıtlar.</param>
 /// <param name="Wrong">Seçeneklerdeki yanlış anlamlar.</param>
+/// <param name="First">Seviyeye başlayanın ilk kelimelerinden kaçıncısı: kısa ve notu hemen işe yarayanlar.</param>
 public sealed record Word(
     [property: System.Text.Json.Serialization.JsonPropertyName("word")] string Text,
     int Rank,
+    string Pos,
+    Level Level,
     string Tr,
     string Note,
     IReadOnlyList<Sentence> Examples,
     IReadOnlyList<string> Confusable,
     IReadOnlyList<string> Wrong,
     IReadOnlyList<string>? Also = null,
-    Sentence? Pair = null)
+    Sentence? Pair = null,
+    int? First = null)
 {
     /// <summary>Kelimenin listemizde geçen bütün biçimleri: discuss, discussed.</summary>
     public IEnumerable<string> Forms => Examples.Select(e => e.Answer).Prepend(Text);

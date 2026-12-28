@@ -22,8 +22,10 @@ public enum MarkKind
 public readonly record struct LetterMark(char Letter, MarkKind Kind);
 
 /// <summary>Yazılan yanıtın denetimi: doğru mu, değilse nesi yanlış.</summary>
-/// <param name="Pattern">Yalnız <see cref="Verdict.Also"/> için: aranan kelimenin ilk harfi ve harf sayısı.</param>
-public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<LetterMark> Marks, string Pattern = "")
+/// <param name="Pattern">Aranan kelimenin ilk harfi ve harf sayısı; harfleri göstermenin işe yaramadığı yanıtlarda.</param>
+/// <param name="Reason">Kelime doğru, biçimi yanlışsa nedeni; doğrusu gösterilirken de söylenir.</param>
+public sealed record AnswerCheck(
+    Verdict Verdict, string Message, IReadOnlyList<LetterMark> Marks, string Pattern = "", string Reason = "")
 {
     public static AnswerCheck Run(WordBook book, Exercise exercise, string typed)
     {
@@ -37,11 +39,9 @@ public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<
         if (exercise.Gap?.Accept is { } accept && accept.Select(Normalize).Contains(typed))
             return new(Verdict.Right, $"“{typed}” da olur, yaygını “{exercise.Answer}”.", []);
 
+        var pattern = string.Join(' ', accepted[0].Select((letter, i) => i == 0 ? letter : '_'));
         if (exercise.Also.Select(Normalize).Contains(typed))
-        {
-            var pattern = string.Join(' ', accepted[0].Select((letter, i) => i == 0 ? letter : '_'));
             return new(Verdict.Also, "Bu da olur, ama aradığım başka bir kelime.", [], pattern);
-        }
 
         if (exercise.Kind == ExerciseKind.Build)
         {
@@ -49,16 +49,48 @@ public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<
                 [.. typed.Zip(accepted[0], (t, a) => new LetterMark(t, t == a ? MarkKind.Right : MarkKind.Wrong))]);
         }
 
-        IEnumerable<string> forms = exercise.AsksPair ? [exercise.Word.Pair!.Hint ?? ""] : exercise.Word.Forms;
-        if (forms.SelectMany(f => WithVariants(book, f)).Contains(typed))
+        if (exercise.AsksPair)
         {
-            return new(Verdict.Wrong, exercise.Gap is null
-                ? "Kelime doğru, burada yalın hâli gerekiyor."
-                : "Kelime doğru, bu cümlede biçimi değişiyor.", []);
+            if (exercise.Word.Pair!.Hint is { } hint && WithVariants(book, hint).Contains(typed))
+                return new(Verdict.Wrong, "Kelime doğru, bu cümlede biçimi değişiyor.", []);
+        }
+        else if (exercise.Word.Forms.SelectMany(f => WithVariants(book, f)).Concat(WithVariants(book, exercise.Word.Text).SelectMany(Derived)).Contains(typed))
+        {
+            var reason = FormReason(exercise.Word, accepted[0]);
+            return new(Verdict.Wrong, "Kelime doğru. " + reason, [], Reason: reason);
         }
 
-        return Compare(typed, accepted.MinBy(a => Distances(typed, a)[typed.Length, a.Length])!);
+        var check = Compare(typed, accepted.MinBy(a => Distances(typed, a)[typed.Length, a.Length])!);
+        // Harfleri göstermeye değmeyecek kadar uzak yanıt. Tek ilgeç sorulurken kalıp yanıtı ele verirdi.
+        if (check.Marks.Count > 0 || exercise.AsksPair)
+            return check;
+        // Karşılık listesi eksik olabilir: ipucundaki harfle başlamayan yanıt, başka bir doğru kelime sayılır.
+        return typed[0] != accepted[0][0]
+            ? new(Verdict.Also, $"Aradığım kelime “{accepted[0][0]}” ile başlıyor.", [], pattern)
+            : check with { Pattern = pattern };
     }
+
+    /// <summary>Bu kelimeden kurallı biçimde türeyenler; "catched" gibi yanlış kurulmuş olanlar da.</summary>
+    private static IEnumerable<string> Derived(string word)
+    {
+        List<string> stems = [word];
+        if (word.EndsWith('e'))
+            stems.Add(word[..^1]);
+        if (word.EndsWith('y'))
+            stems.Add(word[..^1] + "i");
+        return stems.SelectMany(stem => new[] { "es", "d", "ed", "ing" }.Select(ending => stem + ending))
+            .Concat([word + word[^1] + "ed", word + word[^1] + "ing"])
+            .Concat(word.EndsWith('s') ? [] : [word + "s"]);
+    }
+
+    /// <summary>Cümle neden bu biçimi istiyor. "Geçmiş" denmez: aynı biçim edilgen cümlede de geçer.</summary>
+    private static string FormReason(Word word, string answer) =>
+        answer == Normalize(word.Text) ? "Burada yalın hâli gerekiyor."
+        : answer.EndsWith("ing") ? "Burada -ing'li biçimi gerekiyor."
+        : answer.EndsWith("ed") ? "Burada -ed'li biçimi gerekiyor."
+        : !answer.EndsWith('s') ? "Buradaki biçimi düzensizdir, -ed almaz."
+        : word.Pos == "n" ? "Burada çoğulu gerekiyor."
+        : "Özne he, she ya da it; sonuna -s gelir.";
 
     /// <summary>Büyük-küçük harf, çevredeki boşluk ve sondaki noktalama önemsizdir; Türkçe klavyenin ı ve İ'si i sayılır.</summary>
     public static string Normalize(string text) => text

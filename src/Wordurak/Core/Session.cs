@@ -195,7 +195,7 @@ public sealed class Session
                 return Retry(check);
 
             default:
-                return GiveUp();
+                return Finish(passed: false, $"Doğrusu “{exercise.Answer}”. {check.Reason}".Trim(), showNote: true);
         }
     }
 
@@ -272,7 +272,7 @@ public sealed class Session
             2 => "Harflerinden kurabiliyorsun.",
             3 => "Yazabiliyorsun.",
             4 => "Cümlede doğru yazabiliyorsun.",
-            _ => "Cümlede kullanabiliyorsun.",
+            _ => word.Pair is null ? "Cümlede doğru yazabiliyorsun." : "Eşiyle yazabiliyorsun.",
         };
         if (entry.Finished)
             return $"{ability} Artık sormayacağım.";
@@ -307,7 +307,7 @@ public sealed class Session
     {
         if (Current is not { Step: 1 } current)
             return null;
-        var next = LevelCheck.LevelOf(current.Word);
+        var next = current.Word.Level;
         var earlier = LevelCheck.LevelOrder(_progress.Settings.Level).TakeWhile(l => l != next).ToList();
         // Karışmasın diye bekletilen kelime varsa seviye bitmiş değildir.
         if (earlier.Count == 0 || earlier.Any(l => LevelCheck.WordsOf(_book.Words, l).Any(w => !_progress.Words.ContainsKey(w.Text))))
@@ -338,7 +338,7 @@ public sealed class Session
         Save();
 
         var rest = Rest;
-        return new(true, message, [], showNote, WhatNext(entry), rest.CanContinue ? null : rest, IsRight: isRight);
+        return new(true, message, [], showNote, isRight && !passed ? "Pekişsin diye yarın bir kez daha sorarım." : WhatNext(entry), rest.CanContinue ? null : rest, IsRight: isRight);
     }
 
     private string WhatNext(WordProgress entry)

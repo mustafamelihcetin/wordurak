@@ -9,7 +9,7 @@ namespace Wordurak.Ui;
 /// <summary>İlk açılıştaki tek soru.</summary>
 internal partial class WelcomePage : UserControl
 {
-    public WelcomePage(Autostart autostart)
+    public WelcomePage(IAutostart autostart)
     {
         InitializeComponent();
         AutostartSwitch.IsChecked = autostart.IsEnabled;

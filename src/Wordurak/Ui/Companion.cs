@@ -41,7 +41,7 @@ internal sealed class Companion : IDisposable
 
     /// <param name="installAfterExit">(yeniden aç, ayarları göster) => kurucu başladı.</param>
     public Companion(
-        WordBook book, Session session, Autostart autostart, CrashReport crash, Updates updates, Func<bool, bool, bool> installAfterExit)
+        WordBook book, Session session, IAutostart autostart, CrashReport crash, Updates updates, Func<bool, bool, bool> installAfterExit)
     {
         (_book, _session, _updates, _installAfterExit) = (book, session, updates, installAfterExit);
         _updates.Changed += () => _window?.Refresh();

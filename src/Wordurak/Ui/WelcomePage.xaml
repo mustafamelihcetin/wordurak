@@ -4,7 +4,7 @@
     <StackPanel>
         <TextBlock FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Text="Nereden başlayalım?" />
         <TextBlock Margin="0,8,0,0" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}"
-                   Text="Kelime ekranın sağ altında durur. Üstüne gelince kart açılır." />
+                   Text="İngilizce kelimeler ekranın sağ altında durur. Üstüne gelince soru açılır, yanıtlayarak öğrenirsin." />
         <StackPanel x:Name="Levels" Margin="0,24,0,0" />
         <Button x:Name="TestButton" Margin="0,8,0,0" Padding="0,4" HorizontalAlignment="Left" FontSize="13"
                 Style="{DynamicResource PlainButton}" Foreground="{DynamicResource Accent}" Content="Emin değilim, 20 soruyla bul" />

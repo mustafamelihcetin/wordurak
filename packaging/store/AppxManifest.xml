@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Taslak. Depoda yeri: packaging/store/AppxManifest.xml
+  PARTNER-CENTER- ile başlayan üç değer, Partner Center > Product identity sayfasından harfi harfine alınır
+  (büyük-küçük harf ve boşluk önemlidir). Sürümü paketleme betiği yazar; ilk sayı 0, son sayı 0'dan başka olamaz.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap5 rescap">
+
+  <Identity
+    Name="PARTNER-CENTER-IDENTITY-NAME"
+    Publisher="CN=PARTNER-CENTER-PUBLISHER-ID"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Wordurak</DisplayName>
+    <PublisherDisplayName>PARTNER-CENTER-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <Description>Ekranın köşesinde duran, İngilizce kelime öğreten küçük program.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <!-- Arayüz yalnız Türkçe. İngilizce arayüz gelmeden en-US eklenmez (politika 10.7). -->
+  <Resources>
+    <Resource Language="tr-TR" />
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!-- internetClient yok: Store kopyası ağa bağlanmaz. -->
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="Wordurak" Executable="Wordurak.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Wordurak"
+        Description="Ekranın köşesinde duran, İngilizce kelime öğreten küçük program."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Kapalı gelir; kullanıcı ilk pencerede ya da Ayarlar'da açar. -->
+        <uap5:Extension Category="windows.startupTask" Executable="Wordurak.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="WordurakStartup" Enabled="false" DisplayName="Wordurak" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

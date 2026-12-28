@@ -59,7 +59,7 @@ public sealed class AnswerCheckTests
     [InlineData("dicsuss", "Sırası karışmış.", "di(c)(s)uss")]
     [InlineData("dscus", "Birkaç harf eksik.")]
     [InlineData("diskas", "Birkaç harf farklı.")]
-    [InlineData("table", "Bu değil.", "")]
+    [InlineData("damage", "Bu değil.", "")]
     public void Yanlisin_yeri_ve_turu_soylenir(string typed, string message, string? marks = null)
     {
         var check = Check("discuss", 3, typed);
@@ -71,9 +71,44 @@ public sealed class AnswerCheckTests
     [Fact]
     public void Yalin_hal_yazilinca_bicimin_degistigi_soylenir()
     {
-        Assert.Equal("Kelime doğru, bu cümlede biçimi değişiyor.", Check("discuss", 4, "discuss").Message);
-        Assert.Equal("Kelime doğru, burada yalın hâli gerekiyor.", Check("discuss", 3, "discussed").Message);
+        Assert.Equal("Kelime doğru. Burada -ed'li biçimi gerekiyor.", Check("discuss", 4, "discuss").Message);
+        Assert.Equal("Kelime doğru. Burada -ed'li biçimi gerekiyor.", Check("discuss", 4, "discusses").Message);
+        Assert.Equal("Kelime doğru. Burada yalın hâli gerekiyor.", Check("discuss", 3, "discussed").Message);
+        Assert.Equal("d _ _ _ _ _ _", Check("discuss", 3, "damage").Pattern);
         Assert.Equal("Kelime doğru, bu cümlede biçimi değişiyor.", Check("avoid", 5, "eat").Message);
+    }
+
+    [Theory]
+    [InlineData("catch", "catched", "Buradaki biçimi düzensizdir, -ed almaz.")]
+    [InlineData("forget", "forgetted", "Buradaki biçimi düzensizdir, -ed almaz.")]
+    [InlineData("worry", "worry", "Özne he, she ya da it; sonuna -s gelir.")]
+    [InlineData("skill", "skill", "Burada çoğulu gerekiyor.")]
+    [InlineData("prepare", "prepared", "Burada -ing'li biçimi gerekiyor.")]
+    [InlineData("contain", "contain", "Burada -ed'li biçimi gerekiyor.")]
+    [InlineData("affect", "affects", "Burada yalın hâli gerekiyor.")]
+    public void Bicim_hatasinin_nedeni_soylenir(string word, string typed, string reason)
+    {
+        var check = AnswerCheck.Run(_realBook, new Exercise(_realBook.Find(word)!, 4), typed);
+        Assert.Equal((Verdict.Wrong, "Kelime doğru. " + reason), (check.Verdict, check.Message));
+    }
+
+    [Fact]
+    public void Cekimli_her_boslukta_yalin_hal_nedeniyle_birlikte_geri_cevrilir()
+    {
+        var inflected = 0;
+        foreach (var word in _realBook.Words)
+        {
+            foreach (var exercise in new[] { new Exercise(word, 4), new Exercise(word, 5) })
+            {
+                if (exercise.AsksPair || AnswerCheck.Normalize(exercise.Answer) == word.Text)
+                    continue;
+                inflected++;
+                var check = AnswerCheck.Run(_realBook, exercise, word.Text);
+                Assert.StartsWith("Kelime doğru. ", check.Message);
+                Assert.NotEqual("Burada yalın hâli gerekiyor.", check.Reason);
+            }
+        }
+        Assert.True(inflected > 150);
     }
 
     [Fact]
@@ -104,7 +139,7 @@ public sealed class AnswerCheckTests
     [Fact]
     public void Anlamdas_yanit_yalniz_kendi_sorusunda_gecerlidir()
     {
-        Assert.Equal("Bu değil.", Check("apologize", 4, "sorry").Message); // He never sorry to her
+        Assert.Equal("Aradığım kelime “a” ile başlıyor.", Check("apologize", 4, "sorry").Message); // He never sorry to her
         Assert.Equal(Verdict.Wrong, Check("silence", 5, "with").Verdict); // with silence
 
         foreach (var word in _realBook.Words)
@@ -117,7 +152,7 @@ public sealed class AnswerCheckTests
             foreach (var other in lists.Values.SelectMany(l => l ?? []).Distinct())
             {
                 foreach (var (step, own) in lists)
-                    Assert.Equal(own?.Contains(other) == true, Check(word, step, other).Verdict == Verdict.Also);
+                    Assert.Equal(own?.Contains(other) == true, Check(word, step, other).Message.StartsWith("Bu da olur"));
             }
         }
     }
@@ -127,7 +162,7 @@ public sealed class AnswerCheckTests
     {
         // "argue" ile "discuss" aynı günlerde tanıtılmaz ama biri ötekinin yerine doğru değildir.
         Assert.Contains("argue", _book.Find("discuss")!.Confusable);
-        Assert.Equal((Verdict.Wrong, "Bu değil."), (Check("discuss", 3, "argue").Verdict, Check("discuss", 3, "argue").Message));
+        Assert.Equal("Aradığım kelime “d” ile başlıyor.", Check("discuss", 3, "argue").Message);
     }
 
     [Fact]

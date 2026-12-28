@@ -24,8 +24,10 @@ internal sealed class GithubFeed : IUpdateFeed
     {
         // Adres derlemede sabitlenir; çalışırken değiştirilemez. Yalnız kurulum denemesi başka klasör verir.
         var address = typeof(GithubFeed).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "UpdateSource").Value!;
-        _manager = address.StartsWith("https://github.com/", StringComparison.Ordinal)
-            ? new UpdateManager(new GithubSource(address, accessToken: null, prerelease: false))
+        // GitHub'ın API'si aynı IP adresine saatte 60 istek verir ve o adresi bir mahalle paylaşıyor olabilir;
+        // sürüm dosyalarının indirildiği adreste böyle bir sınır yoktur.
+        _manager = address.StartsWith("https://", StringComparison.Ordinal)
+            ? new UpdateManager(new SimpleWebSource(address + "/releases/latest/download", new PlainDownloader()))
             : new UpdateManager(address);
     }
 
@@ -56,5 +58,12 @@ internal sealed class GithubFeed : IUpdateFeed
         {
             return false;
         }
+    }
+
+    /// <summary>Velopack adrese kurulu sürümü ve işlemci türünü ekler; GitHub bunları kullanmaz, gönderilmez.</summary>
+    private sealed class PlainDownloader : HttpClientFileDownloader
+    {
+        public override Task<string> DownloadString(string url, IDictionary<string, string>? headers = null, double timeout = 30) =>
+            base.DownloadString(url.Split('?')[0], headers, timeout);
     }
 }

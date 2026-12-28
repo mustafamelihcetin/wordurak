@@ -39,6 +39,22 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
         }
     }
 
+    /// <summary>
+    /// GitHub sürümünden Store sürümüne geçenin ilerlemesini bir kez taşır. Eski dosyaya dokunulmaz.
+    /// Kopyalanamazsa hata fırlatır: boş başlansaydı taşıma fırsatı bir daha gelmezdi.
+    /// </summary>
+    public static void CopyOnce(string from, string to)
+    {
+        var source = Path.Combine(from, "progress.json");
+        var target = Path.Combine(to, "progress.json");
+        if (File.Exists(target) || File.Exists(Path.Combine(to, "progress.backup.json")) || !File.Exists(source))
+            return;
+        Directory.CreateDirectory(to);
+        var temporary = target + ".new";
+        File.Copy(source, temporary, overwrite: true);
+        File.Move(temporary, target);
+    }
+
     public void Save(Progress progress)
     {
         progress.Version = Progress.CurrentVersion;

@@ -3,17 +3,23 @@ using Microsoft.Win32;
 
 namespace Wordurak.Win32;
 
+/// <summary>"Windows ile başlat" anahtarı.</summary>
+internal interface IAutostart
+{
+    /// <summary>Kaydın gerçek durumu. Yazma engellenirse atama sessizce boşa gider; okuyan bunu görür.</summary>
+    bool IsEnabled { get; set; }
+}
+
 /// <summary>"Windows ile başlat": yalnız bu kullanıcının Run anahtarına yazar.</summary>
 /// <param name="keyPath">HKEY_CURRENT_USER altındaki anahtar.</param>
 /// <param name="mayWrite">Deneme kopyasında false: gerçek kaydın yerini değiştirmesin.</param>
-internal sealed class Autostart(string keyPath, string exePath, bool mayWrite)
+internal sealed class Autostart(string keyPath, string exePath, bool mayWrite) : IAutostart
 {
     public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "Wordurak";
 
     private readonly string _command = $"\"{exePath}\"";
 
-    /// <summary>Kaydın gerçek durumu. Yazma engellenirse atama sessizce boşa gider; okuyan bunu görür.</summary>
     public bool IsEnabled
     {
         get => Read() == _command;

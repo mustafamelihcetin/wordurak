@@ -1,12 +1,12 @@
 namespace Wordurak.Core;
 
-/// <summary>Sıklık sırasına göre üç seviye ve hangisinin uygun olduğunu bulan 20 soruluk ölçüm.</summary>
+/// <summary>Üç seviye ve hangisinin uygun olduğunu bulan 20 soruluk ölçüm.</summary>
 public static class LevelCheck
 {
     private const double EnoughRight = 0.7;
 
     public static IReadOnlyList<Word> WordsOf(IReadOnlyList<Word> words, Level level) =>
-        [.. words.Where(w => LevelOf(w) == level)];
+        [.. words.Where(w => w.Level == level)];
 
     /// <summary>
     /// Önce seçili seviye. Bitince en yakın kolay seviye: İleri seçen kişi bir anda en kolay kelimelere
@@ -16,7 +16,8 @@ public static class LevelCheck
         Enum.GetValues<Level>().OrderBy(l => l <= chosen ? chosen - l : (int)l + (int)Level.Hard);
 
     public static IEnumerable<Word> NewWordOrder(IReadOnlyList<Word> words, Level chosen) =>
-        LevelOrder(chosen).SelectMany(level => WordsOf(words, level));
+        LevelOrder(chosen).SelectMany(level => WordsOf(words, level)
+            .OrderBy(w => w.First ?? int.MaxValue));
 
     public static string Name(this Level level) => level switch
     {
@@ -52,14 +53,6 @@ public static class LevelCheck
         }
         return Level.Hard;
     }
-
-    /// <summary>Sınırlar sabittir: listenin payına göre olsaydı her kelime eklenişinde kelimeler seviye değiştirirdi.</summary>
-    public static Level LevelOf(Word word) => word.Rank switch
-    {
-        <= 1200 => Level.Easy,
-        <= 1900 => Level.Medium,
-        _ => Level.Hard,
-    };
 
     private static IEnumerable<Word> Spread(IReadOnlyList<Word> words, int count) => words.Count <= count
         ? words
