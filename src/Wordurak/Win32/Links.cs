@@ -12,9 +12,12 @@ internal static class Links
     /// <summary>Windows'un masaüstü İngilizce sesi, İngilizce (ABD) dil paketiyle gelir.</summary>
     public const string LanguageSettings = "ms-settings:regionlanguage";
 
+    // Tam yol: yalnız ad verilseydi Windows önce exe'nin yanındaki explorer.exe'ye bakardı.
+    private static readonly string Explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+
     public static void Open(string address) => Start(new ProcessStartInfo(address) { UseShellExecute = true });
 
-    public static void ShowInFolder(string file) => Start(new ProcessStartInfo("explorer.exe", $"/select,\"{file}\""));
+    public static void ShowInFolder(string file) => Start(new ProcessStartInfo(Explorer, $"/select,\"{file}\""));
 
     private static void Start(ProcessStartInfo info)
     {

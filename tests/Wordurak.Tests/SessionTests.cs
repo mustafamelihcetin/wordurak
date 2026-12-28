@@ -861,6 +861,15 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
+    public void Harf_dizmeye_inen_kelimenin_satiri_yazabildigini_soylemez()
+    {
+        var entry = new WordProgress { Step = 5, LastPassed = 4 };
+        for (var i = 0; i < 4; i++)
+            Scheduler.Apply(entry, passed: false, _clock.Now, _clock.LocalTimeZone);
+        Assert.Equal((2, 1), (entry.Step, entry.LastPassed));
+    }
+
+    [Fact]
     public void Kelime_satirinda_yazan_gun_kelimenin_gercekten_geldigi_gundur()
     {
         var ability = new Dictionary<int, string>

@@ -21,6 +21,15 @@ internal sealed class SingleInstance : IDisposable
         // Windows yalnız kullanıcının az önce açtığı programa pencere öne getirme hakkı verir; hak devredilir.
         Native.AllowSetForegroundWindow(Native.ASFW_ANY);
         reopened.Set();
+        // Öteki kopya tam kapanıyorsa haberi duymaz; bu sürede kapanırsa yerine bu kopya geçer.
+        for (var tries = 0; tries < 15; tries++)
+        {
+            mutex.Dispose();
+            Thread.Sleep(100);
+            mutex = new Mutex(initiallyOwned: false, name, out isFirst);
+            if (isFirst)
+                return new SingleInstance(reopened, mutex);
+        }
         reopened.Dispose();
         mutex.Dispose();
         return null;

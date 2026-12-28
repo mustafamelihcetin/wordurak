@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Wordurak.Core;
 
 /// <summary>
@@ -13,7 +15,11 @@ public sealed class CrashReport(string folder)
     public void Write(object error, string programVersion, string windowsVersion, string userFolder, DateTimeOffset now)
     {
         // Klasör adı çoğu bilgisayarda kişinin adıdır; dosya herkese açık bir sayfaya eklenebilir.
-        var details = error.ToString()!.Replace(userFolder, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
+        // Önce bilinen yol, sonra kısa ad (MUSTAF~1) ve eğik çizgi gibi öteki yazımlar silinir.
+        var details = error.ToString()!;
+        if (userFolder.Length > 0)
+            details = details.Replace(userFolder, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
+        details = Regex.Replace(details, @"[a-z]:[\\/]+Users[\\/]+[^\\/\r\n'"":]+", "%USERPROFILE%", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         try
         {
             Directory.CreateDirectory(folder);

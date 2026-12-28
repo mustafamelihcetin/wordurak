@@ -135,6 +135,7 @@ public static class Scheduler
             else if (entry.Step > 2 && entry.Failures == FailuresBeforeHelp)
             {
                 entry.Step = 2;
+                entry.LastPassed = 1;
                 entry.Failures = 0;
             }
             Wait(entry, 1, steadyNow, zone);

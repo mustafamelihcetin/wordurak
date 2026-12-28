@@ -117,6 +117,31 @@ public sealed class SupportTests : IDisposable
     }
 
     [Fact]
+    public async Task Calisan_kopya_o_sirada_kapaniyorsa_yeni_kopya_yerine_gecer()
+    {
+        var name = $@"Local\WordurakTest-{Guid.NewGuid():N}";
+        var closing = SingleInstance.Claim(name)!;
+        var claim = Task.Run(() => SingleInstance.Claim(name));
+        await Task.Delay(300);
+        closing.Dispose();
+        using var next = await claim;
+        Assert.NotNull(next);
+    }
+
+    [Theory]
+    [InlineData(@"C:\Users\Ayse", @"at C:\Users\AYSEYI~1\AppData\Temp\x")]
+    [InlineData(@"C:\Users\Ayse Yilmaz", "file:///C:/Users/Ayse Yilmaz/x")]
+    [InlineData("", @"C:\Users\Ayse\x")]
+    public void Hata_dosyasinda_kullanici_adi_baska_yazimla_da_kalmaz(string userFolder, string error)
+    {
+        var crash = new CrashReport(_folder);
+        crash.Write(error, "1", "2", userFolder, DateTimeOffset.UnixEpoch);
+        var text = File.ReadAllText(crash.File);
+        Assert.Contains("%USERPROFILE%", text);
+        Assert.DoesNotContain("ayse", text, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void Hata_dosyasinda_surumler_vardir_kullanici_klasoru_yoktur()
     {
         var crash = new CrashReport(Path.Combine(_folder, "yok"));

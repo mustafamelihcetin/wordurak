@@ -250,10 +250,15 @@ public sealed class Session
     /// "Kelimelerim" sekmesinin listeleri, alfabe sırasında. Seviye ölçümünde bilinip daha hiç sorulmamış
     /// kelimeler yoktur: kullanıcı onlarla burada karşılaşmadı.
     /// </summary>
-    public ILookup<bool, Word> WordsByLearned() => _book.Words
-        .Where(w => _progress.Words.TryGetValue(w.Text, out var entry) && !entry.FromLevelTest)
-        .OrderBy(w => w.Text, StringComparer.Ordinal)
-        .ToLookup(w => _progress.Words[w.Text].Learned);
+    public ILookup<bool, Word> WordsByLearned()
+    {
+        // Saat az önce geri alındıysa listedeki günler ona göre yazılsın.
+        FollowClock(_clock.GetUtcNow());
+        return _book.Words
+            .Where(w => _progress.Words.TryGetValue(w.Text, out var entry) && !entry.FromLevelTest)
+            .OrderBy(w => w.Text, StringComparer.Ordinal)
+            .ToLookup(w => _progress.Words[w.Text].Learned);
+    }
 
     /// <summary>"Yazabiliyorsun. 4 gün sonra cümlede soracağım."</summary>
     public string StatusOf(Word word)
