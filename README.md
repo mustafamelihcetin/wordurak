@@ -103,7 +103,7 @@ Wordurak hesap istemez, başka programlarda yazdıklarını okumaz, senin hakkı
 
 Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez. Bir bağlantıya tıklarsan sayfayı program değil tarayıcın açar.
 
-İlerlemen yalnız kendi bilgisayarında, `%AppData%\Wordurak` klasöründedir.
+İlerlemen yalnız kendi bilgisayarında, `%AppData%\Wordurak` klasöründedir. Ayrıntısı: [gizlilik politikası](docs/gizlilik.md).
 
 ## Kaldırma
 

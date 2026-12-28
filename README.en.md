@@ -60,6 +60,10 @@ After an unexpected exit, settings shows one line about it the next time you sta
 
 The file is `%AppData%\Wordurak\last-error.txt`, renamed to `last-error.seen.txt` once you dismiss the line. It holds the error details and the app and Windows versions, not the name of your user folder.
 
+## Privacy
+
+Wordurak collects no personal data. See the [privacy policy](docs/privacy.md).
+
 ## Build
 
 You need Windows and the .NET 10 SDK.
