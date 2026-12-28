@@ -25,6 +25,12 @@ public static class Scheduler
 
     private const int LongestWaitDays = 30;
 
+    /// <summary>Aynı adımda art arda bu kadar başarısızlıkta kelime harf dizmeye iner.</summary>
+    private const int FailuresBeforeHelp = 4;
+
+    /// <summary>Seviye ölçümünden bir güne en çok bu kadar yoklama; yoksa hepsi iki hafta sonra aynı güne yığılırdı.</summary>
+    private const int LevelTestChecksPerDay = 3;
+
     /// <summary>
     /// Şeritteki yerine gösterilecek kelime; yoksa null. Sıra:
     /// 1. vakti gelmiş ve vakti geldiğinden beri hiç gösterilmemiş olanlar,
@@ -103,8 +109,14 @@ public static class Scheduler
     /// <param name="steadyNow"><see cref="Progress.SteadyTime"/>; saat gerideyken verilen yanıt, saat düzelince öne çekilmesin.</param>
     public static void Apply(WordProgress entry, bool passed, DateTimeOffset steadyNow, TimeZoneInfo zone)
     {
+        entry.FromLevelTest = false;
         if (passed)
         {
+            // Zaten bilinen kelime tanıtılmış sayılmaz, günün yeni kelime hakkından düşmez.
+            if (entry.Exam)
+                entry.Introduced = null;
+            entry.LastPassed = entry.Exam ? 3 : entry.Step;
+            entry.Failures = 0;
             entry.Finished = entry.Step == LastStep;
             entry.Learned |= entry.Step == 6;
             entry.Step = entry.Exam ? 6 : Math.Min(entry.Step + 1, LastStep);
@@ -113,10 +125,17 @@ public static class Scheduler
         }
         else
         {
+            entry.Failures = entry.Exam ? 0 : entry.Failures + 1;
             if (entry.Step >= 6)
             {
                 entry.Step = 5;
                 entry.Learned = false;
+                entry.Failures = 0;
+            }
+            else if (entry.Step > 2 && entry.Failures == FailuresBeforeHelp)
+            {
+                entry.Step = 2;
+                entry.Failures = 0;
             }
             Wait(entry, 1, steadyNow, zone);
         }
@@ -127,12 +146,35 @@ public static class Scheduler
         entry.Draft = null;
     }
 
-    /// <summary>Seviye ölçümünde bilinen kelime: 14 gün sonra yazarak sınanır, o zamana dek öğrenilmiş sayılmaz.</summary>
-    public static WordProgress KnownBefore(DateTimeOffset steadyNow, TimeZoneInfo zone)
+    /// <summary>
+    /// Seviye ölçümünde bilinen kelime: 14. günden başlayarak yer olan ilk günde yazarak sınanır, o zamana dek
+    /// öğrenilmiş sayılmaz.
+    /// </summary>
+    /// <returns>Kelime zaten yoldaysa false; yeri değişmez.</returns>
+    public static bool AddKnown(Progress progress, Word word, TimeZoneInfo zone)
     {
-        var entry = new WordProgress { Step = 6, LastShown = steadyNow };
-        Wait(entry, DaysBefore(6), steadyNow, zone);
-        return entry;
+        if (progress.Words.ContainsKey(word.Text))
+            return false;
+
+        var today = LocalDay(progress.SteadyTime, zone);
+        var days = DaysBefore(6);
+        while (progress.Words.Values.Count(e => e.FromLevelTest && e.DueOn == today.AddDays(days)) >= LevelTestChecksPerDay)
+            days++;
+
+        var entry = new WordProgress { Step = 6, LastPassed = 1, FromLevelTest = true, LastShown = progress.SteadyTime };
+        Wait(entry, days, progress.SteadyTime, zone);
+        progress.Words[word.Text] = entry;
+        return true;
+    }
+
+    /// <summary>Kelimenin sorulacağı ilk gün; vakti geçmişse bugün.</summary>
+    public static DateOnly DueDay(WordProgress entry, DateTimeOffset now, TimeZoneInfo zone)
+    {
+        var day = LocalDay(DueTime(entry, now), zone);
+        if (entry.WaitFrom <= now && entry.DueOn > day)
+            day = entry.DueOn.Value;
+        var today = LocalDay(now, zone);
+        return day < today ? today : day;
     }
 
     /// <summary>

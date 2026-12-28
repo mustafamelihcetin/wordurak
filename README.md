@@ -49,17 +49,19 @@ Yanlış yazarsan nerede yanıldığını gösterir ve bir kez daha denersin. Yi
 
 Yazarak hatırlamanın, yanlıştan sonra doğruyu görmenin ve tekrarı günlere yaymanın işe yaradığını gösteren araştırmalar var. Bu yedi adımın sırası ve gün sayıları ise bizim seçimimiz; programın kendisi bir öğrenme deneyiyle sınanmadı.
 
-Şimdilik 398 kelime var, yenileri ekleniyor. Ne kadar sık kullanıldıklarına göre Kolay, Orta ve İleri olarak ayrılırlar. Bunlar resmî dil düzeyi değildir. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
+Şimdilik 478 kelime var, yenileri ekleniyor. Ne kadar sık kullanıldıklarına göre Kolay, Orta ve İleri olarak ayrılırlar. Bunlar resmî dil düzeyi değildir. Nereden başlayacağını kendin seçer ya da 20 soruluk kısa testle bulursun.
 
 ## Kurulum
 
 > **Durum:** İlk sürüm hazırlanıyor; indirilecek hazır dosya henüz yok. Denemek için aşağıdaki "Geliştirme" bölümüyle kendin derleyebilirsin.
 
-1. [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasından `Wordurak-win-x64.zip` dosyasını indir ve aç.
+1. [Sürümler](https://github.com/mustafamelihcetin/wordurak/releases) sayfasından `Wordurak-win-x64.zip` dosyasını (yaklaşık 66 MB) indir ve aç.
 2. `Wordurak.exe` dosyasını kalıcı bir klasöre koy ve çalıştır. Kurulum yoktur, yönetici izni istemez.
-3. Simge saatin yanındadır. Tıklayınca ayarlar açılır: seviye, günde yeni kelime, şeridin köşesi, görünüm ve Windows ile başlatma. "Bugün gizle" ve "Çıkış" sağ tık menüsündedir.
+3. Simge saatin yanındadır. Tıklayınca ayarlar açılır: seviye, günde yeni kelime, şeridin köşesi, görünüm ve Windows ile başlatma. "Soruyu aç", "Bugün gizle" ve "Çıkış" sağ tık menüsündedir. Simgeyi bulamazsan `Wordurak.exe` dosyasını yeniden aç; ayarlar öne gelir.
 
-64 bit Windows 10 ya da 11 gerekir. Sesli okunuş için Windows'ta ABD İngilizcesi sesi kurulu olmalıdır; yoksa ses düğmesi görünmez.
+**Klavyeyle:** Sağ tık menüsündeki "Soruyu aç" kartı klavye odağıyla açar. Tab ile gezer, Enter ya da Boşluk ile seçersin. Esc kartı kapatır ve seni çalıştığın pencereye döndürür.
+
+64 bit Windows 10 ya da 11 gerekir. Sesli okunuş için Windows'ta ABD İngilizcesi sesi kurulu olmalıdır; yoksa ses düğmesi görünmez, Ayarlar'da nereden yükleneceğini gösteren bir satır çıkar.
 
 <p align="center"><img src="docs/ayarlar.png" alt="Ayarlar penceresi: seviye, günde yeni kelime, köşe, görünüm; koyu ve açık" width="880"></p>
 
@@ -72,9 +74,27 @@ Program ücretli bir kod imzalama sertifikasıyla imzalanmadı. Bu yüzden:
 
 İndirdiğin dosyanın bozulmadığını görmek için PowerShell'de `Get-FileHash Wordurak-win-x64.zip` yazıp sonucu sürümdeki `.sha256` dosyasıyla karşılaştırabilirsin.
 
+### Güncelleme
+
+Program kendini güncellemez, yeni sürümü de haber vermez. Ayarlar'da "Hakkında", sonra "Yeni sürümler" sayfayı tarayıcında açar.
+
+1. Simgenin sağ tık menüsünden "Çıkış" de.
+2. Yeni `Wordurak.exe` dosyasını aynı klasördeki eskisinin yerine koy.
+3. Yeniden aç. İlerlemen ayrı klasörde olduğu için yerinde durur.
+
+### İlerlemeyi başka bilgisayara taşıma
+
+İki bilgisayarda da menüden "Çıkış" de. Eski bilgisayardaki `%AppData%\Wordurak\progress.json` dosyasını yenisinde aynı klasöre koy; orada varsa üstüne yaz. Sonra programı aç.
+
+### Sorun olursa
+
+Program beklenmedik biçimde kapanırsa bir sonraki açılışta Ayarlar'da tek satır görünür. "Bildir", hata dosyasını klasöründe gösterir ve [hata bildirme sayfasını](https://github.com/mustafamelihcetin/wordurak/issues) tarayıcında açar. Hiçbir şey kendiliğinden gönderilmez: dosyayı okuyup ekleyip eklememeye sen karar verirsin.
+
+Dosya `%AppData%\Wordurak\last-error.txt` konumundadır; satırı kapatınca adı `last-error.seen.txt` olur. İçinde hatanın ayrıntısı, program ve Windows sürümü vardır; kullanıcı klasörünün adı yazılmaz.
+
 ## Gizlilik
 
-Wordurak internete bağlanmaz, hesap istemez, başka programlarda yazdıklarını okumaz. Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez.
+Wordurak internete bağlanmaz, hesap istemez, başka programlarda yazdıklarını okumaz. Ne zaman susacağını bilmek için Windows'tan şunlara bakar: son tuş ya da fare hareketinden beri kaç saniye geçtiği, imlecin yeri, ekranların boyutu, öndeki pencerenin ve köşede duran küçük pencerelerin yeri, boyutu ve program adı, bir de açık ya da koyu tema seçimi. Bunları kaydetmez, hiçbir yere göndermez. Bir bağlantıya tıklarsan sayfayı program değil tarayıcın açar.
 
 İlerlemen yalnız kendi bilgisayarında, `%AppData%\Wordurak` klasöründedir.
 

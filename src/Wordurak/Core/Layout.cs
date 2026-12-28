@@ -77,6 +77,10 @@ public static class Layout
         return Inside(area, onLeft ? strip.Left : strip.Right - width, top, width, height);
     }
 
+    /// <summary>Kartın şeridi örtmeden kaplayabileceği en büyük yükseklik (fiziksel piksel).</summary>
+    public static int CardRoom(Screen screen, PixelRect strip) =>
+        Math.Max(strip.Top - screen.WorkArea.Top, screen.WorkArea.Bottom - strip.Bottom) - Pixels(CardGap, screen);
+
     /// <summary>Kart ve şeride kadarki boşluk; imleç aradan geçerken kart kapanmasın.</summary>
     public static PixelRect CardWithGap(PixelRect card, PixelRect strip) => card.Top < strip.Top
         ? card with { Bottom = Math.Max(card.Bottom, strip.Top) }

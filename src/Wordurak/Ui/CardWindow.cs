@@ -3,7 +3,7 @@ using Wordurak.Win32;
 
 namespace Wordurak.Ui;
 
-/// <summary>Kartın penceresi. Yazı kutusuna tıklanınca etkinleşir, yazma bitince odağı aldığı yere geri verir.</summary>
+/// <summary>Kartın penceresi. Yazı kutusuna tıklanınca ya da "Soruyu aç" denince etkinleşir, iş bitince odağı aldığı yere geri verir.</summary>
 internal sealed class CardWindow : QuietWindow
 {
     private nint _previous;
@@ -11,18 +11,19 @@ internal sealed class CardWindow : QuietWindow
     public CardWindow(CardView view)
     {
         Title = "Wordurak";
-        Content = view;
+        View = view;
     }
 
     /// <summary>Yazarken başka pencereye geçildi.</summary>
     public event Action? Abandoned;
 
+    /// <param name="previous">Kart kapanınca odağın döneceği pencere.</param>
     /// <returns>Windows kartı öne aldıysa true.</returns>
-    public bool BeginTyping()
+    public bool BeginTyping(nint previous)
     {
         if (MayActivate)
             return true;
-        _previous = Native.GetForegroundWindow();
+        _previous = previous;
         AllowActivation(true);
         if (Activate())
             return true;

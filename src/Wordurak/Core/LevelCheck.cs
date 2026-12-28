@@ -8,9 +8,22 @@ public static class LevelCheck
     public static IReadOnlyList<Word> WordsOf(IReadOnlyList<Word> words, Level level) =>
         [.. words.Where(w => LevelOf(w) == level)];
 
-    /// <summary>Seçili seviyeden başlayıp zorlaşır; liste bitince atlanan kolay kelimeler gelir.</summary>
-    public static IEnumerable<Word> NewWordOrder(IReadOnlyList<Word> words, Level level) =>
-        words.Where(w => LevelOf(w) >= level).Concat(words.Where(w => LevelOf(w) < level));
+    /// <summary>
+    /// Önce seçili seviye. Bitince en yakın kolay seviye: İleri seçen kişi bir anda en kolay kelimelere
+    /// düşmez. Kolaylar da bitince daha zor seviyeler.
+    /// </summary>
+    public static IEnumerable<Level> LevelOrder(Level chosen) =>
+        Enum.GetValues<Level>().OrderBy(l => l <= chosen ? chosen - l : (int)l + (int)Level.Hard);
+
+    public static IEnumerable<Word> NewWordOrder(IReadOnlyList<Word> words, Level chosen) =>
+        LevelOrder(chosen).SelectMany(level => WordsOf(words, level));
+
+    public static string Name(this Level level) => level switch
+    {
+        Level.Easy => "Kolay",
+        Level.Medium => "Orta",
+        _ => "İleri",
+    };
 
     /// <summary>Seviyenin havasını veren, elle seçilmiş üç kelime.</summary>
     public static string Examples(Level level) => level switch
@@ -41,7 +54,7 @@ public static class LevelCheck
     }
 
     /// <summary>Sınırlar sabittir: listenin payına göre olsaydı her kelime eklenişinde kelimeler seviye değiştirirdi.</summary>
-    private static Level LevelOf(Word word) => word.Rank switch
+    public static Level LevelOf(Word word) => word.Rank switch
     {
         <= 1200 => Level.Easy,
         <= 1900 => Level.Medium,

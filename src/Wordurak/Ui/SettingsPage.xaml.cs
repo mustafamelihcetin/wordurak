@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Wordurak.Core;
+using Wordurak.Win32;
 
 namespace Wordurak.Ui;
 
@@ -17,7 +18,7 @@ internal partial class SettingsPage : UserControl
         InitializeComponent();
         foreach (var count in Settings.NewWordChoices)
             NewWordsPicker.Items.Add(new ListBoxItem { Content = count.ToString() });
-        AboutButton.Content = $"Sürüm {typeof(SettingsPage).Assembly.GetName().Version!.ToString(3)}";
+        AboutButton.Content = $"Hakkında · {Program.Version}";
         Refresh();
 
         OnPick(LevelPicker, index => _session.Settings with { Level = (Level)index });
@@ -28,16 +29,36 @@ internal partial class SettingsPage : UserControl
             if (!_refreshing && CornerPicker.SelectedIndex >= 0)
                 _host.MoveTo((Corner)CornerPicker.SelectedIndex);
         };
-        AutostartSwitch.Click += (_, _) => _host.SetAutostart(AutostartSwitch.IsChecked == true);
+        AutostartSwitch.Click += (_, _) =>
+        {
+            _host.Autostart.IsEnabled = AutostartSwitch.IsChecked == true;
+            Refresh();
+        };
         HideButton.Click += (_, _) =>
         {
             _session.HiddenToday = !_session.HiddenToday;
             Refresh();
             _host.Apply();
         };
-        AboutButton.Click += (_, _) => AboutText.Visibility = AboutText.Visibility == Visibility.Visible
+        AboutButton.Click += (_, _) => About.Visibility = About.Visibility == Visibility.Visible
             ? Visibility.Collapsed
             : Visibility.Visible;
+        ReleasesButton.Click += (_, _) => _host.Open(Links.Releases);
+        IssuesButton.Click += (_, _) => _host.Open(Links.Issues);
+        VoiceButton.Visibility = _host.HasVoice ? Visibility.Collapsed : Visibility.Visible;
+        VoiceButton.Click += (_, _) => _host.Open(Links.LanguageSettings);
+        ReportButton.Click += (_, _) =>
+        {
+            // Dosya adrese eklenmez: içine bakıp göndermeye kullanıcı karar verir.
+            _host.ShowInFolder(_host.Crash.File);
+            _host.Open(Links.Issues);
+        };
+        DismissButton.Click += (_, _) =>
+        {
+            _host.Crash.Dismiss();
+            CrashNotice.Visibility = Visibility.Collapsed;
+        };
+        CrashNotice.Visibility = _host.Crash.IsWaiting ? Visibility.Visible : Visibility.Collapsed;
         TestButton.Click += (_, _) => TestRequested?.Invoke();
     }
 
@@ -45,8 +66,9 @@ internal partial class SettingsPage : UserControl
 
     public void Suggest(Level level)
     {
-        Suggestion.Text = $"Sana {LevelNames.Of(level)} uygun görünüyor.";
+        Suggestion.Text = $"Seviyen {level.Name()} oldu. İstersen değiştir.";
         Suggestion.Visibility = Visibility.Visible;
+        LiveRegion.Announce(Suggestion);
     }
 
     /// <summary>Denetimleri kayıttaki değerlere getirir; şerit sürüklenince ve tepsiden gizlenince de çağrılır.</summary>
@@ -60,7 +82,8 @@ internal partial class SettingsPage : UserControl
         AppearancePicker.SelectedIndex = (int)settings.Appearance;
         // Hiç seçilmediyse şerit sağ alttadır; elle sürüklendiyse hiçbir köşe seçili değildir.
         CornerPicker.SelectedIndex = settings.Place is { } place ? (int?)place.Corner ?? -1 : (int)Corner.BottomRight;
-        AutostartSwitch.IsChecked = _host.IsAutostart();
+        AutostartSwitch.IsChecked = _host.Autostart.IsEnabled;
+        SaveNotice.Visibility = _session.CannotSave ? Visibility.Visible : Visibility.Collapsed;
         HideButton.Content = _session.HiddenToday ? "Göster" : "Bugün gizle";
         _refreshing = false;
     }

@@ -11,8 +11,8 @@ public sealed class HoverTracker(TimeProvider clock)
 
     public bool IsOpen { get; private set; }
 
-    /// <summary>Kutuya yazılırken: imleç ayrılsa da kart açık kalır.</summary>
-    public void Pin() => (_pinned, _unpinOnReturn) = (true, false);
+    /// <summary>Kart klavyeyle kullanılırken: imleç hiç gelmese ya da ayrılsa da açık kalır.</summary>
+    public void Pin() => (IsOpen, _pinned, _unpinOnReturn) = (true, true, false);
 
     /// <summary>
     /// Yazma bitti. İmleç o sırada başka yerdeyse sonuç okunmadan kapanmasın diye kart, imleç bir kez

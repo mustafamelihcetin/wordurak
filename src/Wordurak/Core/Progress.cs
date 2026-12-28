@@ -35,6 +35,11 @@ public sealed class Progress
     /// <summary>İlk açılıştaki "Nereden başlayalım?" sorusu gösterildi.</summary>
     public bool LevelAsked { get; set; }
 
+    /// <summary>
+    /// "İleri bitti, Orta kelimelerle sürüyoruz." denmiş geçiş: seçili seviye ve kelimenin seviyesi.
+    /// </summary>
+    public string? LevelChangeTold { get; set; }
+
     /// <summary>"Bugün gizle" denen yerel gün.</summary>
     public DateOnly? HiddenOn { get; set; }
 
@@ -46,7 +51,7 @@ public sealed class WordProgress
     /// <summary>1 Tahmin, 2 Kur, 3 Yaz, 4 Çekim, 5 Eş, 6 Yaz, 7 Yoklama.</summary>
     public int Step { get; set; } = 1;
 
-    /// <summary>Tanıtıldığı an. Seviye ölçümünde bilinen kelime hiç tanıtılmadığı için boştur.</summary>
+    /// <summary>Tanıtıldığı an. Zaten bilindiği sınavla ya da seviye ölçümüyle görülen kelimede boştur.</summary>
     public DateTimeOffset? Introduced { get; set; }
     public DateTimeOffset LastShown { get; set; }
     public DateTimeOffset Due { get; set; }
@@ -70,6 +75,15 @@ public sealed class WordProgress
 
     /// <summary>Son yoklama da bilindi: bir daha gelmez.</summary>
     public bool Finished { get; set; }
+
+    /// <summary>En son ilk denemede geçilen adım; 0 ise bu alan eklenmeden önceki kayıttır.</summary>
+    public int LastPassed { get; set; }
+
+    /// <summary>Şimdiki adımda art arda kaç kez ilk denemede yanlış yapıldığı.</summary>
+    public int Failures { get; set; }
+
+    /// <summary>Seviye ölçümünde bilindi, ilk yoklaması henüz yapılmadı.</summary>
+    public bool FromLevelTest { get; set; }
 
     // Yarım kalan alıştırma. Diske yazılır; yoksa kartı ya da programı kapatmak ilk denemeyi geri verirdi.
 

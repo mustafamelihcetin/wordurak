@@ -8,7 +8,7 @@ internal sealed class Tray : IDisposable
 {
     private readonly NotifyIcon _icon;
 
-    public Tray(Action openSettings, Func<bool> isHiddenToday, Action toggleHidden, Action exit)
+    public Tray(Action openSettings, Action openQuestion, Func<bool> isHiddenToday, Action toggleHidden, Action exit)
     {
         // Menüde klavye çalışsın: WPF ileti döngüsü WinForms tuşlarını kendiliğinden iletmez.
         WindowsFormsHost.EnableWindowsFormsInterop();
@@ -17,6 +17,7 @@ internal sealed class Tray : IDisposable
         var menu = new ContextMenuStrip();
         menu.Items.AddRange(
         [
+            new ToolStripMenuItem("Soruyu aç", null, (_, _) => openQuestion()),
             new ToolStripMenuItem("Ayarlar", null, (_, _) => openSettings()),
             hide,
             new ToolStripMenuItem("Çıkış", null, (_, _) => exit()),

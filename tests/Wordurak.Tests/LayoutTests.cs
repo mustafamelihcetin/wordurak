@@ -122,6 +122,33 @@ public sealed class LayoutTests
     }
 
     [Fact]
+    public void Klavyeyle_acilan_kart_imlec_gelmeden_kapanmaz()
+    {
+        var clock = new TestClock();
+        var hover = new HoverTracker(clock);
+        hover.Pin();
+        for (var i = 0; i < 40; i++)
+        {
+            clock.Advance(TimeSpan.FromMilliseconds(50));
+            hover.Update(false, false);
+        }
+        Assert.True(hover.IsOpen);
+    }
+
+    [Theory]
+    [InlineData(Corner.BottomRight)]
+    [InlineData(Corner.TopLeft)]
+    public void Kart_ayrilan_yerden_buyuk_degilse_seridi_ortmez_ve_ekrandan_tasmaz(Corner corner)
+    {
+        // 1366x768, %150, metin boyutu %200
+        var small = new Screen("C", new(0, 0, 1366, 768), new(0, 0, 1366, 696), 1.5, true);
+        var strip = Layout.Strip(small, new StripPlace("C", corner), 300, 96);
+        var card = Layout.Card(small, strip, 912, Layout.CardRoom(small, strip));
+        Assert.False(card.Overlaps(strip));
+        Assert.True(card.Top >= 0 && card.Bottom <= 696 && card.Left >= 0 && card.Right <= 1366);
+    }
+
+    [Fact]
     public void Kart_300_ms_durunca_acilir_300_ms_ayrilinca_kapanir()
     {
         var clock = new TestClock();

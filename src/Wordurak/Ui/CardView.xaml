@@ -1,17 +1,19 @@
 <UserControl x:Class="Wordurak.Ui.CardView" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Width="304" FontFamily="Segoe UI" Focusable="False" FocusVisualStyle="{x:Null}">
+             Width="304" FontFamily="Segoe UI" Focusable="False" FocusVisualStyle="{x:Null}"
+             KeyboardNavigation.TabNavigation="Cycle">
     <UserControl.Resources>
         <ResourceDictionary Source="Styles.xaml" />
     </UserControl.Resources>
 
     <Border CornerRadius="10" BorderThickness="1" Padding="15"
-            Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}">
+            Background="{DynamicResource Surface}" BorderBrush="{DynamicResource CardLine}">
         <DockPanel>
-            <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <!-- Kart ekrana sığmazsa üstü kaydırılır, düğmeler hep görünür. -->
+            <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
                 <DockPanel x:Name="GuessFooter" LastChildFill="False">
-                    <Button x:Name="ExamButton" Padding="0,6" Focusable="False"
+                    <Button x:Name="ExamButton" Padding="0,6" Focusable="False" FontSize="13"
                             Style="{StaticResource PlainButton}" Content="Bunu biliyorum" />
                     <Button x:Name="ShowMeaningButton" DockPanel.Dock="Right" Padding="0,6" Focusable="False" FontSize="13"
                             Style="{StaticResource PlainButton}" Content="Bilmiyorum, göster" />
@@ -20,7 +22,7 @@
                     <Button x:Name="GiveUpButton" Margin="4,0" Focusable="False"
                             Style="{StaticResource ReplyButton}" Content="Bilmiyorum" />
                     <Button x:Name="CheckButton" Margin="4,0" Focusable="False"
-                            Style="{StaticResource ReplyButton}" Content="Denetle" />
+                            Style="{StaticResource ReplyButton}" Content="Kontrol et" />
                 </UniformGrid>
                 <StackPanel x:Name="DoneFooter">
                     <UniformGrid Rows="1" Margin="-4,0">
@@ -32,50 +34,56 @@
                 </StackPanel>
             </Grid>
 
-            <StackPanel>
-                <DockPanel MinHeight="32">
-                    <Button x:Name="SettingsButton" DockPanel.Dock="Right" Width="28" Height="32" Margin="0,0,-6,0" Focusable="False"
-                            Style="{StaticResource PlainButton}" AutomationProperties.Name="Ayarlar" Opacity="0.7"
-                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Content="&#xE713;" />
-                    <Button x:Name="SoundButton" DockPanel.Dock="Right" Width="32" Height="32" Focusable="False"
-                            Style="{StaticResource PlainButton}" AutomationProperties.Name="Sesli dinle"
-                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Content="&#xE767;" />
-                    <TextBlock x:Name="Heading" FontFamily="Georgia" FontSize="24" VerticalAlignment="Center"
+            <ScrollViewer x:Name="Scroller" Margin="-4,-4,-12,-4" Style="{StaticResource ThinScroller}"
+                          KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
+                <StackPanel Margin="4,4,12,4">
+                    <DockPanel MinHeight="32">
+                        <Button x:Name="SettingsButton" DockPanel.Dock="Right" Width="28" Height="32" Margin="0,0,-6,0" Focusable="False"
+                                Style="{StaticResource PlainButton}" AutomationProperties.Name="Ayarlar" Opacity="0.7"
+                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Content="&#xE713;" />
+                        <Button x:Name="SoundButton" DockPanel.Dock="Right" Width="32" Height="32" Focusable="False"
+                                Style="{StaticResource PlainButton}" AutomationProperties.Name="Sesli dinle"
+                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Content="&#xE767;" />
+                        <TextBlock x:Name="Heading" FontFamily="Georgia" FontSize="24" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource Text}" />
+                    </DockPanel>
+                    <TextBlock x:Name="Meaning" Margin="0,4,0,0" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
                                Foreground="{DynamicResource Text}" />
-                </DockPanel>
-                <TextBlock x:Name="Meaning" Margin="0,4,0,0" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
-                           Foreground="{DynamicResource Text}" />
-                <TextBlock x:Name="SentenceText" Margin="0,12,0,0" FontSize="14" LineHeight="20" TextWrapping="Wrap"
-                           Foreground="{DynamicResource Text}" />
-                <TextBlock x:Name="Translation" Margin="0,2,0,0" FontSize="13" TextWrapping="Wrap"
-                           Foreground="{DynamicResource SecondaryText}" />
-                <TextBlock x:Name="Message" Margin="0,12,0,0" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"
-                           Foreground="{DynamicResource Accent}" />
-                <TextBlock x:Name="Note" Margin="0,4,0,0" FontSize="13" LineHeight="18" TextWrapping="Wrap"
-                           Foreground="{DynamicResource SecondaryText}" />
-
-                <TextBlock x:Name="WhatNext" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
-                           Foreground="{DynamicResource SecondaryText}" />
-                <TextBlock x:Name="RestText" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
-                           Foreground="{DynamicResource Text}" />
-
-                <StackPanel x:Name="OptionList" Margin="0,8,0,0" />
-
-                <StackPanel x:Name="Letters" Margin="0,12,0,0">
-                    <WrapPanel x:Name="Slots" Margin="0,0,-4,8" />
-                    <WrapPanel x:Name="Tiles" Margin="0,0,-4,0" />
-                </StackPanel>
-
-                <StackPanel x:Name="Typing" Margin="0,12,0,0">
-                    <TextBlock x:Name="MarkedTry" Margin="0,0,0,8" FontFamily="Georgia" FontSize="17"
+                    <TextBlock x:Name="SentenceText" Margin="0,12,0,0" FontSize="14" LineHeight="20" TextWrapping="Wrap"
                                Foreground="{DynamicResource Text}" />
-                    <Grid>
+                    <TextBlock x:Name="Translation" Margin="0,2,0,0" FontSize="13" TextWrapping="Wrap"
+                               Foreground="{DynamicResource SecondaryText}" />
+
+                    <!-- Uyarı kutunun altına, dizilen harflerin boşalan yerine gelir; kutu ve harfler yerinden oynamaz. -->
+                    <StackPanel x:Name="Letters" Margin="0,12,0,0">
+                        <WrapPanel x:Name="Slots" Margin="0,0,-4,8" />
+                        <Grid>
+                            <WrapPanel x:Name="Tiles" Margin="0,0,-4,0" />
+                            <TextBlock x:Name="LettersMessage" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource Text}" AutomationProperties.LiveSetting="Assertive" />
+                        </Grid>
+                    </StackPanel>
+                    <Grid x:Name="Typing" Margin="0,12,0,0">
                         <TextBox x:Name="AnswerBox" Style="{StaticResource AnswerBox}" AutomationProperties.Name="Yanıtın" />
                         <TextBlock x:Name="Placeholder" Margin="11,0" VerticalAlignment="Center" FontSize="13" IsHitTestVisible="False"
                                    Foreground="{DynamicResource SecondaryText}" />
                     </Grid>
+
+                    <TextBlock x:Name="Message" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Assertive" />
+                    <TextBlock x:Name="MarkedTry" Margin="0,4,0,0" FontFamily="Georgia" FontSize="17"
+                               Foreground="{DynamicResource Text}" />
+                    <TextBlock x:Name="Note" Margin="0,4,0,0" FontSize="13" LineHeight="18" TextWrapping="Wrap"
+                               Foreground="{DynamicResource SecondaryText}" />
+
+                    <TextBlock x:Name="WhatNext" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
+                               Foreground="{DynamicResource SecondaryText}" />
+                    <TextBlock x:Name="RestText" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
+                               Foreground="{DynamicResource Text}" />
+
+                    <StackPanel x:Name="OptionList" Margin="0,8,0,0" />
                 </StackPanel>
-            </StackPanel>
+            </ScrollViewer>
         </DockPanel>
     </Border>
 </UserControl>

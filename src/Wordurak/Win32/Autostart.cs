@@ -1,30 +1,61 @@
+using System.Security;
 using Microsoft.Win32;
 
 namespace Wordurak.Win32;
 
 /// <summary>"Windows ile başlat": yalnız bu kullanıcının Run anahtarına yazar.</summary>
-internal static class Autostart
+/// <param name="keyPath">HKEY_CURRENT_USER altındaki anahtar.</param>
+/// <param name="mayWrite">Deneme kopyasında false: gerçek kaydın yerini değiştirmesin.</param>
+internal sealed class Autostart(string keyPath, string exePath, bool mayWrite)
 {
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "Wordurak";
 
-    private static string Command => $"\"{Environment.ProcessPath}\"";
+    private readonly string _command = $"\"{exePath}\"";
 
-    /// <summary>Exe taşındıysa eski yolu gösteren kayıt kapalı sayılır; yeniden açılınca düzelir.</summary>
-    public static bool IsEnabled
+    /// <summary>Kaydın gerçek durumu. Yazma engellenirse atama sessizce boşa gider; okuyan bunu görür.</summary>
+    public bool IsEnabled
     {
-        get
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-            return key?.GetValue(ValueName) as string == Command;
-        }
+        get => Read() == _command;
         set
         {
-            using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value)
-                key.SetValue(ValueName, Command);
-            else
-                key.DeleteValue(ValueName, throwOnMissingValue: false);
+            if (!mayWrite)
+                return;
+            Try(() =>
+            {
+                using var key = Registry.CurrentUser.CreateSubKey(keyPath);
+                if (value)
+                    key.SetValue(ValueName, _command);
+                else
+                    key.DeleteValue(ValueName, throwOnMissingValue: false);
+                return true;
+            });
+        }
+    }
+
+    /// <summary>Exe taşındıysa kayıt yeni yerini gösterir. Kayıt yoksa kullanıcı istememiştir, eklenmez.</summary>
+    public void FollowExe()
+    {
+        if (Read() is { } saved && saved != _command)
+            IsEnabled = true;
+    }
+
+    private string? Read() => Try(() =>
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(keyPath);
+        return key?.GetValue(ValueName) as string;
+    });
+
+    /// <summary>Kayıt defterini şirket ilkesi ya da güvenlik programı kapatmış olabilir; program yine çalışır.</summary>
+    private static T? Try<T>(Func<T> access)
+    {
+        try
+        {
+            return access();
+        }
+        catch (Exception e) when (e is IOException or SecurityException or UnauthorizedAccessException)
+        {
+            return default;
         }
     }
 }

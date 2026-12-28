@@ -3,8 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Focusable="False">
     <StackPanel>
         <TextBlock FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Text="Nereden başlayalım?" />
+        <TextBlock Margin="0,8,0,0" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}"
+                   Text="Kelime ekranın sağ altında durur. Üstüne gelince kart açılır." />
         <StackPanel x:Name="Levels" Margin="0,24,0,0" />
         <Button x:Name="TestButton" Margin="0,8,0,0" Padding="0,4" HorizontalAlignment="Left" FontSize="13"
-                Style="{DynamicResource PlainButton}" Foreground="{DynamicResource Accent}" Content="Testle bul" />
+                Style="{DynamicResource PlainButton}" Foreground="{DynamicResource Accent}" Content="Emin değilim, 20 soruyla bul" />
+        <Grid Margin="0,24,0,0">
+            <TextBlock FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource Text}" Text="Windows ile başlat" />
+            <CheckBox x:Name="AutostartSwitch" Style="{DynamicResource Switch}" AutomationProperties.Name="Windows ile başlat" />
+        </Grid>
     </StackPanel>
 </UserControl>

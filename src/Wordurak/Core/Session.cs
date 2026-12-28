@@ -3,11 +3,12 @@ namespace Wordurak.Core;
 /// <summary>Yanıttan sonra kartta ne görüneceği.</summary>
 /// <param name="IsFinal">false ise soru açık kalır ve bir kez daha denenir.</param>
 /// <param name="Pattern">Aranan kelimenin ilk harfi ve harf sayısı: "d _ _ _".</param>
+/// <param name="IsRight">Yanıt doğru; ikinci denemede bulunmuş olsa da.</param>
 /// <param name="WhatNext">Kelimenin ne zaman ve nasıl geri geleceği.</param>
 /// <param name="Rest">Sırada başka soru yoksa dolu; varsa kullanıcı "Devam" diyebilir.</param>
 public sealed record Outcome(
     bool IsFinal, string Message, IReadOnlyList<LetterMark> Marks, bool ShowNote, string WhatNext = "", Rest? Rest = null,
-    string Pattern = "");
+    string Pattern = "", bool IsRight = false);
 
 /// <summary>Şeritte soru yokken söylenecekler.</summary>
 /// <param name="CanContinue">Beklemeden yapılabilecek bir alıştırma var.</param>
@@ -51,7 +52,7 @@ public sealed class Session
     public bool IsAnswered => Current is not null && !AwaitsReply;
 
     /// <summary>Kullanıcı programla ilk kez karşılaşıyor; daha hiçbir alıştırma bitmedi.</summary>
-    public bool IsFirstEver => _progress.PracticedOn == default;
+    private bool IsFirstEver => _progress.PracticedOn == default;
 
     /// <summary>Kart kapanıp yeniden açılınca kutuya geri konacak yarım yazı.</summary>
     public string Draft => Entry.Draft ?? "";
@@ -82,6 +83,18 @@ public sealed class Session
         }
     }
 
+    /// <summary>
+    /// Sorunun üstünde bir kez söylenecek tek cümle: ilk kartta yöntem, seviye bitince geçilen seviye.
+    /// </summary>
+    public string Notice =>
+        IsFirstEver ? "Bu kelimeyi birkaç gün boyunca farklı yollardan soracağım."
+        : LevelChangeKey() is { } change && change.Key != _progress.LevelChangeTold
+            ? $"{change.Finished.Name()} bitti, {change.Next.Name()} kelimelerle sürüyoruz."
+            : "";
+
+    /// <summary>Son kayıt denemesi başarısız oldu; ilerleme şimdilik yalnız bellekte.</summary>
+    public bool CannotSave => _unsaved;
+
     /// <summary>Şeritte nokta dururken üstüne gelene söylenecekler.</summary>
     public Rest Rest
     {
@@ -94,11 +107,13 @@ public sealed class Session
             var names = string.Join(", ", tomorrow.Take(most)) + (tomorrow.Count > most ? "…" : ".");
             return new Rest(
                 canContinue ? "Şimdilik bu kadar." : "Bugünlük bitti.",
-                canContinue || tomorrow.Count == 0 ? "" : $"Yarın: {names}",
+                canContinue ? "" : $"{(HasNewWords ? "" : "Listede yeni kelime kalmadı. ")}{(tomorrow.Count == 0 ? "" : $"Yarın: {names}")}".Trim(),
                 canContinue,
                 CanExtend: !canContinue && Extensions < Scheduler.ExtensionsPerDay && NextInTour(Extensions + 1) is not null);
         }
     }
+
+    private bool HasNewWords => _book.Words.Any(w => !_progress.Words.ContainsKey(w.Text));
 
     private int Extensions => Scheduler.Extensions(_progress, Today);
 
@@ -167,7 +182,7 @@ public sealed class Session
         {
             case Verdict.Right:
                 var first = Entry.WrongTry is null;
-                return Finish(first, $"{(first ? "Doğru." : "Oldu.")} {check.Message}".Trim(), showNote: exercise.Step == 5);
+                return Finish(first, $"{(first ? "Doğru." : "Oldu.")} {check.Message}".Trim(), showNote: exercise.Step == 5, isRight: true);
 
             case Verdict.Also when !Entry.AlsoForgiven:
                 Entry.AlsoForgiven = true;
@@ -198,7 +213,7 @@ public sealed class Session
     {
         var meaning = Current!.Word.Tr;
         var message = option is null ? "" : option == meaning ? "Doğru." : $"“{option}” değil, “{meaning}” demek.";
-        return Finish(passed: true, message, showNote: true);
+        return Finish(passed: true, message, showNote: true, isRight: option == meaning);
     }
 
     /// <summary>"Bunu biliyorum": söze inanmaz, 3. adımın sorusunu sorar.</summary>
@@ -227,15 +242,48 @@ public sealed class Session
     public void SkipAhead(Word word)
     {
         FollowClock(_clock.GetUtcNow());
-        if (_progress.Words.TryAdd(word.Text, Scheduler.KnownBefore(_progress.SteadyTime, _clock.LocalTimeZone)))
+        if (Scheduler.AddKnown(_progress, word, _clock.LocalTimeZone))
             Save();
     }
 
-    /// <summary>"Kelimelerim" sekmesinin listeleri, alfabe sırasında.</summary>
+    /// <summary>
+    /// "Kelimelerim" sekmesinin listeleri, alfabe sırasında. Seviye ölçümünde bilinip daha hiç sorulmamış
+    /// kelimeler yoktur: kullanıcı onlarla burada karşılaşmadı.
+    /// </summary>
     public ILookup<bool, Word> WordsByLearned() => _book.Words
-        .Where(w => _progress.Words.ContainsKey(w.Text))
+        .Where(w => _progress.Words.TryGetValue(w.Text, out var entry) && !entry.FromLevelTest)
         .OrderBy(w => w.Text, StringComparer.Ordinal)
         .ToLookup(w => _progress.Words[w.Text].Learned);
+
+    /// <summary>"Yazabiliyorsun. 4 gün sonra cümlede soracağım."</summary>
+    public string StatusOf(Word word)
+    {
+        var entry = _progress.Words[word.Text];
+        var passed = entry.LastPassed == 0 ? entry.Step - 1 : entry.LastPassed;
+        var ability = entry.Learned || entry.Finished ? "Öğrendin." : passed switch
+        {
+            0 => "Yeni tanışıyorsun.",
+            1 => "Tanıştın.",
+            2 => "Harflerinden kurabiliyorsun.",
+            3 => "Yazabiliyorsun.",
+            4 => "Cümlede doğru yazabiliyorsun.",
+            _ => "Cümlede kullanabiliyorsun.",
+        };
+        if (entry.Finished)
+            return $"{ability} Artık sormayacağım.";
+
+        var days = Scheduler.DueDay(entry, _clock.GetUtcNow(), _clock.LocalTimeZone).DayNumber - Today.DayNumber;
+        var when = days switch { 0 => "Bugün", 1 => "Yarın", _ => $"{days} gün sonra" };
+        var how = entry.Step switch
+        {
+            1 => "anlamını soracağım.",
+            2 => "harflerinden kurduracağım.",
+            3 or 6 => "yazmanı isteyeceğim.",
+            7 => "son kez soracağım.",
+            _ => "cümlede soracağım.",
+        };
+        return $"{ability} {when} {how}";
+    }
 
     /// <summary>Önceki kayıt başarısız olduysa (disk dolu, dosya kilitli) yeniden dener.</summary>
     public void RetrySave()
@@ -249,6 +297,19 @@ public sealed class Session
     private Word? NextInTour(int extensions) => Scheduler.NextInTour(
         _book, _progress, _clock.GetUtcNow(), _clock.LocalTimeZone, extensions, justDone: Current?.Word);
 
+    /// <summary>Şeritteki yeni kelime seçili seviyeden değilse ve öncekiler gerçekten bittiyse geçişin adı.</summary>
+    private (string Key, Level Finished, Level Next)? LevelChangeKey()
+    {
+        if (Current is not { Step: 1 } current)
+            return null;
+        var next = LevelCheck.LevelOf(current.Word);
+        var earlier = LevelCheck.LevelOrder(_progress.Settings.Level).TakeWhile(l => l != next).ToList();
+        // Karışmasın diye bekletilen kelime varsa seviye bitmiş değildir.
+        if (earlier.Count == 0 || earlier.Any(l => LevelCheck.WordsOf(_book.Words, l).Any(w => !_progress.Words.ContainsKey(w.Text))))
+            return null;
+        return ($"{_progress.Settings.Level}>{next}", earlier[^1], next);
+    }
+
     private void Show(Word word)
     {
         var now = _clock.GetUtcNow();
@@ -259,8 +320,9 @@ public sealed class Session
         Save();
     }
 
-    private Outcome Finish(bool passed, string message, bool showNote)
+    private Outcome Finish(bool passed, string message, bool showNote, bool isRight = false)
     {
+        _progress.LevelChangeTold = LevelChangeKey()?.Key ?? _progress.LevelChangeTold;
         var entry = Entry;
         FollowClock(_clock.GetUtcNow());
         Scheduler.Apply(entry, passed, _progress.SteadyTime, _clock.LocalTimeZone);
@@ -271,7 +333,7 @@ public sealed class Session
         Save();
 
         var rest = Rest;
-        return new(true, message, [], showNote, WhatNext(entry), rest.CanContinue ? null : rest);
+        return new(true, message, [], showNote, WhatNext(entry), rest.CanContinue ? null : rest, IsRight: isRight);
     }
 
     private string WhatNext(WordProgress entry)
@@ -282,7 +344,9 @@ public sealed class Session
             return "Öğrendin. Bir ay sonra son kez sorarım.";
         // 2. adıma yeni geçen kelimenin vakti saatle, harfleri yanlış dizilenin yarına verilir.
         if (Current!.Step == 1 && entry.Step == 2)
-            return "Sırada: harflerinden kurmak.";
+            return "Sırada harflerinden kurmak var.";
+        if (Current.Step > 2 && entry.Step == 2)
+            return "Yarın harflerinden kuracağız.";
         var days = Scheduler.LocalDay(entry.Due, _clock.LocalTimeZone).DayNumber
             - Scheduler.LocalDay(entry.WaitFrom, _clock.LocalTimeZone).DayNumber;
         return days == 1 ? "Yarın yeniden sorarım." : $"{days} gün sonra yeniden sorarım.";

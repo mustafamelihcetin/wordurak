@@ -1,12 +1,14 @@
-using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Wordurak.Core;
 using Wordurak.Ui;
+using Wordurak.Win32;
 
 namespace Wordurak.Tests;
 
@@ -28,11 +30,24 @@ public sealed class ViewTests : IDisposable
     private readonly Progress _progress = new() { LevelAsked = true };
     private readonly Session _session;
     private readonly List<Corner> _corners = [];
-    private bool _autostart;
+    private readonly List<string> _opened = [];
+    private readonly string _runKey = $@"Software\WordurakTest-{Guid.NewGuid():N}";
+    private readonly Autostart _autostart;
+    private readonly CrashReport _crash;
+    private bool _hasVoice = true;
 
-    public ViewTests() => _session = new Session(Book, _progress, new ProgressStore(_folder, _clock).Save, _clock);
+    public ViewTests()
+    {
+        _session = new Session(Book, _progress, new ProgressStore(_folder, _clock).Save, _clock);
+        _autostart = new Autostart(_runKey, @"C:\Wordurak.exe", mayWrite: true);
+        _crash = new CrashReport(_folder);
+    }
 
-    public void Dispose() => Directory.Delete(_folder, recursive: true);
+    public void Dispose()
+    {
+        Directory.Delete(_folder, recursive: true);
+        Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(_runKey, throwOnMissingSubKey: false);
+    }
 
     // --- Kart ---
 
@@ -54,7 +69,7 @@ public sealed class ViewTests : IDisposable
     }
 
     [Fact]
-    public void Soru_yaniti_ele_vermez_ve_ses_yanittan_sonra_gorunur() => OnUiThread(() =>
+    public void Soru_yaniti_ele_vermez_ve_ses_yanittan_sonra_gorunur() => Sta.Run(() =>
     {
         var card = new CardView(canSpeak: true);
         foreach (var word in RealBook.Words)
@@ -80,7 +95,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Tahminde_ses_bastan_gorunur_ses_yoksa_dugmesi_hic_gorunmez() => OnUiThread(() =>
+    public void Tahminde_ses_bastan_gorunur_ses_yoksa_dugmesi_hic_gorunmez() => Sta.Run(() =>
     {
         Assert.Equal(Visibility.Visible, Card("discuss", 1).SoundButton.Visibility);
         var silent = new CardView(canSpeak: false);
@@ -91,7 +106,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Harf_taslari_dizilir_geri_alinir_ve_dolunca_denetlenir() => OnUiThread(() =>
+    public void Harf_taslari_dizilir_geri_alinir_ve_dolunca_denetlenir() => Sta.Run(() =>
     {
         var card = Card("discuss", 2);
         PlaceLetters(card, "disc");
@@ -103,19 +118,20 @@ public sealed class ViewTests : IDisposable
         Assert.True(_session.AwaitsReply);
 
         PlaceLetters(card, "ssui");
-        Assert.Equal("Sırası karışmış.", card.Message.Text);
+        Assert.Equal("Sırası karışmış.", card.LettersMessage.Text);
         Assert.Equal(3 - 1, _session.Current!.Step);
 
         // Aynı harften iki tane olunca hangisinin konduğu önemsizdir.
         while (card.Draft.Length > 1)
             Click((Button)card.Slots.Children[1]);
+        Assert.Equal("", card.LettersMessage.Text); // yerine taşlar geri geldi
         PlaceLetters(card, "iscuss");
         Assert.Equal("Oldu.", card.Message.Text);
         Assert.Equal(2, _progress.Words["discuss"].Step);
     });
 
     [Fact]
-    public void Yarim_yanit_ve_isaretler_kart_yeniden_acilinca_durur() => OnUiThread(() =>
+    public void Yarim_yanit_ve_isaretler_kart_yeniden_acilinca_durur() => Sta.Run(() =>
     {
         var card = Card("discuss", 3);
         card.AnswerBox.Text = "discus";
@@ -130,7 +146,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Kartta_yalniz_yazi_kutusu_odak_alabilir() => OnUiThread(() =>
+    public void Kartta_yalniz_yazi_kutusu_odak_alabilir() => Sta.Run(() =>
     {
         foreach (var step in new[] { 1, 2, 3 })
         {
@@ -144,13 +160,13 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Sirada_soru_varsa_Yeter_ve_Devam_yoksa_Tamam_ve_bitti_yazisi_cikar() => OnUiThread(() =>
+    public void Sirada_soru_varsa_Yeter_ve_Devam_yoksa_Tamam_ve_bitti_yazisi_cikar() => Sta.Run(() =>
     {
         var card = Card("discuss", 1);
         card.ShowOutcome(_session.Guess(null));
         Assert.Equal(("Yeter", Visibility.Visible, Visibility.Collapsed),
             (card.EnoughButton.Content, card.ContinueButton.Visibility, card.ExtendButton.Visibility));
-        Assert.Equal("Sırada: harflerinden kurmak.", card.WhatNext.Text);
+        Assert.Equal("Sırada harflerinden kurmak var.", card.WhatNext.Text);
         var continued = false;
         card.ContinueRequested += () => continued = true;
         Click(card.ContinueButton);
@@ -166,17 +182,17 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Yontem_yalniz_ilk_kartta_anlatilir() => OnUiThread(() =>
+    public void Yontem_yalniz_ilk_kartta_anlatilir() => Sta.Run(() =>
     {
         var card = new CardView(true);
-        card.Show(new Exercise(Book.Words[0], 1), "", null, isFirstEver: true);
+        card.Show(new Exercise(Book.Words[0], 1), "", null, notice: _session.Notice);
         Assert.Equal("Bu kelimeyi birkaç gün boyunca farklı yollardan soracağım.", card.Note.Text);
         card.Show(new Exercise(Book.Words[1], 1), "", null);
         Assert.Equal("", card.Note.Text);
     });
 
     [Fact]
-    public void Serit_soru_yokken_noktadir() => OnUiThread(() =>
+    public void Serit_soru_yokken_noktadir() => Sta.Run(() =>
     {
         var strip = new StripWindow();
         strip.Show(new Exercise(Book.Words[0], 1));
@@ -188,24 +204,186 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Klavye_odagi_her_soruda_gorunen_bir_yerdedir() => OnUiThread(() =>
+    public void Klavye_odagi_her_soruda_gorunen_bir_yerdedir() => Sta.Run(() =>
     {
         // Görünmeyen ögeye odak verilemez; o zaman Esc karta değil hiçbir yere gitmez.
         for (var step = 1; step <= 7; step++)
         {
             var card = Card("discuss", step);
-            Assert.Equal(step > 2 ? card.AnswerBox : card, card.FocusTarget);
-            Assert.False(card.Focusable);
+            Assert.Equal(step switch { 1 => card.OptionList.Children[0], 2 => card.Tiles.Children[0], _ => card.AnswerBox }, card.FocusTarget);
             card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
             Assert.Equal(card.ContinueButton, card.FocusTarget);
         }
+
+        // Harflerin hepsi yanlış dizilince taş kalmaz.
+        var letters = Card("discuss", 2);
+        PlaceLetters(letters, "discssu");
+        Assert.Equal(letters.Slots.Children[0], letters.FocusTarget);
+
         var rest = new CardView(true);
         rest.ShowRest(new Rest("Bugünlük bitti.", "", CanContinue: false, CanExtend: true));
+        Assert.Equal(rest.ExtendButton, rest.FocusTarget);
+        rest.ShowRest(new Rest("Bugünlük bitti.", "", CanContinue: false, CanExtend: false));
         Assert.Equal(rest, rest.FocusTarget);
     });
 
     [Fact]
-    public void Kart_soru_ile_sonuc_arasinda_kisalmaz() => OnUiThread(() =>
+    public void Soruyu_ac_denince_her_secenek_harf_ve_dugme_klavyeyle_gezilir() => Sta.Run(() =>
+    {
+        foreach (var step in new[] { 1, 2, 3 })
+        {
+            var card = Card("discuss", step);
+            card.TakesKeys = true;
+            Layout(card);
+            void Check()
+            {
+                Layout(card);
+                var visible = Descendants(card).OfType<Button>().Where(b => IsShown(b, card)).ToList();
+                Assert.NotEmpty(visible);
+                Assert.All(visible, b => Assert.True(b.Focusable && b.IsTabStop || card.Slots.Children.Contains(b) && b.Content is null, $"{step} {b.Name} {b.Content}"));
+                Assert.All(visible, b => Assert.True(b.Content is string { Length: > 1 } || AutomationProperties.GetName(b) != ""
+                    || card.Letters.IsAncestorOf(b), b.Name));
+            }
+            Check();
+            card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
+            Check();
+            // Kart açıkken gelen yeni sorunun düğmeleri de.
+            card.Show(new Exercise(Book.Words[1], step), "", null);
+            Check();
+            card.TakesKeys = false;
+            Assert.All(Descendants(card).OfType<Button>(), b => Assert.False(b.Focusable));
+        }
+    });
+
+    [Fact]
+    public void Yeni_gelen_dugmeye_art_arda_ya_da_basili_tutulan_tus_basmaz() => Sta.Run(() =>
+    {
+        using var source = new HwndSource(new HwndSourceParameters("test") { WindowStyle = 0 });
+        var card = Card("discuss", 1);
+        var option = (Button)card.OptionList.Children[0];
+        bool Swallows(Key key)
+        {
+            var press = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            option.RaiseEvent(press);
+            return press.Handled;
+        }
+
+        Layout(card);
+        card.Show(_session.Current!, "", null);
+        Layout(card);
+        option = (Button)card.OptionList.Children[0];
+        Assert.True(Swallows(Key.Enter));
+        Assert.True(Swallows(Key.Space));
+        Assert.False(Swallows(Key.Tab));
+        Thread.Sleep(550);
+        Assert.False(Swallows(Key.Enter));
+        Assert.False(Swallows(Key.Space));
+
+        var closed = false;
+        card.CloseRequested += () => closed = true;
+        Assert.True(Swallows(Key.Escape));
+        Assert.True(closed);
+    });
+
+    [Fact]
+    public void Yesil_ileti_yalniz_dogru_yanitta() => Sta.Run(() =>
+    {
+        Color MessageColor(CardView card) => ((SolidColorBrush)card.Message.Foreground).Color;
+        var (accent, text) = (Palette.Dark.Accent, Palette.Dark.Text);
+
+        var card = Card("discuss", 1);
+        Assert.Equal(text, MessageColor(card));
+        card.ShowOutcome(_session.Guess("merak etmek"));
+        Assert.Equal(text, MessageColor(card));
+
+        card = Card("discuss", 3);
+        card.ShowOutcome(_session.Submit("discus"));
+        Assert.Equal(text, MessageColor(card));
+        card.ShowOutcome(_session.Submit("discuss"));
+        Assert.Equal(accent, MessageColor(card));
+        card.Show(new Exercise(Book.Words[1], 1), "", null);
+        Assert.Equal(text, MessageColor(card));
+    });
+
+    [Fact]
+    public void Uyari_gelince_kutu_ve_harfler_yerinden_oynamaz() => Sta.Run(() =>
+    {
+        double Top(CardView card, FrameworkElement element)
+        {
+            Layout(card);
+            return element.TransformToAncestor(card).Transform(new Point()).Y;
+        }
+
+        foreach (var (word, step, wrong) in new[] { ("discuss", 3, "discus"), ("suppose", 3, "guess"), ("appreciate", 6, "apreciate") })
+        {
+            var card = Card(word, step);
+            var (box, height) = (Top(card, card.AnswerBox), Height(card));
+            card.ShowOutcome(_session.Submit(wrong));
+            Assert.Equal((box, height), (Top(card, card.AnswerBox), Height(card)));
+        }
+
+        var letters = Card("responsibility", 2);
+        var (slots, before) = (Top(letters, letters.Slots), Height(letters));
+        PlaceLetters(letters, "responsbiility");
+        Assert.NotEqual("", letters.LettersMessage.Text);
+        Assert.Equal((slots, before), (Top(letters, letters.Slots), Height(letters)));
+    });
+
+    [Fact]
+    public void Kart_sigmazsa_kaydirilir_dugmeler_gorunur_kalir() => Sta.Run(() =>
+    {
+        // 1366x768, %150 ve metin boyutu %200: şeridin üstünde karta 190 birim kalır.
+        const double room = 190;
+        for (var step = 1; step <= 7; step++)
+        {
+            var card = Card("responsibility", step);
+            card.LimitHeight(room);
+            foreach (var isDone in new[] { false, true })
+            {
+                if (isDone)
+                    card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
+                Assert.True(Height(card) <= room, $"{step}: {card.ActualHeight}");
+                var content = ((FrameworkElement)card.Scroller.Content).DesiredSize.Height;
+                Assert.True(card.Scroller.ViewportHeight + card.Scroller.ScrollableHeight >= content - 0.5);
+                Assert.True(!isDone && _session.Current!.Kind == ExerciseKind.Type || card.Scroller.ScrollableHeight > 0);
+                var button = Descendants(card).OfType<Button>().Last(b => IsShown(b, card) && !card.Scroller.IsAncestorOf(b));
+                Assert.True(button.TransformToAncestor(card).Transform(new Point(0, button.ActualHeight)).Y <= room);
+            }
+        }
+    });
+
+    [Fact]
+    public void Ekran_okuyucuya_sonuc_ve_test_sorusu_soylenir() => Sta.Run(() =>
+    {
+        // Olay süreç genelindedir; başka testlerin ögeleri karışmasın diye ögeye bakılır.
+        var said = new List<UIElement>();
+        void Listen(UIElement element) => said.Add(element);
+        LiveRegion.Announced += Listen;
+        try
+        {
+            var card = Card("discuss", 3);
+            card.ShowOutcome(_session.Submit("discus"));
+            card.ShowOutcome(_session.Submit("discuss"));
+            Assert.Equal(2, said.Count(e => e == card.Message));
+            card = Card("discuss", 2);
+            PlaceLetters(card, "discssu");
+            Assert.Single(said, e => e == card.LettersMessage);
+            card = Card("discuss", 1);
+            card.ShowOutcome(_session.Guess(null));
+            Assert.Single(said, e => e == card.Meaning);
+
+            var test = new LevelTestPage(Book);
+            Click(test.UnknownButton);
+            Assert.Single(said, e => e == test.WordText);
+        }
+        finally
+        {
+            LiveRegion.Announced -= Listen;
+        }
+    });
+
+    [Fact]
+    public void Kart_soru_ile_sonuc_arasinda_kisalmaz() => Sta.Run(() =>
     {
         for (var step = 1; step <= 7; step++)
         {
@@ -220,7 +398,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Hicbir_kelime_karttan_tasmaz() => OnUiThread(() =>
+    public void Hicbir_kelime_karttan_tasmaz() => Sta.Run(() =>
     {
         var card = new CardView(true);
         foreach (var word in RealBook.Words)
@@ -242,14 +420,14 @@ public sealed class ViewTests : IDisposable
 
     private SettingsWindow Window(Palette? palette = null)
     {
-        var window = new SettingsWindow(Book, _session, new Host(() => _autostart, on => _autostart = on, _corners.Add, () => { }));
+        var window = new SettingsWindow(Book, _session, new Host(_autostart, _crash, _hasVoice, _corners.Add, () => { }, _opened.Add, file => _opened.Add("klasör: " + file)));
         (palette ?? Palette.Dark).ApplyTo(window);
         Layout(window.Root);
         return window;
     }
 
     [Fact]
-    public void Ayar_degisince_aninda_kaydedilir_ve_yeniden_acilinca_durur() => OnUiThread(() =>
+    public void Ayar_degisince_aninda_kaydedilir_ve_yeniden_acilinca_durur() => Sta.Run(() =>
     {
         var page = Find<SettingsPage>(Window());
         Assert.Equal((1, 2, 0, 3, false), (page.LevelPicker.SelectedIndex, page.NewWordsPicker.SelectedIndex,
@@ -270,7 +448,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Elle_suruklenen_serit_icin_hicbir_kose_secili_gorunmez() => OnUiThread(() =>
+    public void Elle_suruklenen_serit_icin_hicbir_kose_secili_gorunmez() => Sta.Run(() =>
     {
         _session.Settings = _session.Settings with { Place = new StripPlace("A", null, 100, 100) };
         Assert.Equal(-1, Find<SettingsPage>(Window()).CornerPicker.SelectedIndex);
@@ -278,7 +456,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Ilk_acilista_tek_soru_sorulur_secince_kapanir_ve_bir_daha_sorulmaz() => OnUiThread(() =>
+    public void Ilk_acilista_tek_soru_sorulur_secince_kapanir_ve_bir_daha_sorulmaz() => Sta.Run(() =>
     {
         _progress.LevelAsked = false;
         var window = Window();
@@ -294,7 +472,7 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
-    public void Testle_bul_20_soru_sorar_seviyeyi_secer_ve_soyler() => OnUiThread(() =>
+    public void Testle_bul_20_soru_sorar_seviyeyi_secer_ve_soyler() => Sta.Run(() =>
     {
         var window = Window();
         Click(Find<SettingsPage>(window).TestButton);
@@ -305,26 +483,26 @@ public sealed class ViewTests : IDisposable
         var questions = LevelCheck.Questions(Book.Words);
         for (var i = 0; i < questions.Count; i++)
         {
-            Assert.Equal(questions[i].Text, test.WordText.Text);
+            Assert.Equal((questions[i].Text, $"{i + 1} / 20"), (test.WordText.Text, test.Position.Text));
             Button[] options = [test.First, test.Second, test.Third];
             // Kolayların hepsi doğru, sonrası bilinmiyor.
             Click(i < 7 ? options.Single(o => (string)o.Content == questions[i].Tr) : test.UnknownButton);
         }
 
         Layout(window.Root);
-        Assert.Equal("Sana Orta uygun görünüyor.", Find<SettingsPage>(window).Suggestion.Text);
+        Assert.Equal("Seviyen Orta oldu. İstersen değiştir.", Find<SettingsPage>(window).Suggestion.Text);
         Assert.Equal(Level.Medium, _session.Settings.Level);
         Assert.Equal(questions.Take(7).Select(w => w.Text), _progress.Words.Keys);
         Assert.All(_progress.Words.Values, w => Assert.Equal((6, false), (w.Step, w.Learned)));
     });
 
     [Fact]
-    public void Pencere_klavyeyle_gezilir_ve_her_denetimin_adi_vardir() => OnUiThread(() =>
+    public void Pencere_klavyeyle_gezilir_ve_her_denetimin_adi_vardir() => Sta.Run(() =>
     {
         void Check(SettingsWindow window, int expected)
         {
             var stops = Descendants(window.Root).OfType<Control>()
-                .Where(c => c is ButtonBase or ListBox && c.Visibility == Visibility.Visible).ToList();
+                .Where(c => c is ButtonBase or ListBox && IsShown(c, window.Root)).ToList();
             Assert.Equal(expected, stops.Count);
             foreach (var control in stops)
             {
@@ -338,29 +516,141 @@ public sealed class ViewTests : IDisposable
             Assert.True(window.CloseButton.IsCancel);
         }
 
-        // Kapat + Testle bul, gizle, sürüm + anahtar + dört seçici
+        // Kapat + Testle bul, gizle, hakkında + anahtar + dört seçici
         Check(Window(), 1 + 3 + 1 + 4);
 
+        // Kapanma satırının iki düğmesi, ses satırı ve Hakkında'nın iki bağlantısı da
+        _hasVoice = false;
+        _crash.Write("x", "1", "2", "yok", _clock.Now);
         var window = Window();
+        Click(Find<SettingsPage>(window).AboutButton);
+        Layout(window.Root);
+        Check(window, 1 + 3 + 1 + 4 + 2 + 1 + 2);
+
+        window = Window();
         Click(Find<SettingsPage>(window).TestButton);
         Layout(window.Root);
         Check(window, 1 + 5);
 
         _progress.LevelAsked = false;
-        Check(Window(), 1 + 4);
+        Check(Window(), 1 + 4 + 1);
     });
 
     [Fact]
-    public void Kelimelerim_satiri_tiklaninca_notu_acilir() => OnUiThread(() =>
+    public void Kelimelerim_satiri_tiklaninca_notu_acilir() => Sta.Run(() =>
     {
         var page = new WordsPage();
-        page.Show(Book.Words.Take(3).ToLookup(w => w.Text == "apply"));
+        page.Show(Book.Words.Take(3).ToLookup(w => w.Text == "apply"), _ => "Tanıştın.");
         var row = page.Lists.Children.OfType<ToggleButton>().First();
         var note = ((StackPanel)row.Content).Children[1];
         Assert.Equal(Visibility.Collapsed, note.Visibility);
         row.IsChecked = true;
         Assert.Equal(Visibility.Visible, note.Visibility);
+        Assert.Equal("Tanıştın.", ((TextBlock)((StackPanel)note).Children[1]).Text);
         Assert.Equal(["Öğreniyorum", "Öğrendim"], page.Lists.Children.OfType<TextBlock>().Select(t => t.Text));
+    });
+
+    [Fact]
+    public void Baslat_anahtari_ilk_pencerede_kapalidir_dokunulmazsa_yazilmaz_ve_gercegi_gosterir() => Sta.Run(() =>
+    {
+        _progress.LevelAsked = false;
+        var page = Find<WelcomePage>(Window());
+        Assert.False(page.AutostartSwitch.IsChecked);
+        Click(page.Levels.Children.OfType<Button>().First());
+        Assert.False(_autostart.IsEnabled);
+
+        page.AutostartSwitch.IsChecked = true;
+        Click(page.AutostartSwitch);
+        Assert.True(_autostart.IsEnabled);
+
+        var trial = new WelcomePage(new Autostart(_runKey, "başka", mayWrite: false));
+        trial.AutostartSwitch.IsChecked = true;
+        Click(trial.AutostartSwitch);
+        Assert.False(trial.AutostartSwitch.IsChecked);
+    });
+
+    [Fact]
+    public void Destek_satirlari_yalniz_gerekince_gorunur_ve_kendiliginden_bir_sey_acmaz() => Sta.Run(() =>
+    {
+        var page = Find<SettingsPage>(Window());
+        Assert.Equal((Visibility.Collapsed, Visibility.Collapsed, Visibility.Collapsed),
+            (page.CrashNotice.Visibility, page.SaveNotice.Visibility, page.VoiceButton.Visibility));
+
+        _hasVoice = false;
+        _crash.Write("gizli", "1", "2", "yok", _clock.Now);
+        page = Find<SettingsPage>(Window());
+        Assert.Equal((Visibility.Visible, Visibility.Visible), (page.CrashNotice.Visibility, page.VoiceButton.Visibility));
+        Assert.Empty(_opened);
+
+        Click(page.VoiceButton);
+        Click(page.ReleasesButton);
+        Click(page.ReportButton);
+        Assert.Equal([Links.LanguageSettings, Links.Releases, "klasör: " + _crash.File, Links.Issues], _opened);
+        Click(page.DismissButton);
+        Assert.Equal((Visibility.Collapsed, false), (page.CrashNotice.Visibility, _crash.IsWaiting));
+
+        using (File.Create(Path.Combine(_folder, "progress.tmp")))
+            _session.HiddenToday = true;
+        page.Refresh();
+        Assert.Equal(Visibility.Visible, page.SaveNotice.Visibility);
+        _session.RetrySave();
+        page.Refresh();
+        Assert.Equal(Visibility.Collapsed, page.SaveNotice.Visibility);
+    });
+
+    [Fact]
+    public void Pencere_sekme_degisince_sicramaz() => Sta.Run(() =>
+    {
+        foreach (var known in new[] { 0, 30 })
+        {
+            foreach (var word in Book.Words.Take(known))
+                _progress.Words[word.Text] = new WordProgress { Step = 3 };
+            var window = Window();
+            window.Fit(1, new Rect(0, 0, 1920, 1040));
+            var height = window.Height;
+            Find<TabControl>(window).SelectedIndex = 1;
+            Layout(window.Root);
+            Assert.Equal(height, window.Root.ActualHeight, tolerance: 0.5);
+        }
+    });
+
+    [Fact]
+    public void Pencere_kucuk_ekrana_ve_buyuk_yaziya_sigar_her_satira_ulasilir() => Sta.Run(() =>
+    {
+        _hasVoice = false;
+        _crash.Write("x", "1", "2", "yok", _clock.Now);
+        foreach (var scale in new[] { 1.0, 1.5, 2.0 })
+        {
+            // 1366x768, %150
+            var area = new Rect(0, 0, 910, 464);
+            foreach (var isFirst in new[] { true, false })
+            {
+                _progress.LevelAsked = !isFirst;
+                var window = Window();
+                window.Fit(scale, area);
+                Assert.True(window.Height <= area.Height && window.Width <= area.Width, $"{window.Width}x{window.Height}");
+
+                window.Root.Measure(new Size(window.Width, window.Height));
+                window.Root.Arrange(new Rect(0, 0, window.Width, window.Height));
+                window.Root.UpdateLayout();
+                var scroller = Descendants(window.Root).OfType<ScrollViewer>().First();
+                var end = window.Body.ActualHeight + window.Body.Margin.Top + window.Body.Margin.Bottom;
+                Assert.Equal(end, scroller.ViewportHeight + scroller.ScrollableHeight, tolerance: 1);
+                Assert.Equal(end > scroller.ViewportHeight + 1, scroller.ScrollableHeight > 0);
+            }
+        }
+    });
+
+    [Fact]
+    public void Tepsi_boylarinda_nokta_tam_piksele_oturur() => Sta.Run(() =>
+    {
+        foreach (var (size, center, radius) in new[] { (16, 11, 3), (20, 14, 4), (24, 16, 4) })
+        {
+            var pixels = new byte[size * size * 4];
+            IconArt.Draw(size).CopyPixels(pixels, size * 4, 0);
+            bool IsDot(int x) => pixels[(center * size + x) * 4 + 2] > 0xB0; // orta satırın kırmızısı
+            Assert.Equal(Enumerable.Range(center - radius, 2 * radius), Enumerable.Range(0, size).Where(IsDot));
+        }
     });
 
     [Fact]
@@ -372,6 +662,7 @@ public sealed class ViewTests : IDisposable
             [
                 (p.Text, p.Surface), (p.SecondaryText, p.Surface), (p.Accent, p.Surface),
                 (p.ButtonText, p.Button), (p.SecondaryText, p.Button), (p.Accent, p.Button),
+                (p.Text, p.Line), (p.ButtonText, p.Line), // basılı düğme
                 (p.Surface, p.Accent), // seçili parça ve açık anahtarın topuzu
             ];
             Assert.All(pairs, pair => Assert.True(Contrast(pair.Text, pair.Back) >= 4.5, $"{name} {pair}: {Contrast(pair.Text, pair.Back):0.00}"));
@@ -381,7 +672,7 @@ public sealed class ViewTests : IDisposable
     // --- Gözle denetim ---
 
     [Fact]
-    public void Her_durum_koyu_ve_acik_cizilir() => OnUiThread(() =>
+    public void Her_durum_koyu_ve_acik_cizilir() => Sta.Run(() =>
     {
         foreach (var (theme, palette) in Themes)
         {
@@ -426,11 +717,11 @@ public sealed class ViewTests : IDisposable
 
             var first = new CardView(true);
             palette.ApplyTo(first);
-            first.Show(new Exercise(Book.Words[0], 1), "", null, isFirstEver: true);
+            first.Show(new Exercise(Book.Words[0], 1), "", null, _session.Notice);
             Shot("kart-0-ilk-kart", first);
             first.ResetHeight();
             first.Show(new Exercise(Book.Words[0], 2), "", null);
-            first.ShowOutcome(new Outcome(true, "Doğru.", [], false, "Yarın yeniden sorarım.", new Rest("Bugünlük bitti.", "Yarın: discuss, notice.", false, true)));
+            first.ShowOutcome(new Outcome(true, "Doğru.", [], false, "Yarın yeniden sorarım.", new Rest("Bugünlük bitti.", "Yarın: discuss, notice.", false, true), IsRight: true));
             Shot("kart-8-tur-sonu", first);
             first.ResetHeight();
             first.ShowRest(new Rest("Bugünlük bitti.", "Yarın: discuss, notice.", false, true));
@@ -466,6 +757,38 @@ public sealed class ViewTests : IDisposable
             Click(((SettingsPage)((TabItem)Find<TabControl>(window).Items[0]!).Content).TestButton);
             Shot("pencere-olcum", window.Root);
 
+            // Büyük yazı ve dar ekran: 1366x768, %150 (464 birim), metin boyutu %200
+            foreach (var step in new[] { 1, 2, 3 })
+            {
+                var card = Card("responsibility", step, palette);
+                card.LimitHeight(190);
+                Shot($"kart-{step}-buyuk-yazi-soru", card);
+                card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
+                Shot($"kart-{step}-buyuk-yazi-sonuc", card);
+            }
+            foreach (var isFirst in new[] { true, false })
+            {
+                foreach (var scale in new[] { 1, 2 })
+                {
+                    _progress.LevelAsked = !isFirst;
+                    var small = Window(palette);
+                    small.Fit(scale, new Rect(0, 0, 910, 464));
+                    small.Content = null;
+                    Shot($"pencere-{(isFirst ? "ilk-acilis" : "ayarlar")}-dar-ekran-yazi-{scale}00",
+                        new Border { Child = small.Root, Width = small.Width, Height = small.Height, Resources = small.Resources });
+                }
+            }
+
+            _hasVoice = false;
+            _crash.Write("x", "1", "2", "yok", _clock.Now);
+            var support = Window(palette);
+            Click(Find<SettingsPage>(support).AboutButton);
+            Find<SettingsPage>(support).SaveNotice.Visibility = Visibility.Visible;
+            Shot("pencere-ayarlar-destek", support.Root);
+            (_hasVoice, _progress.LevelAsked) = (true, true);
+            _crash.Dismiss();
+            _progress.Words.Clear();
+
             foreach (var (word, i) in Book.Words.Take(24).Select((w, i) => (w, i)))
                 _progress.Words[word.Text] = new WordProgress { Step = i < 18 ? 3 : 7, Learned = i >= 18 };
             window = Window(palette);
@@ -489,7 +812,7 @@ public sealed class ViewTests : IDisposable
             Click(card.Tiles.Children.OfType<Button>().First(t => t.Visibility == Visibility.Visible && (string)t.Content == letter.ToString()));
     }
 
-    private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+    private static void Click(ButtonBase button) => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
 
     private static void Layout(FrameworkElement element)
     {
@@ -526,17 +849,17 @@ public sealed class ViewTests : IDisposable
     private static IEnumerable<string> Texts(CardView card)
     {
         Layout(card);
-        return Descendants(card).OfType<TextBlock>().Where(IsShown).Select(t => new System.Windows.Documents.TextRange(t.ContentStart, t.ContentEnd).Text);
+        return Descendants(card).OfType<TextBlock>().Where(t => IsShown(t, card)).Select(t => new System.Windows.Documents.TextRange(t.ContentStart, t.ContentEnd).Text);
+    }
 
-        bool IsShown(DependencyObject element)
+    private static bool IsShown(DependencyObject element, DependencyObject root)
+    {
+        for (var e = element; e is not null && e != root; e = VisualTreeHelper.GetParent(e))
         {
-            for (var e = element; e is not null && e != card; e = VisualTreeHelper.GetParent(e))
-            {
-                if (e is UIElement { Visibility: not Visibility.Visible })
-                    return false;
-            }
-            return true;
+            if (e is UIElement { Visibility: not Visibility.Visible })
+                return false;
         }
+        return true;
     }
 
     private static T Find<T>(SettingsWindow window) where T : DependencyObject
@@ -593,26 +916,5 @@ public sealed class ViewTests : IDisposable
         bitmap.Render(picture);
         using var file = File.Create(Path.Combine(RenderFolder, name + ".png"));
         new PngBitmapEncoder { Frames = { BitmapFrame.Create(bitmap) } }.Save(file);
-    }
-
-    /// <summary>WPF öğeleri yalnız STA iş parçacığında kurulabilir; xUnit testleri MTA'da koşar.</summary>
-    private static void OnUiThread(Action test)
-    {
-        ExceptionDispatchInfo? failure = null;
-        var thread = new Thread(() =>
-        {
-            try
-            {
-                test();
-            }
-            catch (Exception e)
-            {
-                failure = ExceptionDispatchInfo.Capture(e);
-            }
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        thread.Join();
-        failure?.Throw();
     }
 }

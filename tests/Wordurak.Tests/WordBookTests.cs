@@ -17,6 +17,13 @@ public sealed class WordBookTests(ITestOutputHelper output)
         Assert.All(_book.Words, w => Assert.False(string.IsNullOrWhiteSpace(w.Note), w.Text));
     }
 
+    [Theory]
+    [InlineData(Level.Easy)]
+    [InlineData(Level.Medium)]
+    [InlineData(Level.Hard)]
+    public void Her_seviyede_en_az_90_kelime_vardir(Level level) =>
+        Assert.True(LevelCheck.WordsOf(_book.Words, level).Count >= 90, $"{level}: {LevelCheck.WordsOf(_book.Words, level).Count}");
+
     [Fact]
     public void Her_cumlede_tam_bir_yanit_vardir()
     {

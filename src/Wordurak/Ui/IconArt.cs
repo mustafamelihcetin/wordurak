@@ -9,13 +9,17 @@ internal static class IconArt
 {
     public static BitmapSource Draw(int size)
     {
+        // Küçük boylarda tam piksele oturur; yoksa noktanın çevresi bulanık bir halka olur.
+        var (center, radius) = size <= 24
+            ? (Math.Round(size * 0.68), Math.Round(size * 0.18))
+            : (size * 0.68, size * 0.14);
         var visual = new DrawingVisual();
         using (var context = visual.RenderOpen())
         {
             context.DrawRoundedRectangle(Palette.Brush(Color.FromRgb(0x3F, 0x8A, 0x70)), null,
                 new Rect(0, 0, size, size), size * 0.22, size * 0.22);
             context.DrawEllipse(Palette.Brush(Color.FromRgb(0xF7, 0xF6, 0xF2)), null,
-                new Point(size * 0.68, size * 0.68), size * 0.14, size * 0.14);
+                new Point(center, center), radius, radius);
         }
 
         var bitmap = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);

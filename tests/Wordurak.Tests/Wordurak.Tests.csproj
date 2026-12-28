@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="test-words.json" LogicalName="test-words.json" />
+    <EmbeddedResource Include="saved-v2.json" LogicalName="saved-v2.json" />
     <ProjectReference Include="..\..\src\Wordurak\Wordurak.csproj" />
   </ItemGroup>
 

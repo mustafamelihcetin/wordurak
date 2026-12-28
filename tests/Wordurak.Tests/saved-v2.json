@@ -1,0 +1,71 @@
+{
+  "Version": 2,
+  "Words": {
+    "discuss": {
+      "Step": 4,
+      "Introduced": "2026-12-20T09:15:00+00:00",
+      "LastShown": "2026-12-22T18:02:11.5+00:00",
+      "Due": "2026-12-24T21:00:00+00:00",
+      "WaitFrom": "2026-12-22T18:03:00+00:00",
+      "DueOn": "2026-12-25",
+      "DueIfClockStaysBehind": null,
+      "Learned": false,
+      "Finished": false,
+      "Exam": false,
+      "WrongTry": "discusd",
+      "AlsoForgiven": false,
+      "Draft": "disc"
+    },
+    "apply": {
+      "Step": 7,
+      "Introduced": "2026-11-20T09:15:00+00:00",
+      "LastShown": "2026-12-22T18:05:00+00:00",
+      "Due": "2027-01-20T21:00:00+00:00",
+      "WaitFrom": "2026-12-22T18:05:30+00:00",
+      "DueOn": "2027-01-21",
+      "DueIfClockStaysBehind": null,
+      "Learned": true,
+      "Finished": false,
+      "Exam": false,
+      "WrongTry": null,
+      "AlsoForgiven": false,
+      "Draft": null
+    },
+    "avoid": {
+      "Step": 6,
+      "Introduced": null,
+      "LastShown": "2026-12-22T17:00:00+00:00",
+      "Due": "2027-01-04T21:00:00+00:00",
+      "WaitFrom": "2026-12-22T17:00:00+00:00",
+      "DueOn": "2027-01-05",
+      "DueIfClockStaysBehind": null,
+      "Learned": false,
+      "Finished": false,
+      "Exam": false,
+      "WrongTry": null,
+      "AlsoForgiven": false,
+      "Draft": null
+    }
+  },
+  "CurrentWord": "discuss",
+  "CurrentSince": "2026-12-25T07:00:00+00:00",
+  "SteadyTime": "2026-12-25T07:30:00+00:00",
+  "LastClock": "2026-12-25T07:30:00+00:00",
+  "PracticedOn": "2026-12-22",
+  "PracticedCount": 9,
+  "ExtendedOn": "0001-01-01",
+  "ExtendedCount": 0,
+  "LevelAsked": true,
+  "HiddenOn": "2026-12-24",
+  "Settings": {
+    "Level": "Hard",
+    "NewWordsPerDay": 5,
+    "Appearance": "Dark",
+    "Place": {
+      "Screen": "\\\\.\\DISPLAY1",
+      "Corner": "BottomLeft",
+      "FromRight": 0,
+      "FromBottom": 0
+    }
+  }
+}

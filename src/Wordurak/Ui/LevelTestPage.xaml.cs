@@ -34,7 +34,10 @@ internal partial class LevelTestPage : UserControl
         if (_answers.Count == _questions.Count)
             Completed?.Invoke(_answers);
         else
+        {
             ShowQuestion();
+            LiveRegion.Announce(WordText);
+        }
     }
 
     private void ShowQuestion()
@@ -42,6 +45,7 @@ internal partial class LevelTestPage : UserControl
         var word = _questions[_answers.Count];
         var options = new Exercise(word, 1).Options(Random.Shared);
         WordText.Text = word.Text;
+        Position.Text = $"{_answers.Count + 1} / {_questions.Count}";
         (First.Content, Second.Content, Third.Content) = (options[0], options[1], options[2]);
     }
 }

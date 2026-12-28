@@ -27,7 +27,7 @@ Each word comes back seven times: twice on the first day, then after 1, 3, 7, 14
 
 Research supports recalling words by typing, seeing the correct answer after a mistake, and spacing practice over days. The order of these steps and the exact intervals are our own choices, and the app itself hasn't been tested in a learning study.
 
-There are 398 words so far, in three groups by frequency, with more on the way. These are not CEFR levels.
+There are 478 words so far, in three groups by frequency, with more on the way. These are not CEFR levels.
 
 ## Install
 
@@ -35,10 +35,27 @@ There are 398 words so far, in three groups by frequency, with more on the way. 
 
 You need 64-bit Windows 10 or 11.
 
-1. Download `Wordurak-win-x64.zip` from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and unzip it.
+1. Download `Wordurak-win-x64.zip` (about 66 MB) from [Releases](https://github.com/mustafamelihcetin/wordurak/releases) and unzip it.
 2. Move `Wordurak.exe` to a permanent folder and run it. There's no installer and it doesn't need administrator rights.
+3. The icon sits next to the clock. Click it for settings; right-click for the menu. If you can't find it, run `Wordurak.exe` again and the settings window comes to the front.
 
 The app isn't code-signed. SmartScreen may warn you the first time; choose "More info", then "Run anyway" if you downloaded it from this page. Smart App Control, if it's on, may block it completely. We don't recommend turning that protection off for Wordurak.
+
+**Keyboard:** "Soruyu aç" (open the question) in the right-click menu opens the card with keyboard focus. Tab moves, Enter or Space chooses, and Esc closes the card and takes you back to the window you were in.
+
+### Updating
+
+The app doesn't update itself or check for new versions. In settings, "Hakkında" (about) then "Yeni sürümler" (new versions) opens the releases page in your browser. To update, choose "Çıkış" (exit) from the menu, replace `Wordurak.exe` in the same folder, and run it again. Your progress is stored separately and stays as it was.
+
+### Moving your progress to another computer
+
+Exit the app on both computers. Copy `%AppData%\Wordurak\progress.json` from the old one to the same folder on the new one, replacing the file if there is one, then start the app.
+
+### If something goes wrong
+
+After an unexpected exit, settings shows one line about it the next time you start the app. "Bildir" (report) shows the error file in its folder and opens the [issues page](https://github.com/mustafamelihcetin/wordurak/issues) in your browser. Nothing is sent automatically; you decide whether to attach the file.
+
+The file is `%AppData%\Wordurak\last-error.txt`, renamed to `last-error.seen.txt` once you dismiss the line. It holds the error details and the app and Windows versions, not the name of your user folder.
 
 ## Build
 

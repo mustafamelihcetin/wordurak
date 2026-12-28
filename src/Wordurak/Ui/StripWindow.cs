@@ -30,7 +30,7 @@ internal sealed class StripWindow : QuietWindow
     {
         Title = "Wordurak";
         _frame = new Border { Height = 32, Padding = new Thickness(12, 0, 12, 0), CornerRadius = new CornerRadius(6), Child = new Grid { Children = { _text, _dot } } };
-        Content = _frame;
+        View = _frame;
         MouseEnter += (_, _) => Recolor();
         MouseLeave += (_, _) => Recolor();
     }

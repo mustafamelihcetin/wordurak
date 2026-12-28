@@ -12,8 +12,8 @@ Kelimeler ve sıklık sıraları (`word`, `rank`) New General Service List 1.2'd
 
 ## Yapılan değişiklikler
 
-Listeden 300 kelime seçildi; her birine Türkçe anlam, kısa not, örnek cümleler, cümlelerin Türkçesi, benzer kelimeler ve yanlış seçenekler eklendi. Listeyi hazırlayanların bu çalışmayla bir ilgisi ya da onayı yoktur.
+Listeden seçilen kelimelere Türkçe anlam, kısa not, örnek cümleler, cümlelerin Türkçesi, benzer kelimeler ve yanlış seçenekler eklendi. Listeyi hazırlayanların bu çalışmayla bir ilgisi ya da onayı yoktur.
 
 ---
 
-`words.json` is licensed under CC BY-SA 4.0. It is adapted from the New General Service List 1.2 by Browne, Culligan and Phillips: 300 words were selected, and Turkish meanings, notes, example sentences, similar words and wrong options were added. The original authors do not endorse this work.
+`words.json` is licensed under CC BY-SA 4.0. It is adapted from the New General Service List 1.2 by Browne, Culligan and Phillips: Turkish meanings, notes, example sentences, similar words and wrong options were added to the words selected from the list. The original authors do not endorse this work.

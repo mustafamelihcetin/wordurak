@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text;
+using Microsoft.Win32;
 using Wordurak.Core;
 
 namespace Wordurak.Win32;
@@ -19,6 +20,13 @@ internal static class Desktop
             return TimeSpan.Zero;
         // İki sayaç da 49 günde bir başa döner; işaretsiz çıkarma bunu doğru hesaplar.
         return TimeSpan.FromMilliseconds(unchecked((uint)Environment.TickCount - info.dwTime));
+    }
+
+    /// <summary>Ayarlar, Erişilebilirlik, Metin boyutu: 1 ile 2,25 arası.</summary>
+    public static double TextScale()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Accessibility");
+        return key?.GetValue("TextScaleFactor") is int percent ? Math.Clamp(percent / 100.0, 1, 2.25) : 1;
     }
 
     public static bool CursorIsIn(PixelRect rect) =>

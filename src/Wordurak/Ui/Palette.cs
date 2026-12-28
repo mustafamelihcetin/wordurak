@@ -14,14 +14,15 @@ internal sealed record Palette(
     Color Button,
     Color ButtonText,
     Color Line,
+    Color CardLine,
     double StripSurfaceOpacity,
     double StripTextOpacity)
 {
     public static Palette Dark { get; } = new(
-        Rgb(0x1C1D1B), Rgb(0xF1F0EB), Rgb(0xA9AAA3), Rgb(0x8FB8A8), Rgb(0x2A2C29), Rgb(0xF1F0EB), Rgb(0x3A3C38), 0.8, 0.7);
+        Rgb(0x1C1D1B), Rgb(0xF1F0EB), Rgb(0xA9AAA3), Rgb(0x8FB8A8), Rgb(0x2A2C29), Rgb(0xF1F0EB), Rgb(0x3A3C38), Rgb(0x4A4D47), 0.8, 0.7);
 
     public static Palette Light { get; } = new(
-        Rgb(0xF7F6F2), Rgb(0x1E1F1C), Rgb(0x5F615A), Rgb(0x2F6B57), Rgb(0xE9E8E1), Rgb(0x1E1F1C), Rgb(0xD6D5CD), 0.8, 0.7);
+        Rgb(0xF7F6F2), Rgb(0x1E1F1C), Rgb(0x5F615A), Rgb(0x2F6B57), Rgb(0xE9E8E1), Rgb(0x1E1F1C), Rgb(0xD6D5CD), Rgb(0xB9B8AE), 0.8, 0.7);
 
     /// <summary>Ayarda seçili görünüm; yüksek karşıtlıkta her zaman sistem renkleri, saydamlık yok.</summary>
     public static Palette Current(Appearance appearance)
@@ -31,7 +32,7 @@ internal sealed record Palette(
             return new Palette(
                 SystemColors.WindowColor, SystemColors.WindowTextColor, SystemColors.WindowTextColor,
                 SystemColors.HotTrackColor, SystemColors.ControlColor, SystemColors.ControlTextColor,
-                SystemColors.WindowTextColor, 1, 1);
+                SystemColors.WindowTextColor, SystemColors.WindowTextColor, 1, 1);
         }
 
         if (appearance != Appearance.System)
@@ -50,6 +51,7 @@ internal sealed record Palette(
         element.Resources[nameof(Button)] = Brush(Button);
         element.Resources[nameof(ButtonText)] = Brush(ButtonText);
         element.Resources[nameof(Line)] = Brush(Line);
+        element.Resources[nameof(CardLine)] = Brush(CardLine);
     }
 
     public static SolidColorBrush Brush(Color color, double opacity = 1)

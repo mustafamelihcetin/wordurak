@@ -12,16 +12,22 @@ internal partial class WordsPage : UserControl
 {
     public WordsPage() => InitializeComponent();
 
-    public void Show(ILookup<bool, Word> byLearned)
+    public double ListHeight
     {
-        Lists.Children.Clear();
-        AddList("Öğreniyorum", byLearned[false]);
-        AddList("Öğrendim", byLearned[true]);
-        if (Lists.Children.Count == 0)
-            Lists.Children.Add(Text("Henüz kelime yok. Köşedeki kelimeye bakınca başlar.", 14, nameof(Palette.SecondaryText)));
+        set => Scroller.Height = value;
     }
 
-    private void AddList(string title, IEnumerable<Word> words)
+    /// <param name="statusOf">Kelimede nereye gelindiği ve ne zaman geleceği.</param>
+    public void Show(ILookup<bool, Word> byLearned, Func<Word, string> statusOf)
+    {
+        Lists.Children.Clear();
+        AddList("Öğreniyorum", byLearned[false], statusOf);
+        AddList("Öğrendim", byLearned[true], statusOf);
+        if (Lists.Children.Count == 0)
+            Lists.Children.Add(Text("Henüz kelime yok. Köşedeki kelimenin üstüne gelince başlar.", 14, nameof(Palette.SecondaryText)));
+    }
+
+    private void AddList(string title, IEnumerable<Word> words, Func<Word, string> statusOf)
     {
         if (!words.Any())
             return;
@@ -29,10 +35,10 @@ internal partial class WordsPage : UserControl
         heading.Margin = new Thickness(0, Lists.Children.Count == 0 ? 0 : 24, 0, 4);
         Lists.Children.Add(heading);
         foreach (var word in words)
-            Lists.Children.Add(Row(word));
+            Lists.Children.Add(Row(word, statusOf(word)));
     }
 
-    private static ToggleButton Row(Word word)
+    private static ToggleButton Row(Word word, string status)
     {
         var english = Text(word.Text, 15, nameof(Palette.Text));
         english.FontFamily = new FontFamily("Georgia");
@@ -43,18 +49,19 @@ internal partial class WordsPage : UserControl
         DockPanel.SetDock(english, Dock.Left);
 
         var note = Text(word.Note, 13, nameof(Palette.Text));
-        note.Margin = new Thickness(0, 4, 0, 4);
-        note.Visibility = Visibility.Collapsed;
+        var state = Text(status, 13, nameof(Palette.SecondaryText));
+        state.Margin = new Thickness(0, 4, 0, 0);
+        var details = new StackPanel { Children = { note, state }, Margin = new Thickness(0, 4, 0, 4), Visibility = Visibility.Collapsed };
 
         var row = new ToggleButton
         {
-            Content = new StackPanel { Children = { new DockPanel { Children = { english, turkish } }, note } },
+            Content = new StackPanel { Children = { new DockPanel { Children = { english, turkish } }, details } },
         };
         row.SetResourceReference(StyleProperty, "WordRow");
         AutomationProperties.SetName(row, $"{word.Text}, {word.Tr}");
-        AutomationProperties.SetHelpText(row, word.Note);
-        row.Checked += (_, _) => note.Visibility = Visibility.Visible;
-        row.Unchecked += (_, _) => note.Visibility = Visibility.Collapsed;
+        AutomationProperties.SetHelpText(row, $"{word.Note} {status}");
+        row.Checked += (_, _) => details.Visibility = Visibility.Visible;
+        row.Unchecked += (_, _) => details.Visibility = Visibility.Collapsed;
         return row;
     }
 

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
@@ -5,24 +6,30 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using Wordurak.Core;
 using Wordurak.Ui;
+using Wordurak.Win32;
 
 namespace Wordurak;
 
 internal static class Program
 {
+    /// <summary>"0.1.0"</summary>
+    public static string Version { get; } = typeof(Program).Assembly.GetName().Version!.ToString(3);
+
     [STAThread]
     private static void Main()
     {
         var folder = DataFolder();
-        // Hata penceresi çıkarmıyoruz; sorun yaşayan kişi bu dosyayı bize iletebilir.
+        var crash = new CrashReport(folder);
+        // Hata penceresi çıkarmıyoruz; bir sonraki açılışta Ayarlar'da tek satırla söylenir.
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
-            WriteError(folder, e.ExceptionObject);
+            crash.Write(e.ExceptionObject, Version, RuntimeInformation.OSDescription,
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), DateTimeOffset.UtcNow);
             Environment.Exit(1);
         };
 
-        using var single = new Mutex(initiallyOwned: true, MutexName(folder), out var isFirst);
-        if (!isFirst)
+        using var single = SingleInstance.Claim(InstanceName(folder));
+        if (single is null)
             return;
 
         // Küçük ve durağan iki pencere için ekran kartı belleği ayırtma, oyunla paylaşılmasın.
@@ -30,34 +37,42 @@ internal static class Program
 
         var book = WordBook.Load();
         var store = new ProgressStore(folder, TimeProvider.System);
-        var session = new Session(book, store.Load(), store.Save, TimeProvider.System);
-
-        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        using var companion = new Companion(book, session);
-        companion.Start();
-        app.Run();
-    }
-
-    /// <summary>WORDURAK_DATA_DIR, gerçek ilerlemeye dokunmadan denemek içindir.</summary>
-    private static string DataFolder() => Path.GetFullPath(
-        Environment.GetEnvironmentVariable("WORDURAK_DATA_DIR") is { Length: > 0 } custom
-            ? custom
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Wordurak"));
-
-    /// <summary>Aynı veri klasörüne iki kopya yazmasın; ayrı klasörle deneme kopyası çalışabilsin.</summary>
-    private static string MutexName(string folder) =>
-        @"Local\Wordurak-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(folder.ToUpperInvariant())))[..16];
-
-    private static void WriteError(string folder, object error)
-    {
+        Progress progress;
         try
         {
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(Path.Combine(folder, "last-error.txt"), $"{DateTimeOffset.UtcNow:u}\n{error}");
+            progress = store.Load();
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            // Klasöre yazılamıyorsa bildirecek başka sessiz yer yok.
+            // Programın tek ileti kutusu: boş ilerlemeyle sürmek kaydın üstüne yazardı, sessizce
+            // kapanmak da "açılmıyor" gibi görünürdü.
+            MessageBox.Show(
+                $"İlerleme kaydın okunamadı, bu yüzden program açılmadı. Kaydın duruyor.\n\nKlasör: {folder}\n\n"
+                + "Dosyayı başka bir program kullanıyor olabilir. Biraz sonra yeniden dene.",
+                "Wordurak", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
         }
+        var session = new Session(book, progress, store.Save, TimeProvider.System);
+
+        var autostart = new Autostart(Autostart.RunKey, Environment.ProcessPath!, mayWrite: CustomFolder is null);
+        autostart.FollowExe();
+
+        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        using var companion = new Companion(book, session, autostart, crash);
+        app.SessionEnding += (_, _) => companion.Finish();
+        companion.Start();
+        single.OnReopened(() => app.Dispatcher.BeginInvoke(companion.OpenWindow));
+        app.Run();
     }
+
+    /// <summary>Gerçek ilerlemeye ve Windows başlangıç kaydına dokunmadan denemek için.</summary>
+    private static string? CustomFolder =>
+        Environment.GetEnvironmentVariable("WORDURAK_DATA_DIR") is { Length: > 0 } custom ? custom : null;
+
+    private static string DataFolder() => Path.GetFullPath(
+        CustomFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Wordurak"));
+
+    /// <summary>Aynı veri klasörüne iki kopya yazmasın; ayrı klasörle deneme kopyası çalışabilsin.</summary>
+    private static string InstanceName(string folder) =>
+        @"Local\Wordurak-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(folder.ToUpperInvariant())))[..16];
 }

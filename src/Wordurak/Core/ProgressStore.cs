@@ -11,6 +11,8 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
     private const int LoadAttempts = 20;
     private static readonly TimeSpan LoadRetryDelay = TimeSpan.FromMilliseconds(250);
 
+    private const int LastSoundYear = 2200;
+
     private readonly string _file = Path.Combine(folder, "progress.json");
     private readonly string _backup = Path.Combine(folder, "progress.backup.json");
     private readonly string _temp = Path.Combine(folder, "progress.tmp");
@@ -78,5 +80,11 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
 
     private static bool IsSound(Progress? progress) =>
         progress is { Version: Progress.CurrentVersion, Words: not null }
-        && progress.Words.Values.All(entry => entry is { Step: >= 1 and <= Scheduler.LastStep });
+        && IsSound(progress.CurrentSince) && IsSound(progress.SteadyTime) && IsSound(progress.LastClock)
+        && progress.Words.Values.All(entry => entry is { Step: >= 1 and <= Scheduler.LastStep }
+            && IsSound(entry.Introduced ?? default) && IsSound(entry.LastShown) && IsSound(entry.Due) && IsSound(entry.WaitFrom)
+            && IsSound(entry.DueIfClockStaysBehind ?? default) && !(entry.DueOn?.Year > LastSoundYear));
+
+    /// <summary>Takvimin sonundaki tarihe gün eklenemez; böyle bir kayıt her açılışta programı düşürürdü.</summary>
+    private static bool IsSound(DateTimeOffset time) => time.Year <= LastSoundYear;
 }

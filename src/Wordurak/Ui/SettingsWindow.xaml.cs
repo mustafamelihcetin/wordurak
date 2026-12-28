@@ -2,13 +2,20 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Shell;
 using Wordurak.Core;
 using Wordurak.Win32;
 
 namespace Wordurak.Ui;
 
 /// <summary>Pencerenin dışarıdan istediği işler; testte Windows'a dokunmayan karşılıkları verilir.</summary>
-internal sealed record Host(Func<bool> IsAutostart, Action<bool> SetAutostart, Action<Corner> MoveTo, Action Apply);
+/// <param name="HasVoice">Windows'ta ABD İngilizcesi sesi kurulu.</param>
+/// <param name="Apply">Değişen ayarı şeride uygular.</param>
+/// <param name="Open">Adresi varsayılan programında açar.</param>
+/// <param name="ShowInFolder">Dosyayı klasöründe seçili gösterir.</param>
+internal sealed record Host(
+    Autostart Autostart, CrashReport Crash, bool HasVoice, Action<Corner> MoveTo, Action Apply, Action<string> Open, Action<string> ShowInFolder);
 
 /// <summary>Programın tek olağan penceresi: ilk soru, ayarlar, kelimeler ve seviye ölçümü.</summary>
 internal partial class SettingsWindow : Window
@@ -16,7 +23,15 @@ internal partial class SettingsWindow : Window
     private readonly WordBook _book;
     private readonly Session _session;
     private readonly Host _host;
+    private const double UnscaledWidth = 440;
+
+    /// <summary>En kısa hâliyle kelime listesi: ekrana sığmıyorsa pencerenin kendisi de kayar.</summary>
+    private const double ShortestList = 120;
+
     private SettingsPage? _settings;
+    private WordsPage? _words;
+    private double _scale = 1;
+    private Rect? _area;
 
     public SettingsWindow(WordBook book, Session session, Host host)
     {
@@ -24,7 +39,7 @@ internal partial class SettingsWindow : Window
         InitializeComponent();
         CloseButton.Click += (_, _) => Close();
         // Yüksekliği WPF'e bırakmıyoruz: SizeToContent özel başlık çubuğuyla birlikte altta boşluk bırakır.
-        Root.SizeChanged += (_, _) => FitHeight();
+        Body.SizeChanged += (_, _) => FitHeight();
 
         if (session.LevelAsked)
         {
@@ -43,6 +58,18 @@ internal partial class SettingsWindow : Window
 
     public void Refresh() => _settings?.Refresh();
 
+    /// <param name="textScale">Windows'un metin boyutu ayarı.</param>
+    /// <param name="area">Pencerenin sığacağı çalışma alanı, WPF birimiyle.</param>
+    public void Fit(double textScale, Rect area)
+    {
+        _area = area;
+        _scale = Math.Min(textScale, area.Width / UnscaledWidth);
+        Root.LayoutTransform = new ScaleTransform(_scale, _scale);
+        Width = UnscaledWidth * _scale;
+        WindowChrome.GetWindowChrome(this).CaptionHeight = 48 * _scale;
+        FitHeight();
+    }
+
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
@@ -53,7 +80,7 @@ internal partial class SettingsWindow : Window
 
     private void ShowWelcome()
     {
-        var page = new WelcomePage();
+        var page = new WelcomePage(_host.Autostart);
         page.Chosen += level =>
         {
             _session.Settings = _session.Settings with { Level = level };
@@ -70,12 +97,12 @@ internal partial class SettingsWindow : Window
         if (suggested is { } level)
             _settings.Suggest(level);
 
-        var words = new WordsPage();
-        words.Show(_session.WordsByLearned());
+        _words = new WordsPage();
+        _words.Show(_session.WordsByLearned(), _session.StatusOf);
 
         var tabs = new TabControl
         {
-            Items = { new TabItem { Header = "Ayarlar", Content = _settings }, new TabItem { Header = "Kelimelerim", Content = words } },
+            Items = { new TabItem { Header = "Ayarlar", Content = _settings }, new TabItem { Header = "Kelimelerim", Content = _words } },
         };
         tabs.SetResourceReference(StyleProperty, "Tabs");
         Show(tabs);
@@ -83,7 +110,7 @@ internal partial class SettingsWindow : Window
 
     private void StartTest()
     {
-        _settings = null;
+        (_settings, _words) = (null, null);
         var page = new LevelTestPage(_book);
         page.Known += _session.SkipAhead;
         page.Skipped += () => ShowTabs();
@@ -107,6 +134,16 @@ internal partial class SettingsWindow : Window
     private void FitHeight()
     {
         Root.Measure(new Size(Width, double.PositiveInfinity));
-        Height = Root.DesiredSize.Height;
+        var most = _area?.Height ?? double.PositiveInfinity;
+        // Kelime listesi ayarlar kadar yer tutar; sekme değişince pencere sıçramaz.
+        if (_settings is not null && ((TabControl)Body.Content).SelectedIndex == 0)
+        {
+            var others = Root.DesiredSize.Height / _scale - _settings.DesiredSize.Height;
+            _words!.ListHeight = Math.Max(ShortestList, Math.Min(_settings.DesiredSize.Height, most / _scale - others));
+        }
+        Height = Math.Min(Root.DesiredSize.Height, most);
+        // Açıkken büyüyen pencerenin altı ekranın dışında kalmasın.
+        if (IsLoaded && _area is { } area)
+            Top = Math.Max(area.Top, Math.Min(Top, area.Bottom - Height));
     }
 }

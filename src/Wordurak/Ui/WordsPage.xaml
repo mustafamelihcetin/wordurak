@@ -1,19 +1,7 @@
 <UserControl x:Class="Wordurak.Ui.WordsPage" x:ClassModifier="internal"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Focusable="False">
-    <!-- Sağdaki 12 kaydırma çubuğu, soldaki 3 odak halkası içindir; ikisi de pencerenin iç boşluğuna taşar. -->
-    <ScrollViewer x:Name="Scroller" Margin="-3,0,-12,0" MaxHeight="380" VerticalScrollBarVisibility="Auto" Focusable="False">
-        <ScrollViewer.Template>
-            <ControlTemplate TargetType="ScrollViewer">
-                <Grid>
-                    <ScrollContentPresenter Margin="0,0,9,0" />
-                    <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Style="{DynamicResource ThinScrollBar}"
-                               Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
-                               Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
-                               Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
-                </Grid>
-            </ControlTemplate>
-        </ScrollViewer.Template>
-        <StackPanel x:Name="Lists" Margin="3,0" />
+    <ScrollViewer x:Name="Scroller" Margin="-10,0,-12,0" Style="{DynamicResource ThinScroller}">
+        <StackPanel x:Name="Lists" Margin="10,0,12,0" />
     </ScrollViewer>
 </UserControl>

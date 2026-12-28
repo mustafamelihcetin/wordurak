@@ -60,6 +60,55 @@ public sealed class ProgressStoreTests : IDisposable
         Assert.Equal(Chosen, read.Settings);
     }
 
+    /// <summary>
+    /// Yayımlanmış kayıt biçimi. Bu dosya değiştirilmez: bugünkü kullanıcıların diskinde duran budur ve her
+    /// sürüm onu aynı kelime, adım ve ayarla açmak zorundadır.
+    /// </summary>
+    [Fact]
+    public void Yayimlanmis_kayit_bicimi_her_surumde_acilir()
+    {
+        using (var sample = typeof(ProgressStoreTests).Assembly.GetManifestResourceStream("saved-v2.json")!)
+        using (var file = File.Create(Main))
+            sample.CopyTo(file);
+
+        var read = _store.Load();
+        Assert.Equal([("discuss", 4, false), ("apply", 7, true), ("avoid", 6, false)],
+            read.Words.Select(w => (w.Key, w.Value.Step, w.Value.Learned)));
+        Assert.Equal(new DateTimeOffset(2026, 12, 24, 21, 0, 0, TimeSpan.Zero), read.Words["discuss"].Due);
+        Assert.Equal(("discusd", "disc", "discuss"), (read.Words["discuss"].WrongTry, read.Words["discuss"].Draft, read.CurrentWord));
+        Assert.True(read.LevelAsked);
+        Assert.Equal(new Settings
+        {
+            Level = Level.Hard, NewWordsPerDay = 5, Appearance = Appearance.Dark, Place = new StripPlace(@"\\.\DISPLAY1", Corner.BottomLeft),
+        }, read.Settings);
+        Assert.Empty(Directory.GetFiles(_folder, "*.other-version-*"));
+    }
+
+    [Theory]
+    [InlineData("Due", "9999-12-31T23:59:59+00:00")]
+    [InlineData("WaitFrom", "9999-12-31T23:59:59+00:00")]
+    [InlineData("LastShown", "9990-01-01T00:00:00+00:00")]
+    [InlineData("DueOn", "9999-12-31")]
+    public void Olanaksiz_tarihli_kayit_yerine_yedek_acilir(string field, string date)
+    {
+        _store.Save(WithStep(2));
+        _store.Save(WithStep(3));
+        File.WriteAllText(Main, $$"""{ "Version": 2, "Words": { "discuss": { "Step": 4, "{{field}}": "{{date}}" } } }""");
+        Assert.Equal(2, _store.Load().Words["discuss"].Step);
+    }
+
+    [Theory]
+    [InlineData("SteadyTime")]
+    [InlineData("LastClock")]
+    [InlineData("CurrentSince")]
+    public void Olanaksiz_saatli_kayit_yerine_yedek_acilir(string field)
+    {
+        _store.Save(WithStep(2));
+        _store.Save(WithStep(3));
+        File.WriteAllText(Main, $$"""{ "Version": 2, "{{field}}": "9999-12-31T23:59:59+00:00" }""");
+        Assert.Equal(2, _store.Load().Words["discuss"].Step);
+    }
+
     [Fact]
     public void Kayit_yoksa_bos_baslar() => Assert.Empty(_store.Load().Words);
 

@@ -1,6 +1,9 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
+// Windows'un kendi kitaplıkları yalnız sistem klasöründen yüklenir; exe'nin yanına konan aynı adlı dosya çalışmaz.
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+
 namespace Wordurak.Win32;
 
 /// <summary>Windows işlev bildirimleri. Anlamlı işlemler <see cref="Desktop"/> içindedir.</summary>
@@ -18,6 +21,8 @@ internal static class Native
 
     public const nint HWND_TOPMOST = -1;
     public const uint SWP_NOACTIVATE = 0x0010;
+
+    public const uint ASFW_ANY = uint.MaxValue;
 
     public const uint MONITOR_DEFAULTTONEAREST = 2;
     public const uint MONITORINFOF_PRIMARY = 1;
@@ -62,6 +67,12 @@ internal static class Native
 
     [DllImport("user32.dll")]
     public static extern nint GetForegroundWindow();
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern nint SendMessage(nint window, int message, nint w, nint l);
+
+    [DllImport("user32.dll")]
+    public static extern bool AllowSetForegroundWindow(uint processId);
 
     [DllImport("user32.dll")]
     public static extern bool SetForegroundWindow(nint window);

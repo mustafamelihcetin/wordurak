@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using Wordurak.Core;
 using Wordurak.Win32;
@@ -13,6 +14,7 @@ internal sealed class Companion : IDisposable
 {
     private readonly WordBook _book;
     private readonly Session _session;
+    private readonly Host _host;
     private readonly FullscreenWatch _fullscreen = new(Environment.ProcessId, TimeProvider.System);
     private readonly HoverTracker _hover = new(TimeProvider.System);
     private readonly Speaker _speaker = new();
@@ -23,15 +25,21 @@ internal sealed class Companion : IDisposable
     private readonly DispatcherTimer _hoverPoll = new() { Interval = TimeSpan.FromMilliseconds(50) };
     private readonly Tray _tray;
     private Palette? _palette;
+    private double _textScale = 1;
+    private bool _couldSave = true;
+
+    /// <summary>Kullanıcının çalıştığı son pencere; tepsiden açılan kart kapanınca odak oraya döner.</summary>
+    private nint _workWindow;
     private SettingsWindow? _window;
 
     // Köşedeki yer bir kez aranır ve korunur. Her saniye aransaydı şerit, altında beliren her
     // bildirimden kaçıp geri dönerek dikkat çekerdi.
     private (Screen Screen, StripPlace Place, int Bottom)? _clearSpot;
 
-    public Companion(WordBook book, Session session)
+    public Companion(WordBook book, Session session, Autostart autostart, CrashReport crash)
     {
         (_book, _session) = (book, session);
+        _host = new Host(autostart, crash, _speaker.IsAvailable, MoveTo, Poll, Links.Open, Links.ShowInFolder);
         _cardView = new CardView(_speaker.IsAvailable);
         _card = new CardWindow(_cardView);
 
@@ -39,13 +47,14 @@ internal sealed class Companion : IDisposable
         _cardView.Submitted += typed => ShowOutcome(_session.Submit(typed));
         _cardView.GaveUp += () => ShowOutcome(_session.GiveUp());
         _cardView.ExamRequested += StartExam;
-        _cardView.TypingRequested += StartTyping;
+        _cardView.TypingRequested += () => StartTyping(Native.GetForegroundWindow());
         _cardView.CloseRequested += CloseCard;
         _cardView.ContinueRequested += () => ContinueInCard(() => _session.MoveOn(touring: true));
         _cardView.ExtendRequested += () => ContinueInCard(_session.Extend);
         _cardView.SettingsRequested += OpenWindow;
         _cardView.SoundRequested += _speaker.Say;
         _card.Abandoned += CloseCard;
+        _card.CloseAsked += CloseCard;
         _strip.MouseEnter += (_, _) => _hoverPoll.Start();
         _strip.DragStarted += CloseCard;
         _strip.Dropped += OnDropped;
@@ -53,7 +62,11 @@ internal sealed class Companion : IDisposable
         _hoverPoll.Tick += (_, _) => PollHover();
 
         _strip.Show(_session.Current);
-        _tray = new Tray(OpenWindow, () => _session.HiddenToday, ToggleHidden, () => Application.Current.Shutdown());
+        _tray = new Tray(OpenWindow, OpenQuestion, () => _session.HiddenToday, ToggleHidden, () =>
+        {
+            Finish();
+            Application.Current.Shutdown();
+        });
     }
 
     public void Start()
@@ -66,19 +79,31 @@ internal sealed class Companion : IDisposable
             OpenWindow();
     }
 
-    public void Dispose()
+    /// <summary>Çıkıştan ya da oturum kapanmadan önce: yarım yanıt saklanır, yazılamamış kayıt son kez denenir.</summary>
+    public void Finish()
     {
         _poll.Stop();
-        _hoverPoll.Stop();
         CloseCard();
-        _tray.Dispose();
+        _hoverPoll.Stop();
+        _session.RetrySave();
     }
+
+    public void Dispose() => _tray.Dispose();
 
     private void Poll()
     {
         _session.RetrySave();
-        _fullscreen.Update(Desktop.NotificationState(), Desktop.ForegroundWindow(), Desktop.ReadWindow);
+        var foreground = Desktop.ForegroundWindow();
+        _fullscreen.Update(Desktop.NotificationState(), foreground, Desktop.ReadWindow);
+        if (foreground is { Visible: true, ToolWindow: false } window && window.ProcessId != Environment.ProcessId)
+            _workWindow = window.Handle;
         RefreshPalette();
+        RefreshTextScale();
+        if (_couldSave == _session.CannotSave)
+        {
+            _couldSave = !_session.CannotSave;
+            _window?.Refresh();
+        }
 
         var mayShow = !_fullscreen.ShouldHide && !_session.HiddenToday;
         // Seviye seçilirken beklenir: yanıt, hangi kelimeyle başlanacağını değiştirir.
@@ -92,7 +117,9 @@ internal sealed class Companion : IDisposable
     {
         if (!show)
         {
-            CloseCard();
+            // Klavyeyle açılan kart, şerit bugün gizliyken de kullanılabilir.
+            if (!_card.IsActive)
+                CloseCard();
             if (_strip.IsVisible)
                 _strip.Hide();
             _clearSpot = null;
@@ -161,6 +188,28 @@ internal sealed class Companion : IDisposable
             _hoverPoll.Stop();
     }
 
+    /// <summary>
+    /// Tepsideki "Soruyu aç": kart odağı alarak açılır, baştan sona klavyeyle kullanılır. Kullanıcı kendisi
+    /// istediği için "Bugün gizle" ve tam ekran engellemez.
+    /// </summary>
+    private void OpenQuestion()
+    {
+        if (_window?.IsChoosingLevel == true)
+        {
+            _window.Activate();
+            return;
+        }
+        CloseCard();
+        _session.MoveOn();
+        RefreshStrip();
+        OpenCard();
+        StartTyping(_workWindow);
+        if (_card.IsActive)
+            _hoverPoll.Start();
+        else
+            CloseCard();
+    }
+
     private void OpenCard()
     {
         ShowQuestion();
@@ -170,7 +219,7 @@ internal sealed class Companion : IDisposable
     private void ShowQuestion()
     {
         if (_session.Current is { } exercise)
-            _cardView.Show(exercise, _session.Draft, _session.PendingRetry, _session.IsFirstEver);
+            _cardView.Show(exercise, _session.Draft, _session.PendingRetry, _session.Notice);
         else
             _cardView.ShowRest(_session.Rest);
         ArrangeCard();
@@ -185,7 +234,8 @@ internal sealed class Companion : IDisposable
         if (!_card.IsActive)
             return;
         // Klavyeyle gelen kartta kalır: Esc ya da başka pencereye tıklamak kapatır.
-        StartTyping();
+        _hover.Pin();
+        _cardView.FocusAnswer();
         // Yazılmayan soru fareyle yanıtlanır; imleç bir kez gelince kart yine imleçle kapanır.
         if (_session.Current?.Kind != ExerciseKind.Type)
             _hover.UnpinWhenPointerReturns();
@@ -196,7 +246,10 @@ internal sealed class Companion : IDisposable
         var bounds = _strip.Bounds;
         var (x, y) = ((bounds.Left + bounds.Right) / 2, (bounds.Top + bounds.Bottom) / 2);
         if (Desktop.Screens().FirstOrDefault(s => s.Bounds.Contains(x, y)) is { } screen)
+        {
+            _cardView.LimitHeight(Layout.CardRoom(screen, bounds) / screen.Scale / _textScale);
             _card.Arrange(screen, (width, height) => Layout.Card(screen, bounds, width, height));
+        }
     }
 
     private void CloseCard()
@@ -211,12 +264,13 @@ internal sealed class Companion : IDisposable
         // Önce odak geri verilir; etkin pencere gizlenirse Windows öne rastgele birini getirir.
         _card.EndTyping();
         _card.Hide();
+        _cardView.TakesKeys = false;
         _cardView.ResetHeight();
     }
 
-    private void StartTyping()
+    private void StartTyping(nint previous)
     {
-        if (!_card.BeginTyping())
+        if (!_card.BeginTyping(previous))
             return;
         _hover.Pin();
         _cardView.FocusAnswer();
@@ -238,6 +292,8 @@ internal sealed class Companion : IDisposable
         // Şeritte kelimenin kendisi duruyor; yazması istenirken görünmemeli.
         RefreshStrip();
         ShowQuestion();
+        if (_card.IsActive)
+            _cardView.FocusAnswer(); // basılan düğme kayboldu
     }
 
     private void OnDropped()
@@ -279,7 +335,37 @@ internal sealed class Companion : IDisposable
             palette.ApplyTo(_window);
     }
 
-    private void OpenWindow()
+    private void RefreshTextScale()
+    {
+        var scale = Desktop.TextScale();
+        if (scale == _textScale)
+            return;
+        _textScale = scale;
+        _strip.TextScale = _card.TextScale = scale;
+        FitWindow();
+    }
+
+    /// <summary>Pencere, imlecin bulunduğu ekranın ortasında açılır; açıldıktan sonra durduğu ekrana uyar.</summary>
+    private void FitWindow()
+    {
+        if (_window is null)
+            return;
+        var (x, y) = Desktop.Cursor();
+        if (_window.IsLoaded)
+        {
+            var bounds = Desktop.Bounds(new WindowInteropHelper(_window).Handle);
+            (x, y) = ((bounds.Left + bounds.Right) / 2, (bounds.Top + bounds.Bottom) / 2);
+        }
+        if (Desktop.Screens().FirstOrDefault(s => s.Bounds.Contains(x, y)) is { } screen)
+        {
+            var area = screen.WorkArea;
+            _window.Fit(_textScale, new Rect(
+                area.Left / screen.Scale, area.Top / screen.Scale, area.Width / screen.Scale, area.Height / screen.Scale));
+        }
+    }
+
+    /// <summary>Ayarlar penceresini açar, açıksa öne getirir. Exe'ye yeniden tıklanınca da çağrılır.</summary>
+    public void OpenWindow()
     {
         CloseCard();
         if (_window is not null)
@@ -288,8 +374,7 @@ internal sealed class Companion : IDisposable
             return;
         }
 
-        var host = new Host(() => Autostart.IsEnabled, on => Autostart.IsEnabled = on, MoveTo, Poll);
-        _window = new SettingsWindow(_book, _session, host) { Icon = IconArt.Draw(32) };
+        _window = new SettingsWindow(_book, _session, _host) { Icon = IconArt.Draw(32) };
         _window.Closed += (_, _) =>
         {
             _window = null;
@@ -298,6 +383,7 @@ internal sealed class Companion : IDisposable
                 ShowNext();
         };
         _palette!.ApplyTo(_window);
+        FitWindow();
         _window.Show();
     }
 }

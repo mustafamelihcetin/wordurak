@@ -10,8 +10,8 @@
         <WindowChrome CaptionHeight="48" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <StackPanel x:Name="Root" Width="440" Background="{DynamicResource Surface}">
-        <DockPanel Height="48" Margin="24,0,8,0">
+    <DockPanel x:Name="Root" Width="440" Background="{DynamicResource Surface}">
+        <DockPanel DockPanel.Dock="Top" Height="48" Margin="24,0,8,0">
             <Button x:Name="CloseButton" DockPanel.Dock="Right" Width="40" Height="32" IsCancel="True" TabIndex="99"
                     WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Kapat"
                     Style="{StaticResource PlainButton}">
@@ -20,6 +20,9 @@
             </Button>
             <TextBlock VerticalAlignment="Center" FontFamily="Georgia" FontSize="17" Foreground="{DynamicResource Text}" Text="Wordurak" />
         </DockPanel>
-        <ContentControl x:Name="Body" Margin="24,8,24,24" Focusable="False" />
-    </StackPanel>
+        <!-- Kısa ekranda ya da büyük yazıda pencere ekrandan taşmaz, içi kayar. -->
+        <ScrollViewer Style="{StaticResource ThinScroller}">
+            <ContentControl x:Name="Body" Margin="24,8,24,24" VerticalAlignment="Top" Focusable="False" />
+        </ScrollViewer>
+    </DockPanel>
 </Window>

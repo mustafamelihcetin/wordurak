@@ -130,8 +130,8 @@ public sealed class SessionTests : IDisposable
     [Fact]
     public void Ilk_gun_Devam_ile_uc_tahmin_sonra_uc_harf_dizme_yapilir()
     {
-        Assert.True(_session.IsFirstEver);
         _session.MoveOn();
+        Assert.Equal("Bu kelimeyi birkaç gün boyunca farklı yollardan soracağım.", _session.Notice);
         var tour = new List<(string Word, int Step)>();
         Outcome outcome;
         do
@@ -143,7 +143,7 @@ public sealed class SessionTests : IDisposable
         }
         while (_session.Current is not null);
 
-        Assert.False(_session.IsFirstEver);
+        Assert.Equal("", _session.Notice);
         Assert.Equal([1, 1, 1, 2, 2, 2], tour.Select(t => t.Step));
         Assert.Equal(tour.Take(3).Select(t => t.Word), tour.Skip(3).Select(t => t.Word));
         Assert.Equal("Bugünlük bitti.", outcome.Rest!.Message);
@@ -156,7 +156,7 @@ public sealed class SessionTests : IDisposable
         _session.MoveOn();
         for (var i = 0; i < 3; i++)
         {
-            Assert.Equal("Sırada: harflerinden kurmak.", _session.Guess(null).WhatNext);
+            Assert.Equal("Sırada harflerinden kurmak var.", _session.Guess(null).WhatNext);
             _session.MoveOn(touring: true);
         }
         Assert.Equal(2, Current.Step);
@@ -448,6 +448,100 @@ public sealed class SessionTests : IDisposable
         Assert.Equal((1, false, LocalMidnight(1)), (entry.Step, entry.Exam, entry.Due));
     }
 
+    [Fact]
+    public void Bunu_biliyorum_sinavini_gecen_kelime_gunun_hakkindan_dusmez_gecemeyen_duser()
+    {
+        _session.MoveOn();
+        for (var i = 0; i < 3; i++)
+        {
+            _session.StartExam();
+            AnswerRight();
+            _session.MoveOn();
+        }
+
+        var introduced = new List<int>();
+        for (; _session.Current is not null; _session.MoveOn())
+        {
+            introduced.Add(Current.Step);
+            _session.StartExam();
+            _session.GiveUp();
+        }
+        Assert.Equal([1, 1, 1], introduced);
+        Assert.Equal(6, _progress.Words.Count);
+    }
+
+    [Fact]
+    public void Hep_sinavla_gecen_kisi_gunluk_alistirma_tavaninda_durur()
+    {
+        _session.MoveOn();
+        var count = 0;
+        for (; _session.Current is not null; _session.MoveOn(touring: true))
+        {
+            _session.StartExam();
+            AnswerRight();
+            count++;
+        }
+        Assert.Equal(25, count);
+    }
+
+    // --- Takılan kelime ---
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    public void Ayni_adimda_art_arda_4_basarisizlikta_kelime_harf_dizmeye_iner(int step)
+    {
+        var entry = Put("discuss", step);
+        for (var i = 0; i < 4; i++)
+        {
+            Assert.Equal(step, entry.Step);
+            AnswerWrong();
+            _clock.Advance(entry.Due - _clock.Now);
+            _session.MoveOn();
+            Assert.Equal("discuss", Shown);
+        }
+        Assert.Equal((2, ExerciseKind.Build), (entry.Step, Current.Kind));
+    }
+
+    [Fact]
+    public void Aradaki_dogru_yanit_basarisizlik_sayisini_sifirlar()
+    {
+        var entry = Put("discuss", 4);
+        void Again(bool right)
+        {
+            if (right)
+                AnswerRight();
+            else
+                AnswerWrong();
+            _clock.Advance(entry.Due - _clock.Now);
+            _session.MoveOn();
+        }
+
+        for (var i = 0; i < 3; i++)
+            Again(right: false);
+        Again(right: true);
+        for (var i = 0; i < 3; i++)
+            Again(right: false);
+        Assert.Equal(5, entry.Step);
+        Again(right: false);
+        Assert.Equal(2, entry.Step);
+    }
+
+    [Fact]
+    public void Yanit_dogruysa_isaretlenir_yanlista_isaretlenmez()
+    {
+        Put("discuss", 1);
+        Assert.False(_session.Guess("merak etmek").IsRight);
+        Put("discuss", 1);
+        Assert.True(_session.Guess("konuşmak, görüşmek").IsRight);
+        Put("discuss", 3);
+        Assert.False(_session.Submit("discus").IsRight);
+        Assert.True(_session.Submit("discuss").IsRight);
+        Put("discuss", 3);
+        Assert.False(_session.GiveUp().IsRight);
+    }
+
     // --- Dokunulmayan kelime ---
 
     [Fact]
@@ -571,14 +665,6 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
-    public void Seviye_bitince_sonrakine_en_sonda_kolay_kalanlara_gecilir()
-    {
-        var order = LevelCheck.NewWordOrder(_book.Words, Level.Medium).ToList();
-        Assert.Equal([_book.Words[100], _book.Words[200], _book.Words[0], _book.Words[99]], [order[0], order[100], order[200], order[299]]);
-        Assert.Equal(300, order.Distinct().Count());
-    }
-
-    [Fact]
     public void Seviye_siniri_sabit_siklik_sirasidir_liste_buyuyunce_kaymaz()
     {
         Word[] words = [.. new[] { 1, 1200, 1201, 1900, 1901, 2809 }.Select(rank => TestBook.Filler($"w{rank}", rank))];
@@ -586,7 +672,9 @@ public sealed class SessionTests : IDisposable
         Assert.Equal([1, 1200], Ranks(Level.Easy));
         Assert.Equal([1201, 1900], Ranks(Level.Medium));
         Assert.Equal([1901, 2809], Ranks(Level.Hard));
-        Assert.Equal([1901, 2809, 1, 1200, 1201, 1900], LevelCheck.NewWordOrder(words, Level.Hard).Select(w => w.Rank));
+        Assert.Equal([1901, 2809, 1201, 1900, 1, 1200], LevelCheck.NewWordOrder(words, Level.Hard).Select(w => w.Rank));
+        Assert.Equal([1201, 1900, 1, 1200, 1901, 2809], LevelCheck.NewWordOrder(words, Level.Medium).Select(w => w.Rank));
+        Assert.Equal([1, 1200, 1201, 1900, 1901, 2809], LevelCheck.NewWordOrder(words, Level.Easy).Select(w => w.Rank));
     }
 
     [Theory]
@@ -642,6 +730,31 @@ public sealed class SessionTests : IDisposable
         AnswerRight();
         _session.MoveOn();
         Assert.Equal(1, Current.Step);
+    }
+
+    [Fact]
+    public void Olcumde_bilinenlerin_yoklamasi_gunde_en_cok_3_kelimeyle_yayilir()
+    {
+        var questions = LevelCheck.Questions(_book.Words);
+        foreach (var word in questions)
+            _session.SkipAhead(word);
+        var days = questions.Select(w => Scheduler.LocalDay(_progress.Words[w.Text].Due, _clock.LocalTimeZone))
+            .GroupBy(d => d).OrderBy(g => g.Key).ToList();
+        Assert.Equal([3, 3, 3, 3, 3, 3, 2], days.Select(g => g.Count()));
+        Assert.Equal(new DateOnly(2027, 1, 18), days[0].Key);
+        Assert.Equal(new DateOnly(2027, 1, 24), days[^1].Key);
+        Assert.Empty(_session.WordsByLearned()[false]);
+
+        // 15. günde yoklamalar yeni kelimeyi engellemez.
+        _clock.Advance(TimeSpan.FromDays(14));
+        var steps = new List<int>();
+        for (_session.MoveOn(); _session.Current is not null; _session.MoveOn())
+        {
+            steps.Add(Current.Step);
+            AnswerRight();
+        }
+        Assert.Equal([6, 6, 6, 1, 1, 1], steps);
+        Assert.Equal(6, _session.WordsByLearned().Sum(g => g.Count()));
     }
 
     // --- Saat değişimi ---
@@ -709,6 +822,79 @@ public sealed class SessionTests : IDisposable
 
         _session.RetrySave();
         Assert.Equal(4, _store.Load().Words["discuss"].Step);
+    }
+
+    [Fact]
+    public void Seviye_bitince_gecis_bir_kez_soylenir_ve_liste_bitince_yazar()
+    {
+        _session.Settings = _session.Settings with { Level = Level.Hard, NewWordsPerDay = 1 };
+        foreach (var word in LevelCheck.WordsOf(_book.Words, Level.Hard).Skip(1))
+            _progress.Words[word.Text] = new WordProgress { Step = 7, Finished = true };
+
+        _progress.PracticedOn = new DateOnly(2026, 1, 1); // yöntemi anlatan ilk kart geride kaldı
+
+        string NextDay()
+        {
+            AnswerRight();
+            _clock.Advance(TimeSpan.FromDays(1));
+            for (_session.MoveOn(); Current.Step != 1; _session.MoveOn())
+                AnswerRight();
+            return _session.Notice;
+        }
+
+        _session.MoveOn();
+        Assert.Equal(Level.Hard, LevelCheck.LevelOf(Current.Word));
+        Assert.Equal("", _session.Notice);
+
+        Assert.Equal("İleri bitti, Orta kelimelerle sürüyoruz.", NextDay());
+        // Yanıtlanana kadar durur; program kapanıp açılsa da.
+        _session = new Session(_book, _store.Load(), _store.Save, _clock);
+        Assert.NotEqual("", _session.Notice);
+        _session = new Session(_book, _progress, _store.Save, _clock);
+        Assert.Equal("", NextDay());
+
+        foreach (var word in _book.Words)
+            _progress.Words.TryAdd(word.Text, new WordProgress { Step = 7, Finished = true });
+        for (; _session.Current is not null; _session.MoveOn(touring: true))
+            AnswerRight();
+        Assert.StartsWith("Listede yeni kelime kalmadı.", _session.Rest.Tomorrow);
+    }
+
+    [Fact]
+    public void Kelime_satirinda_yazan_gun_kelimenin_gercekten_geldigi_gundur()
+    {
+        var ability = new Dictionary<int, string>
+        {
+            [1] = "Tanıştın. Bugün harflerinden kurduracağım.",
+            [2] = "Harflerinden kurabiliyorsun. Yarın yazmanı isteyeceğim.",
+            [3] = "Yazabiliyorsun. 3 gün sonra cümlede soracağım.",
+            [4] = "Cümlede doğru yazabiliyorsun. 7 gün sonra cümlede soracağım.",
+            [5] = "Cümlede kullanabiliyorsun. 14 gün sonra yazmanı isteyeceğim.",
+            [6] = "Öğrendin. 30 gün sonra son kez soracağım.",
+            [7] = "Öğrendin. Artık sormayacağım.",
+        };
+        foreach (var word in _book.Words.Where(w => w.Text != "discuss"))
+            _progress.Words[word.Text] = new WordProgress { Step = 7, Finished = true };
+        var discuss = _book.Find("discuss")!;
+        for (var step = 1; step <= 7; step++)
+        {
+            Put("discuss", step);
+            AnswerRight();
+            _session.MoveOn();
+            var status = _session.StatusOf(discuss);
+            Assert.Equal(ability[step], status);
+            if (step is 1 or 7)
+                continue;
+
+            var promised = status.Contains("Yarın") ? 1 : int.Parse(System.Text.RegularExpressions.Regex.Match(status, @"\d+").Value);
+            var start = Scheduler.LocalDay(_clock.Now, _clock.LocalTimeZone);
+            while (_session.Current is null)
+            {
+                _clock.Advance(TimeSpan.FromMinutes(30));
+                _session.MoveOn();
+            }
+            Assert.Equal(promised, Scheduler.LocalDay(_clock.Now, _clock.LocalTimeZone).DayNumber - start.DayNumber);
+        }
     }
 
     [Fact]
