@@ -185,6 +185,23 @@ public sealed class ViewTests : IDisposable
     });
 
     [Fact]
+    public void Klavye_odagi_her_soruda_gorunen_bir_yerdedir() => OnUiThread(() =>
+    {
+        // Görünmeyen ögeye odak verilemez; o zaman Esc karta değil hiçbir yere gitmez.
+        for (var step = 1; step <= 7; step++)
+        {
+            var card = Card("discuss", step);
+            Assert.Equal(step > 2 ? card.AnswerBox : card, card.FocusTarget);
+            Assert.False(card.Focusable);
+            card.ShowOutcome(step == 1 ? _session.Guess(null) : _session.GiveUp());
+            Assert.Equal(card.ContinueButton, card.FocusTarget);
+        }
+        var rest = new CardView(true);
+        rest.ShowRest(new Rest("Bugünlük bitti.", "", CanContinue: false, CanExtend: true));
+        Assert.Equal(rest, rest.FocusTarget);
+    });
+
+    [Fact]
     public void Kart_soru_ile_sonuc_arasinda_kisalmaz() => OnUiThread(() =>
     {
         for (var step = 1; step <= 7; step++)

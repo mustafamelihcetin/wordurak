@@ -41,14 +41,14 @@ public static class Scheduler
             return null;
 
         var waiting = book.Words
-            .Where(w => progress.Words.TryGetValue(w.Text, out var entry) && !entry.Finished && entry.Due <= now)
+            .Where(w => progress.Words.TryGetValue(w.Text, out var entry) && !entry.Finished && IsDue(entry, now, zone))
             .ToList();
         var others = waiting
             .Where(w => w.Text != progress.CurrentWord)
             .OrderBy(w => progress.Words[w.Text].LastShown)
             .ToList();
 
-        var unseen = others.Find(w => progress.Words[w.Text].LastShown < progress.Words[w.Text].Due);
+        var unseen = others.Find(w => IsUnseen(progress.Words[w.Text], now));
         if (unseen is not null)
             return unseen;
 
@@ -75,10 +75,9 @@ public static class Scheduler
             return next;
         if (!HasRoomToday(progress, LocalDay(now, zone), extensions))
             return null;
-        // Harfleri bugün yanlış dizilen kelimenin vakti yarının başıdır; o bekleme kısaltılmaz.
-        var tomorrow = StartOfDay(now, 1, zone);
+        // DueOn: harfleri bugün yanlış dizilen kelime yarını bekler; o bekleme kısaltılmaz.
         return book.Words
-            .Where(w => progress.Words.TryGetValue(w.Text, out var entry) && entry.Step == 2 && entry.Due > now && entry.Due != tomorrow)
+            .Where(w => progress.Words.TryGetValue(w.Text, out var entry) && entry.Step == 2 && entry.DueOn is null && !entry.Finished)
             .OrderBy(w => w == justDone)
             .ThenBy(w => progress.Words[w.Text].LastShown)
             .FirstOrDefault();
@@ -88,20 +87,21 @@ public static class Scheduler
     public static IEnumerable<Word> DueTomorrow(WordBook book, Progress progress, DateTimeOffset now, TimeZoneInfo zone)
     {
         var dayAfter = StartOfDay(now, 2, zone);
-        return book.Words.Where(w => progress.Words.TryGetValue(w.Text, out var entry) && !entry.Finished && entry.Due < dayAfter);
+        return book.Words.Where(w => progress.Words.TryGetValue(w.Text, out var entry) && !entry.Finished && DueTime(entry, now) < dayAfter);
     }
 
     public static WordProgress MarkShown(Progress progress, Word word, DateTimeOffset now)
     {
         if (!progress.Words.TryGetValue(word.Text, out var entry))
-            progress.Words[word.Text] = entry = new WordProgress { Introduced = now, Due = now };
+            progress.Words[word.Text] = entry = new WordProgress { Introduced = now, WaitFrom = now, Due = now };
         entry.LastShown = now;
         return entry;
     }
 
     /// <summary>Biten alıştırmanın sonucunu işler.</summary>
     /// <param name="passed">İlk denemede doğru yanıt; tanıtım olan 1. adımda her zaman true.</param>
-    public static void Apply(WordProgress entry, bool passed, DateTimeOffset now, TimeZoneInfo zone)
+    /// <param name="steadyNow"><see cref="Progress.SteadyTime"/>; saat gerideyken verilen yanıt, saat düzelince öne çekilmesin.</param>
+    public static void Apply(WordProgress entry, bool passed, DateTimeOffset steadyNow, TimeZoneInfo zone)
     {
         if (passed)
         {
@@ -109,7 +109,7 @@ public static class Scheduler
             entry.Learned |= entry.Step == 6;
             entry.Step = entry.Exam ? 6 : Math.Min(entry.Step + 1, LastStep);
             // Kelime ilk gün iki kez görülür; sonrasında beklemeler yerel takvim günüyle sayılır.
-            entry.Due = entry.Step == 2 ? now.AddHours(1) : StartOfDay(now, DaysBefore(entry.Step), zone);
+            Wait(entry, entry.Step == 2 ? null : DaysBefore(entry.Step), steadyNow, zone);
         }
         else
         {
@@ -118,7 +118,7 @@ public static class Scheduler
                 entry.Step = 5;
                 entry.Learned = false;
             }
-            entry.Due = StartOfDay(now, 1, zone);
+            Wait(entry, 1, steadyNow, zone);
         }
 
         entry.Exam = false;
@@ -128,30 +128,51 @@ public static class Scheduler
     }
 
     /// <summary>Seviye ölçümünde bilinen kelime: 14 gün sonra yazarak sınanır, o zamana dek öğrenilmiş sayılmaz.</summary>
-    public static WordProgress KnownBefore(DateTimeOffset now, TimeZoneInfo zone) =>
-        new() { Step = 6, LastShown = now, Due = StartOfDay(now, DaysBefore(6), zone) };
+    public static WordProgress KnownBefore(DateTimeOffset steadyNow, TimeZoneInfo zone)
+    {
+        var entry = new WordProgress { Step = 6, LastShown = steadyNow };
+        Wait(entry, DaysBefore(6), steadyNow, zone);
+        return entry;
+    }
 
     /// <summary>
-    /// Bilgisayarın saati ileri gitmiş ve sonradan düzeltilmişse kayıtlar gelecekte kalır; düzeltilmezse
-    /// kelimeler o tarihe kadar gelmez. Aralıkları koruyarak bugüne çeker.
+    /// Saat geri alınmışsa kayıtları ona göre hazırlar. Saatin geçici mi kaldığı yoksa eskiden mi yanlış
+    /// olduğu bilinemez; bu yüzden <see cref="WordProgress.Due"/> hiç değiştirilmez, yanına saatin böyle
+    /// kalması için ikinci bir vakit yazılır. O vakit beklemenin tamamını şimdiden sayar: geç getirebilir,
+    /// erken getirmez.
     /// </summary>
-    public static void PullBackFromFuture(Progress progress, DateTimeOffset now)
+    /// <param name="jumped">Saat, program açıkken geçen süreye uymayacak kadar oynadı.</param>
+    /// <returns>Kaydedilmesi gereken bir şey değiştiyse true.</returns>
+    public static bool FollowClock(Progress progress, DateTimeOffset now, TimeZoneInfo zone, bool jumped)
     {
+        var before = progress.SteadyTime;
+        if (now >= progress.SteadyTime)
+            progress.SteadyTime = now;
+        else if (now > progress.LastClock)
+            progress.SteadyTime += now - progress.LastClock;
+        progress.LastClock = now;
+
         if (progress.CurrentSince > now)
             progress.CurrentSince = now;
 
+        // Gün değişince yazılır; yoksa kapanıp saati bozulan bilgisayar kaldığı günü bilmezdi.
+        var changed = LocalDay(before, TimeZoneInfo.Utc) != LocalDay(progress.SteadyTime, TimeZoneInfo.Utc);
         foreach (var entry in progress.Words.Values)
         {
-            if (entry.LastShown > now)
-            {
-                var ahead = entry.LastShown - now;
-                entry.Introduced -= ahead;
-                entry.LastShown = now;
-                entry.Due -= ahead;
-            }
-            if (entry.Due > now.AddDays(LongestWaitDays))
-                entry.Due = now.AddDays(LongestWaitDays);
+            // Bu alan eklenmeden önce yazılmış kayıt.
+            if (entry.WaitFrom == default)
+                entry.WaitFrom = entry.LastShown;
+
+            var due = entry.DueIfClockStaysBehind;
+            if (entry.WaitFrom <= now)
+                due = null;
+            else if (WholeWaitFrom(now, entry, zone) is var whole && (due is null || jumped || due > whole))
+                due = whole;
+
+            changed |= due != entry.DueIfClockStaysBehind;
+            entry.DueIfClockStaysBehind = due;
         }
+        return changed;
     }
 
     public static DateOnly LocalDay(DateTimeOffset time, TimeZoneInfo zone) =>
@@ -166,6 +187,36 @@ public static class Scheduler
         6 => 14,
         _ => LongestWaitDays,
     };
+
+    /// <param name="days">null ise 1 saat.</param>
+    private static void Wait(WordProgress entry, int? days, DateTimeOffset from, TimeZoneInfo zone)
+    {
+        entry.WaitFrom = from;
+        entry.DueIfClockStaysBehind = null;
+        entry.DueOn = days is { } count ? LocalDay(from, zone).AddDays(count) : null;
+        entry.Due = days is null ? from.AddHours(1) : StartOfDay(from, days.Value, zone);
+    }
+
+    private static DateTimeOffset WholeWaitFrom(DateTimeOffset now, WordProgress entry, TimeZoneInfo zone)
+    {
+        var wait = entry.Due - entry.WaitFrom;
+        var due = now + wait;
+        if (entry.DueOn is null)
+            return due;
+        // Gece yarısına az kala başlamış "1 gün", bir saatten kısa olabilir; aynı gün iki kez sorulmasın.
+        var startOfDay = StartOfDay(now, (int)Math.Ceiling(wait.TotalDays), zone);
+        return due > startOfDay ? due : startOfDay;
+    }
+
+    private static DateTimeOffset DueTime(WordProgress entry, DateTimeOffset now) =>
+        entry.WaitFrom > now ? entry.DueIfClockStaysBehind ?? DateTimeOffset.MaxValue : entry.Due;
+
+    /// <summary>Vakti geldiğinden beri gösterilmedi; son gösterildiği an gelecekteyse saat o zamandan sonra geri alınmıştır.</summary>
+    private static bool IsUnseen(WordProgress entry, DateTimeOffset now) =>
+        entry.LastShown < DueTime(entry, now) || entry.LastShown > now;
+
+    private static bool IsDue(WordProgress entry, DateTimeOffset now, TimeZoneInfo zone) =>
+        DueTime(entry, now) <= now && (entry.WaitFrom > now || entry.DueOn is null || entry.DueOn <= LocalDay(now, zone));
 
     private static DateTimeOffset StartOfDay(DateTimeOffset now, int daysLater, TimeZoneInfo zone)
     {

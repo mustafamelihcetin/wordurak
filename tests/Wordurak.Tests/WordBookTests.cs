@@ -57,6 +57,8 @@ public sealed class WordBookTests(ITestOutputHelper output)
             Assert.Empty((word.Also ?? []).Intersect(word.Forms, StringComparer.OrdinalIgnoreCase));
             Assert.DoesNotContain(word.Pair?.Answer, word.Pair?.Accept ?? []);
             Assert.All(word.Examples, e => Assert.Null(e.Accept));
+            Assert.All(word.Examples, e => Assert.Empty((e.Also ?? []).Intersect(word.Forms, StringComparer.OrdinalIgnoreCase)));
+            Assert.Null(word.Pair?.Also);
         }
     }
 

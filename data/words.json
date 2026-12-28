@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "variants": {
   "behavior": [
    "behaviour"
@@ -61,16 +61,25 @@
    "examples": [
     {
      "en": "I [suppose] you're right.",
-     "tr": "Sanırım haklısın."
+     "tr": "Sanırım haklısın.",
+     "also": [
+      "guess",
+      "assume",
+      "think"
+     ]
     },
     {
      "en": "I [suppose] we can wait a bit.",
-     "tr": "Sanırım biraz bekleyebiliriz."
+     "tr": "Sanırım biraz bekleyebiliriz.",
+     "also": [
+      "guess",
+      "think"
+     ]
     }
    ],
    "also": [
-    "guess",
-    "think"
+    "assume",
+    "guess"
    ],
    "confusable": [
     "assume",
@@ -326,11 +335,19 @@
    "examples": [
     {
      "en": "Is it really [necessary]?",
-     "tr": "Bu gerçekten gerekli mi?"
+     "tr": "Bu gerçekten gerekli mi?",
+     "also": [
+      "needed",
+      "required"
+     ]
     },
     {
      "en": "Bring only the [necessary] documents.",
-     "tr": "Yalnız gerekli belgeleri getir."
+     "tr": "Yalnız gerekli belgeleri getir.",
+     "also": [
+      "needed",
+      "required"
+     ]
     }
    ],
    "also": [
@@ -559,10 +576,6 @@
      "tr": "Ehliyet sınavında başarısız oldu."
     }
    ],
-   "also": [
-    "flunked",
-    "flunk"
-   ],
    "confusable": [],
    "wrong": [
     "kurmak",
@@ -622,19 +635,27 @@
    "examples": [
     {
      "en": "There was a [significant] change.",
-     "tr": "Önemli bir değişiklik oldu."
+     "tr": "Önemli bir değişiklik oldu.",
+     "also": [
+      "considerable",
+      "substantial",
+      "big"
+     ]
     },
     {
      "en": "We saved a [significant] amount of money.",
-     "tr": "Kayda değer miktarda para biriktirdik."
+     "tr": "Kayda değer miktarda para biriktirdik.",
+     "also": [
+      "considerable",
+      "substantial",
+      "sizable",
+      "large"
+     ]
     }
    ],
    "also": [
-    "substantial",
-    "sizable",
     "considerable",
-    "important",
-    "big"
+    "substantial"
    ],
    "confusable": [],
    "wrong": [
@@ -677,19 +698,20 @@
    "examples": [
     {
      "en": "Please [review] the report.",
-     "tr": "Lütfen raporu gözden geçir."
+     "tr": "Lütfen raporu gözden geçir.",
+     "also": [
+      "check",
+      "reread"
+     ]
     },
     {
      "en": "I [reviewed] my notes before the exam.",
-     "tr": "Sınavdan önce notlarımı gözden geçirdim."
+     "tr": "Sınavdan önce notlarımı gözden geçirdim.",
+     "also": [
+      "reread",
+      "checked"
+     ]
     }
-   ],
-   "also": [
-    "reread",
-    "revise",
-    "revised",
-    "check",
-    "checked"
    ],
    "confusable": [
     "observe"
@@ -768,11 +790,19 @@
    "examples": [
     {
      "en": "What is the [purpose] of this meeting?",
-     "tr": "Bu toplantının amacı ne?"
+     "tr": "Bu toplantının amacı ne?",
+     "also": [
+      "aim",
+      "goal"
+     ]
     },
     {
      "en": "This tool has only one [purpose].",
-     "tr": "Bu aletin tek bir amacı var."
+     "tr": "Bu aletin tek bir amacı var.",
+     "also": [
+      "aim",
+      "goal"
+     ]
     }
    ],
    "pair": {
@@ -801,7 +831,10 @@
    "examples": [
     {
      "en": "You will [gain] experience here.",
-     "tr": "Burada deneyim kazanacaksın."
+     "tr": "Burada deneyim kazanacaksın.",
+     "also": [
+      "get"
+     ]
     },
     {
      "en": "He [gained] five kilos last winter.",
@@ -809,9 +842,7 @@
     }
    ],
    "also": [
-    "get",
-    "obtain",
-    "acquire"
+    "get"
    ],
    "confusable": [
     "achieve",
@@ -859,20 +890,24 @@
    "examples": [
     {
      "en": "She [achieved] her goal.",
-     "tr": "Hedefine ulaştı."
+     "tr": "Hedefine ulaştı.",
+     "also": [
+      "accomplished",
+      "reached",
+      "attained"
+     ]
     },
     {
      "en": "You can [achieve] a lot in a year.",
-     "tr": "Bir yılda çok şey başarabilirsin."
+     "tr": "Bir yılda çok şey başarabilirsin.",
+     "also": [
+      "accomplish"
+     ]
     }
    ],
    "also": [
     "accomplish",
-    "accomplished",
-    "attain",
-    "attained",
-    "reach",
-    "reached"
+    "attain"
    ],
    "confusable": [
     "acquire",
@@ -899,8 +934,15 @@
     },
     {
      "en": "He [proved] that he was right.",
-     "tr": "Haklı olduğunu kanıtladı."
+     "tr": "Haklı olduğunu kanıtladı.",
+     "also": [
+      "showed",
+      "demonstrated"
+     ]
     }
+   ],
+   "also": [
+    "demonstrate"
    ],
    "confusable": [
     "demonstrate"
@@ -919,11 +961,17 @@
    "examples": [
     {
      "en": "I [nearly] forgot your birthday.",
-     "tr": "Neredeyse doğum gününü unutuyordum."
+     "tr": "Neredeyse doğum gününü unutuyordum.",
+     "also": [
+      "almost"
+     ]
     },
     {
      "en": "It's [nearly] midnight.",
-     "tr": "Neredeyse gece yarısı."
+     "tr": "Neredeyse gece yarısı.",
+     "also": [
+      "almost"
+     ]
     }
    ],
    "also": [
@@ -1050,17 +1098,18 @@
    "examples": [
     {
      "en": "They are [seeking] a new manager.",
-     "tr": "Yeni bir müdür arıyorlar."
+     "tr": "Yeni bir müdür arıyorlar.",
+     "also": [
+      "hiring"
+     ]
     },
     {
      "en": "You should [seek] professional help.",
-     "tr": "Bir uzmandan yardım almalısın."
+     "tr": "Bir uzmandan yardım almalısın.",
+     "also": [
+      "get"
+     ]
     }
-   ],
-   "also": [
-    "look",
-    "search",
-    "looking"
    ],
    "confusable": [],
    "wrong": [
@@ -1276,6 +1325,9 @@
     "en": "They supplied us [with] water.",
     "tr": "Bize su sağladılar."
    },
+   "also": [
+    "provide"
+   ],
    "confusable": [
     "ensure",
     "import",
@@ -1323,16 +1375,22 @@
    "examples": [
     {
      "en": "The light [indicates] that it's on.",
-     "tr": "Bu ışık, aygıtın açık olduğunu gösterir."
+     "tr": "Bu ışık, aygıtın açık olduğunu gösterir.",
+     "also": [
+      "shows"
+     ]
     },
     {
      "en": "Studies [indicate] a clear link.",
-     "tr": "Araştırmalar açık bir bağ gösteriyor."
+     "tr": "Araştırmalar açık bir bağ gösteriyor.",
+     "also": [
+      "show",
+      "suggest"
+     ]
     }
    ],
    "also": [
-    "show",
-    "shows"
+    "show"
    ],
    "confusable": [
     "demonstrate",
@@ -1507,16 +1565,21 @@
    "examples": [
     {
      "en": "[Throw] the ball to me.",
-     "tr": "Topu bana at."
+     "tr": "Topu bana at.",
+     "also": [
+      "toss"
+     ]
     },
     {
      "en": "She [threw] away the old shoes.",
-     "tr": "Eski ayakkabıları attı."
+     "tr": "Eski ayakkabıları attı.",
+     "also": [
+      "tossed"
+     ]
     }
    ],
    "also": [
-    "toss",
-    "tossed"
+    "toss"
    ],
    "confusable": [],
    "wrong": [
@@ -1559,7 +1622,11 @@
    "examples": [
     {
      "en": "I [assumed] you knew.",
-     "tr": "Bildiğini varsaydım."
+     "tr": "Bildiğini varsaydım.",
+     "also": [
+      "supposed",
+      "thought"
+     ]
     },
     {
      "en": "Don't [assume] anything.",
@@ -1567,8 +1634,7 @@
     }
    ],
    "also": [
-    "suppose",
-    "supposed"
+    "suppose"
    ],
    "confusable": [
     "estimate",
@@ -1611,16 +1677,21 @@
    "examples": [
     {
      "en": "He [proposed] a new idea.",
-     "tr": "Yeni bir fikir önerdi."
+     "tr": "Yeni bir fikir önerdi.",
+     "also": [
+      "suggested"
+     ]
     },
     {
      "en": "I [propose] that we start early.",
-     "tr": "Erken başlamamızı öneriyorum."
+     "tr": "Erken başlamamızı öneriyorum.",
+     "also": [
+      "suggest"
+     ]
     }
    ],
    "also": [
-    "suggest",
-    "suggested"
+    "suggest"
    ],
    "confusable": [
     "insist",
@@ -1641,11 +1712,17 @@
    "examples": [
     {
      "en": "He was [obviously] tired.",
-     "tr": "Yorgun olduğu belliydi."
+     "tr": "Yorgun olduğu belliydi.",
+     "also": [
+      "clearly"
+     ]
     },
     {
      "en": "[Obviously], we need more time.",
-     "tr": "Belli ki daha fazla zamana ihtiyacımız var."
+     "tr": "Belli ki daha fazla zamana ihtiyacımız var.",
+     "also": [
+      "clearly"
+     ]
     }
    ],
    "also": [
@@ -1672,15 +1749,20 @@
    "examples": [
     {
      "en": "It rained [throughout] the day.",
-     "tr": "Gün boyunca yağmur yağdı."
+     "tr": "Gün boyunca yağmur yağdı.",
+     "also": [
+      "during"
+     ]
     },
     {
      "en": "She smiled [throughout] the interview.",
-     "tr": "Görüşme boyunca gülümsedi."
+     "tr": "Görüşme boyunca gülümsedi.",
+     "also": [
+      "during"
+     ]
     }
    ],
    "also": [
-    "through",
     "during"
    ],
    "confusable": [],
@@ -1706,7 +1788,7 @@
     }
    ],
    "also": [
-    "suppose"
+    "estimate"
    ],
    "confusable": [
     "assume",
@@ -1840,12 +1922,14 @@
     },
     {
      "en": "They live on a small [income].",
-     "tr": "Küçük bir gelirle yaşıyorlar."
+     "tr": "Küçük bir gelirle yaşıyorlar.",
+     "also": [
+      "salary"
+     ]
     }
    ],
    "also": [
-    "earnings",
-    "salary"
+    "earnings"
    ],
    "confusable": [
     "debt",
@@ -1867,17 +1951,25 @@
    "examples": [
     {
      "en": "I liked the [previous] version.",
-     "tr": "Önceki sürümü beğenmiştim."
+     "tr": "Önceki sürümü beğenmiştim.",
+     "also": [
+      "prior",
+      "last",
+      "old"
+     ]
     },
     {
      "en": "She left her [previous] job in May.",
-     "tr": "Önceki işinden mayısta ayrıldı."
+     "tr": "Önceki işinden mayısta ayrıldı.",
+     "also": [
+      "last",
+      "old",
+      "prior"
+     ]
     }
    ],
    "also": [
-    "prior",
-    "former",
-    "last"
+    "prior"
    ],
    "confusable": [
     "currently",
@@ -1926,16 +2018,21 @@
    "examples": [
     {
      "en": "How do you [define] success?",
-     "tr": "Başarıyı nasıl tanımlarsın?"
+     "tr": "Başarıyı nasıl tanımlarsın?",
+     "also": [
+      "describe"
+     ]
     },
     {
      "en": "The contract [defines] our duties.",
-     "tr": "Sözleşme görevlerimizi tanımlıyor."
+     "tr": "Sözleşme görevlerimizi tanımlıyor.",
+     "also": [
+      "describes"
+     ]
     }
    ],
    "also": [
-    "describe",
-    "describes"
+    "describe"
    ],
    "confusable": [
     "determine",
@@ -2090,11 +2187,18 @@
    "examples": [
     {
      "en": "I [completely] forgot.",
-     "tr": "Tamamen unuttum."
+     "tr": "Tamamen unuttum.",
+     "also": [
+      "totally"
+     ]
     },
     {
      "en": "The room was [completely] dark.",
-     "tr": "Oda tamamen karanlıktı."
+     "tr": "Oda tamamen karanlıktı.",
+     "also": [
+      "totally",
+      "entirely"
+     ]
     }
    ],
    "also": [
@@ -2199,11 +2303,17 @@
    "examples": [
     {
      "en": "Call me [immediately].",
-     "tr": "Beni hemen ara."
+     "tr": "Beni hemen ara.",
+     "also": [
+      "now"
+     ]
     },
     {
      "en": "She answered [immediately].",
-     "tr": "Hemen yanıtladı."
+     "tr": "Hemen yanıtladı.",
+     "also": [
+      "instantly"
+     ]
     }
    ],
    "also": [
@@ -2306,16 +2416,21 @@
    "examples": [
     {
      "en": "You can [purchase] tickets here.",
-     "tr": "Biletleri buradan satın alabilirsiniz."
+     "tr": "Biletleri buradan satın alabilirsiniz.",
+     "also": [
+      "buy"
+     ]
     },
     {
      "en": "He [purchased] a second-hand car.",
-     "tr": "İkinci el bir araba satın aldı."
+     "tr": "İkinci el bir araba satın aldı.",
+     "also": [
+      "bought"
+     ]
     }
    ],
    "also": [
-    "buy",
-    "bought"
+    "buy"
    ],
    "confusable": [
     "borrow",
@@ -2384,11 +2499,17 @@
    "examples": [
     {
      "en": "Can you [recommend] a good book?",
-     "tr": "İyi bir kitap tavsiye edebilir misin?"
+     "tr": "İyi bir kitap tavsiye edebilir misin?",
+     "also": [
+      "suggest"
+     ]
     },
     {
      "en": "The doctor [recommended] rest.",
-     "tr": "Doktor dinlenmeyi tavsiye etti."
+     "tr": "Doktor dinlenmeyi tavsiye etti.",
+     "also": [
+      "suggested"
+     ]
     }
    ],
    "pair": {
@@ -2399,8 +2520,7 @@
     ]
    },
    "also": [
-    "suggest",
-    "suggested"
+    "suggest"
    ],
    "confusable": [
     "insist",
@@ -2425,11 +2545,11 @@
     },
     {
      "en": "They refused our [request].",
-     "tr": "Talebimizi reddettiler."
+     "tr": "Talebimizi reddettiler.",
+     "also": [
+      "demand"
+     ]
     }
-   ],
-   "also": [
-    "demand"
    ],
    "confusable": [],
    "wrong": [
@@ -2446,11 +2566,17 @@
    "examples": [
     {
      "en": "Wear [appropriate] clothes.",
-     "tr": "Uygun giysiler giy."
+     "tr": "Uygun giysiler giy.",
+     "also": [
+      "suitable"
+     ]
     },
     {
      "en": "This film isn't [appropriate] for kids.",
-     "tr": "Bu film çocuklar için uygun değil."
+     "tr": "Bu film çocuklar için uygun değil.",
+     "also": [
+      "suitable"
+     ]
     }
    ],
    "pair": {
@@ -2510,11 +2636,19 @@
    "examples": [
     {
      "en": "He [admitted] his mistake.",
-     "tr": "Hatasını kabul etti."
+     "tr": "Hatasını kabul etti.",
+     "also": [
+      "acknowledged",
+      "accepted"
+     ]
     },
     {
      "en": "I [admit] that I was wrong.",
-     "tr": "Yanıldığımı kabul ediyorum."
+     "tr": "Yanıldığımı kabul ediyorum.",
+     "also": [
+      "acknowledge",
+      "accept"
+     ]
     }
    ],
    "pair": {
@@ -2523,12 +2657,7 @@
     "hint": "lie"
    },
    "also": [
-    "accept",
-    "accepted",
-    "acknowledge",
-    "acknowledged",
-    "confess",
-    "confessed"
+    "confess"
    ],
    "confusable": [
     "acknowledge",
@@ -2745,11 +2874,18 @@
    "examples": [
     {
      "en": "The shop [displays] new toys.",
-     "tr": "Dükkân yeni oyuncakları sergiliyor."
+     "tr": "Dükkân yeni oyuncakları sergiliyor.",
+     "also": [
+      "exhibits",
+      "shows"
+     ]
     },
     {
      "en": "The screen [displays] the time.",
-     "tr": "Ekran saati gösteriyor."
+     "tr": "Ekran saati gösteriyor.",
+     "also": [
+      "shows"
+     ]
     }
    ],
    "pair": {
@@ -2757,10 +2893,8 @@
     "tr": "Tablolar sergide."
    },
    "also": [
-    "show",
-    "shows",
     "exhibit",
-    "exhibits"
+    "show"
    ],
    "confusable": [
     "demonstrate",
@@ -2782,11 +2916,17 @@
    "examples": [
     {
      "en": "I feel [slightly] better.",
-     "tr": "Biraz daha iyi hissediyorum."
+     "tr": "Biraz daha iyi hissediyorum.",
+     "also": [
+      "somewhat"
+     ]
     },
     {
      "en": "The door was [slightly] open.",
-     "tr": "Kapı hafifçe açıktı."
+     "tr": "Kapı hafifçe açıktı.",
+     "also": [
+      "partly"
+     ]
     }
    ],
    "also": [
@@ -2834,15 +2974,22 @@
    "examples": [
     {
      "en": "He [revealed] the secret.",
-     "tr": "Sırrı açıkladı."
+     "tr": "Sırrı açıkladı.",
+     "also": [
+      "disclosed"
+     ]
     },
     {
      "en": "The report [revealed] many mistakes.",
-     "tr": "Rapor birçok hatayı ortaya çıkardı."
+     "tr": "Rapor birçok hatayı ortaya çıkardı.",
+     "also": [
+      "exposed",
+      "showed"
+     ]
     }
    ],
    "also": [
-    "disclosed"
+    "disclose"
    ],
    "confusable": [
     "demonstrate",
@@ -2864,20 +3011,21 @@
    "examples": [
     {
      "en": "Sales [declined] last year.",
-     "tr": "Satışlar geçen yıl geriledi."
+     "tr": "Satışlar geçen yıl geriledi.",
+     "also": [
+      "dropped",
+      "fell",
+      "decreased"
+     ]
     },
     {
      "en": "She politely [declined] the offer.",
-     "tr": "Teklifi kibarca geri çevirdi."
+     "tr": "Teklifi kibarca geri çevirdi.",
+     "also": [
+      "refused",
+      "rejected"
+     ]
     }
-   ],
-   "also": [
-    "decrease",
-    "decreased",
-    "drop",
-    "dropped",
-    "fall",
-    "fell"
    ],
    "confusable": [
     "deny",
@@ -2982,7 +3130,10 @@
    "examples": [
     {
      "en": "[Eventually], he agreed.",
-     "tr": "Sonunda kabul etti."
+     "tr": "Sonunda kabul etti.",
+     "also": [
+      "finally"
+     ]
     },
     {
      "en": "You will [eventually] get used to it.",
@@ -3042,7 +3193,10 @@
     },
     {
      "en": "The [pain] went away slowly.",
-     "tr": "Ağrı yavaşça geçti."
+     "tr": "Ağrı yavaşça geçti.",
+     "also": [
+      "ache"
+     ]
     }
    ],
    "also": [
@@ -3063,7 +3217,10 @@
    "examples": [
     {
      "en": "Everyone makes [mistakes].",
-     "tr": "Herkes hata yapar."
+     "tr": "Herkes hata yapar.",
+     "also": [
+      "errors"
+     ]
     },
     {
      "en": "I took your coat by [mistake].",
@@ -3075,8 +3232,7 @@
     "tr": "Bir hata yaptın."
    },
    "also": [
-    "error",
-    "errors"
+    "error"
    ],
    "confusable": [],
    "wrong": [
@@ -3093,16 +3249,21 @@
    "examples": [
     {
      "en": "Please [ensure] the door is locked.",
-     "tr": "Lütfen kapının kilitli olduğundan emin ol."
+     "tr": "Lütfen kapının kilitli olduğundan emin ol.",
+     "also": [
+      "check"
+     ]
     },
     {
      "en": "This rule [ensures] safety.",
-     "tr": "Bu kural güvenliği sağlar."
+     "tr": "Bu kural güvenliği sağlar.",
+     "also": [
+      "guarantees"
+     ]
     }
    ],
    "also": [
-    "guarantee",
-    "guarantees"
+    "guarantee"
    ],
    "confusable": [
     "enable",
@@ -3132,10 +3293,7 @@
    ],
    "pair": {
     "en": "I'm satisfied [with] the result.",
-    "tr": "Sonuçtan memnunum.",
-    "accept": [
-     "by"
-    ]
+    "tr": "Sonuçtan memnunum."
    },
    "confusable": [],
    "wrong": [
@@ -3218,12 +3376,21 @@
    "examples": [
     {
      "en": "Can you [lift] this box?",
-     "tr": "Bu kutuyu kaldırabilir misin?"
+     "tr": "Bu kutuyu kaldırabilir misin?",
+     "also": [
+      "raise"
+     ]
     },
     {
      "en": "He [lifted] the child onto his shoulders.",
-     "tr": "Çocuğu omuzlarına kaldırdı."
+     "tr": "Çocuğu omuzlarına kaldırdı.",
+     "also": [
+      "raised"
+     ]
     }
+   ],
+   "also": [
+    "raise"
    ],
    "confusable": [
     "remove"
@@ -3253,9 +3420,6 @@
     "en": "He struggles [with] spelling.",
     "tr": "Yazımda zorlanıyor."
    },
-   "also": [
-    "strive"
-   ],
    "confusable": [
     "complain",
     "suffer",
@@ -3304,11 +3468,17 @@
    "examples": [
     {
      "en": "This is our [annual] meeting.",
-     "tr": "Bu bizim yıllık toplantımız."
+     "tr": "Bu bizim yıllık toplantımız.",
+     "also": [
+      "yearly"
+     ]
     },
     {
      "en": "The [annual] fee is low.",
-     "tr": "Yıllık ücret düşük."
+     "tr": "Yıllık ücret düşük.",
+     "also": [
+      "yearly"
+     ]
     }
    ],
    "also": [
@@ -3329,11 +3499,17 @@
    "examples": [
     {
      "en": "I slept the [entire] day.",
-     "tr": "Bütün gün uyudum."
+     "tr": "Bütün gün uyudum.",
+     "also": [
+      "whole"
+     ]
     },
     {
      "en": "The [entire] team was sick.",
-     "tr": "Takımın tamamı hastaydı."
+     "tr": "Takımın tamamı hastaydı.",
+     "also": [
+      "whole"
+     ]
     }
    ],
    "also": [
@@ -3429,11 +3605,17 @@
    "examples": [
     {
      "en": "He [refused] to help.",
-     "tr": "Yardım etmeyi reddetti."
+     "tr": "Yardım etmeyi reddetti.",
+     "also": [
+      "declined"
+     ]
     },
     {
      "en": "The bank [refused] to lend us money.",
-     "tr": "Banka bize borç vermeyi reddetti."
+     "tr": "Banka bize borç vermeyi reddetti.",
+     "also": [
+      "declined"
+     ]
     }
    ],
    "pair": {
@@ -3441,8 +3623,7 @@
     "tr": "Yanıtlamayı reddetti."
    },
    "also": [
-    "decline",
-    "declined"
+    "decline"
    ],
    "confusable": [
     "decline",
@@ -3485,16 +3666,21 @@
    "examples": [
     {
      "en": "We [solved] the puzzle.",
-     "tr": "Bulmacayı çözdük."
+     "tr": "Bulmacayı çözdük.",
+     "also": [
+      "completed"
+     ]
     },
     {
      "en": "Money won't [solve] everything.",
-     "tr": "Para her şeyi çözmez."
+     "tr": "Para her şeyi çözmez.",
+     "also": [
+      "fix"
+     ]
     }
    ],
    "also": [
-    "resolve",
-    "resolved"
+    "resolve"
    ],
    "confusable": [],
    "wrong": [
@@ -3660,11 +3846,17 @@
    "examples": [
     {
      "en": "[Combine] the eggs and the sugar.",
-     "tr": "Yumurtayla şekeri karıştır."
+     "tr": "Yumurtayla şekeri karıştır.",
+     "also": [
+      "mix"
+     ]
     },
     {
      "en": "She [combines] work and travel.",
-     "tr": "İşle seyahati birleştiriyor."
+     "tr": "İşle seyahati birleştiriyor.",
+     "also": [
+      "mixes"
+     ]
     }
    ],
    "pair": {
@@ -3675,8 +3867,7 @@
     ]
    },
    "also": [
-    "mix",
-    "mixes"
+    "mix"
    ],
    "confusable": [
     "attach",
@@ -3744,18 +3935,24 @@
    "examples": [
     {
      "en": "She is a [colleague] of mine.",
-     "tr": "O benim iş arkadaşım."
+     "tr": "O benim iş arkadaşım.",
+     "also": [
+      "coworker",
+      "co-worker"
+     ]
     },
     {
      "en": "I had lunch with my [colleagues].",
-     "tr": "İş arkadaşlarımla öğle yemeği yedim."
+     "tr": "İş arkadaşlarımla öğle yemeği yedim.",
+     "also": [
+      "coworkers",
+      "co-workers"
+     ]
     }
    ],
    "also": [
     "coworker",
-    "coworkers",
-    "co-worker",
-    "co-workers"
+    "co-worker"
    ],
    "confusable": [],
    "wrong": [
@@ -3798,18 +3995,27 @@
    "examples": [
     {
      "en": "It was [extremely] cold.",
-     "tr": "Hava son derece soğuktu."
+     "tr": "Hava son derece soğuktu.",
+     "also": [
+      "very",
+      "really",
+      "exceptionally"
+     ]
     },
     {
      "en": "She is [extremely] careful.",
-     "tr": "Son derece dikkatlidir."
+     "tr": "Son derece dikkatlidir.",
+     "also": [
+      "very",
+      "really",
+      "exceptionally"
+     ]
     }
    ],
    "also": [
-    "exceptionally",
-    "exceedingly",
     "very",
-    "really"
+    "exceedingly",
+    "exceptionally"
    ],
    "confusable": [
     "completely",
@@ -3831,11 +4037,17 @@
    "examples": [
     {
      "en": "He doesn't know his own [strength].",
-     "tr": "Kendi gücünü bilmiyor."
+     "tr": "Kendi gücünü bilmiyor.",
+     "also": [
+      "power"
+     ]
     },
     {
      "en": "I have no [strength] left.",
-     "tr": "Hiç gücüm kalmadı."
+     "tr": "Hiç gücüm kalmadı.",
+     "also": [
+      "energy"
+     ]
     }
    ],
    "also": [
@@ -3904,7 +4116,10 @@
    "examples": [
     {
      "en": "He gave a [brief] speech.",
-     "tr": "Kısa bir konuşma yaptı."
+     "tr": "Kısa bir konuşma yaptı.",
+     "also": [
+      "short"
+     ]
     },
     {
      "en": "Please be [brief].",
@@ -3929,17 +4144,23 @@
    "examples": [
     {
      "en": "She [demonstrated] how it works.",
-     "tr": "Nasıl çalıştığını gösterdi."
+     "tr": "Nasıl çalıştığını gösterdi.",
+     "also": [
+      "showed"
+     ]
     },
     {
      "en": "The results [demonstrate] our success.",
-     "tr": "Sonuçlar başarımızı gösteriyor."
+     "tr": "Sonuçlar başarımızı gösteriyor.",
+     "also": [
+      "show",
+      "prove"
+     ]
     }
    ],
    "also": [
     "show",
-    "showed",
-    "shows"
+    "prove"
    ],
    "confusable": [
     "display",
@@ -4015,18 +4236,24 @@
    "examples": [
     {
      "en": "The family [gathered] around the table.",
-     "tr": "Aile masanın etrafında toplandı."
+     "tr": "Aile masanın etrafında toplandı.",
+     "also": [
+      "assembled",
+      "met"
+     ]
     },
     {
      "en": "We need to [gather] more information.",
-     "tr": "Daha çok bilgi derlemeliyiz."
+     "tr": "Daha çok bilgi derlemeliyiz.",
+     "also": [
+      "get",
+      "collect"
+     ]
     }
    ],
    "also": [
-    "get",
     "collect",
-    "assemble",
-    "assembled"
+    "assemble"
    ],
    "confusable": [
     "attach",
@@ -4046,11 +4273,19 @@
    "examples": [
     {
      "en": "Water is [essential] for life.",
-     "tr": "Su yaşam için gereklidir."
+     "tr": "Su yaşam için gereklidir.",
+     "also": [
+      "vital",
+      "necessary",
+      "crucial"
+     ]
     },
     {
      "en": "Pack only the [essential] items.",
-     "tr": "Yalnız çok gerekli şeyleri al."
+     "tr": "Yalnız çok gerekli şeyleri al.",
+     "also": [
+      "necessary"
+     ]
     }
    ],
    "also": [
@@ -4107,11 +4342,13 @@
     },
     {
      "en": "They [employed] a new driver.",
-     "tr": "Yeni bir şoför işe aldılar."
+     "tr": "Yeni bir şoför işe aldılar.",
+     "also": [
+      "hired"
+     ]
     }
    ],
    "also": [
-    "hired",
     "hire"
    ],
    "confusable": [
@@ -4201,7 +4438,10 @@
     },
     {
      "en": "Wear a helmet for your [safety].",
-     "tr": "Güvenliğin için kask tak."
+     "tr": "Güvenliğin için kask tak.",
+     "also": [
+      "protection"
+     ]
     }
    ],
    "also": [
@@ -4340,7 +4580,10 @@
     },
     {
      "en": "The [award] goes to our team.",
-     "tr": "Ödül takımımıza gidiyor."
+     "tr": "Ödül takımımıza gidiyor.",
+     "also": [
+      "prize"
+     ]
     }
    ],
    "also": [
@@ -4363,7 +4606,12 @@
    "examples": [
     {
      "en": "This is [possibly] the best answer.",
-     "tr": "Bu belki de en iyi yanıt."
+     "tr": "Bu belki de en iyi yanıt.",
+     "also": [
+      "perhaps",
+      "maybe",
+      "probably"
+     ]
     },
     {
      "en": "He could [possibly] be late.",
@@ -4406,9 +4654,6 @@
     "en": "Smoking is a threat [to] your health.",
     "tr": "Sigara sağlığın için tehdittir."
    },
-   "also": [
-    "danger"
-   ],
    "confusable": [
     "conclusion",
     "consequence"
@@ -4460,7 +4705,10 @@
     },
     {
      "en": "I [convinced] her to stay.",
-     "tr": "Onu kalmaya ikna ettim."
+     "tr": "Onu kalmaya ikna ettim.",
+     "also": [
+      "persuaded"
+     ]
     }
    ],
    "pair": {
@@ -4468,7 +4716,6 @@
     "tr": "Onu kalmaya ikna ettim."
    },
    "also": [
-    "persuaded",
     "persuade"
    ],
    "confusable": [
@@ -4559,16 +4806,21 @@
    "examples": [
     {
      "en": "I can't [recall] his name.",
-     "tr": "Adını hatırlayamıyorum."
+     "tr": "Adını hatırlayamıyorum.",
+     "also": [
+      "remember"
+     ]
     },
     {
      "en": "She [recalled] every detail.",
-     "tr": "Her ayrıntıyı hatırladı."
+     "tr": "Her ayrıntıyı hatırladı.",
+     "also": [
+      "remembered"
+     ]
     }
    ],
    "also": [
-    "remember",
-    "remembered"
+    "remember"
    ],
    "confusable": [
     "recognize",
@@ -4614,24 +4866,25 @@
    "examples": [
     {
      "en": "The population is [decreasing].",
-     "tr": "Nüfus azalıyor."
+     "tr": "Nüfus azalıyor.",
+     "also": [
+      "declining",
+      "dropping",
+      "falling",
+      "shrinking"
+     ]
     },
     {
      "en": "The pain [decreased] after an hour.",
-     "tr": "Ağrı bir saat sonra azaldı."
+     "tr": "Ağrı bir saat sonra azaldı.",
+     "also": [
+      "eased",
+      "lessened"
+     ]
     }
    ],
    "also": [
-    "decline",
-    "declined",
-    "declining",
-    "drop",
-    "dropped",
-    "dropping",
-    "diminish",
-    "diminished",
-    "fall",
-    "falling"
+    "decline"
    ],
    "confusable": [],
    "wrong": [
@@ -4648,16 +4901,19 @@
    "examples": [
     {
      "en": "My feet [hurt].",
-     "tr": "Ayaklarım acıyor."
+     "tr": "Ayaklarım acıyor.",
+     "also": [
+      "ache"
+     ]
     },
     {
      "en": "I didn't mean to [hurt] you.",
-     "tr": "Seni incitmek istemedim."
+     "tr": "Seni incitmek istemedim.",
+     "also": [
+      "offend",
+      "upset"
+     ]
     }
-   ],
-   "also": [
-    "harm",
-    "ache"
    ],
    "confusable": [
     "scare",
@@ -5144,10 +5400,7 @@
    ],
    "pair": {
     "en": "They complained [about] the food.",
-    "tr": "Yemekten şikâyet ettiler.",
-    "accept": [
-     "of"
-    ]
+    "tr": "Yemekten şikâyet ettiler."
    },
    "confusable": [
     "struggle",
@@ -5216,15 +5469,23 @@
    "examples": [
     {
      "en": "They [hired] a new cook.",
-     "tr": "Yeni bir aşçı işe aldılar."
+     "tr": "Yeni bir aşçı işe aldılar.",
+     "also": [
+      "employed",
+      "recruited",
+      "found"
+     ]
     },
     {
      "en": "We can't [hire] anyone this year.",
-     "tr": "Bu yıl kimseyi işe alamayız."
+     "tr": "Bu yıl kimseyi işe alamayız.",
+     "also": [
+      "employ",
+      "recruit"
+     ]
     }
    ],
    "also": [
-    "employed",
     "employ",
     "recruit"
    ],
@@ -5277,20 +5538,25 @@
    "examples": [
     {
      "en": "Her voice [amazed] everyone.",
-     "tr": "Sesi herkesi hayran bıraktı."
+     "tr": "Sesi herkesi hayran bıraktı.",
+     "also": [
+      "astonished",
+      "astounded",
+      "impressed"
+     ]
     },
     {
      "en": "It [amazes] me how fast he learns.",
-     "tr": "Bu kadar hızlı öğrenmesine şaşıyorum."
+     "tr": "Bu kadar hızlı öğrenmesine şaşıyorum.",
+     "also": [
+      "astonishes",
+      "astounds"
+     ]
     }
    ],
    "also": [
     "astonish",
-    "astonished",
-    "astonishes",
-    "astound",
-    "astounded",
-    "astounds"
+    "astound"
    ],
    "confusable": [],
    "wrong": [
@@ -5307,18 +5573,24 @@
    "examples": [
     {
      "en": "Rent is my biggest [expense].",
-     "tr": "Kira en büyük giderim."
+     "tr": "Kira en büyük giderim.",
+     "also": [
+      "expenditure",
+      "cost"
+     ]
     },
     {
      "en": "We need to cut our [expenses].",
-     "tr": "Giderlerimizi kısmamız lazım."
+     "tr": "Giderlerimizi kısmamız lazım.",
+     "also": [
+      "expenditures",
+      "costs"
+     ]
     }
    ],
    "also": [
     "expenditure",
-    "expenditures",
-    "cost",
-    "costs"
+    "cost"
    ],
    "confusable": [
     "debt",
@@ -5600,16 +5872,21 @@
    "examples": [
     {
      "en": "Smoking is not [permitted] here.",
-     "tr": "Burada sigara içmek yasaktır."
+     "tr": "Burada sigara içmek yasaktır.",
+     "also": [
+      "allowed"
+     ]
     },
     {
      "en": "The rules don't [permit] pets.",
-     "tr": "Kurallar evcil hayvana izin vermiyor."
+     "tr": "Kurallar evcil hayvana izin vermiyor.",
+     "also": [
+      "allow"
+     ]
     }
    ],
    "also": [
-    "allow",
-    "allowed"
+    "allow"
    ],
    "confusable": [
     "acknowledge",
@@ -5703,11 +5980,17 @@
    "examples": [
     {
      "en": "It was a long [journey].",
-     "tr": "Uzun bir yolculuktu."
+     "tr": "Uzun bir yolculuktu.",
+     "also": [
+      "trip"
+     ]
     },
     {
      "en": "Have a safe [journey]!",
-     "tr": "İyi yolculuklar!"
+     "tr": "İyi yolculuklar!",
+     "also": [
+      "trip"
+     ]
     }
    ],
    "also": [
@@ -5838,15 +6121,18 @@
    "examples": [
     {
      "en": "They live in a [tiny] apartment.",
-     "tr": "Minicik bir dairede yaşıyorlar."
+     "tr": "Minicik bir dairede yaşıyorlar.",
+     "also": [
+      "small"
+     ]
     },
     {
      "en": "There is a [tiny] hole in my sock.",
-     "tr": "Çorabımda minicik bir delik var."
+     "tr": "Çorabımda minicik bir delik var.",
+     "also": [
+      "small"
+     ]
     }
-   ],
-   "also": [
-    "small"
    ],
    "confusable": [],
    "wrong": [
@@ -5863,11 +6149,18 @@
    "examples": [
     {
      "en": "This dress isn't [suitable] for work.",
-     "tr": "Bu elbise işe uygun değil."
+     "tr": "Bu elbise işe uygun değil.",
+     "also": [
+      "appropriate"
+     ]
     },
     {
      "en": "Is Monday [suitable] for you?",
-     "tr": "Pazartesi sana uygun mu?"
+     "tr": "Pazartesi sana uygun mu?",
+     "also": [
+      "good",
+      "okay"
+     ]
     }
    ],
    "pair": {
@@ -5966,11 +6259,19 @@
    "examples": [
     {
      "en": "You don't need to [shout].",
-     "tr": "Bağırmana gerek yok."
+     "tr": "Bağırmana gerek yok.",
+     "also": [
+      "yell",
+      "scream"
+     ]
     },
     {
      "en": "He [shouted] my name.",
-     "tr": "Adımı bağırdı."
+     "tr": "Adımı bağırdı.",
+     "also": [
+      "yelled",
+      "screamed"
+     ]
     }
    ],
    "pair": {
@@ -5978,10 +6279,8 @@
     "tr": "Bana bağırma!"
    },
    "also": [
-    "scream",
-    "screamed",
     "yell",
-    "yelled"
+    "scream"
    ],
    "confusable": [],
    "wrong": [
@@ -5998,11 +6297,19 @@
    "examples": [
     {
      "en": "I can't stand this [constant] noise.",
-     "tr": "Bu sürekli gürültüye dayanamıyorum."
+     "tr": "Bu sürekli gürültüye dayanamıyorum.",
+     "also": [
+      "continuous",
+      "continual",
+      "endless"
+     ]
     },
     {
      "en": "She lives in [constant] fear.",
-     "tr": "Sürekli korku içinde yaşıyor."
+     "tr": "Sürekli korku içinde yaşıyor.",
+     "also": [
+      "continual"
+     ]
     }
    ],
    "also": [
@@ -6130,11 +6437,19 @@
    "examples": [
     {
      "en": "There's no need to [rush].",
-     "tr": "Acele etmeye gerek yok."
+     "tr": "Acele etmeye gerek yok.",
+     "also": [
+      "hurry"
+     ]
     },
     {
      "en": "She [rushed] to the hospital.",
-     "tr": "Apar topar hastaneye gitti."
+     "tr": "Apar topar hastaneye gitti.",
+     "also": [
+      "hurried",
+      "raced",
+      "ran"
+     ]
     }
    ],
    "pair": {
@@ -6142,10 +6457,7 @@
     "tr": "Kusura bakma, acelem var."
    },
    "also": [
-    "ran",
-    "raced",
-    "hurry",
-    "hurried"
+    "hurry"
    ],
    "confusable": [],
    "wrong": [
@@ -6162,18 +6474,24 @@
    "examples": [
     {
      "en": "They [rejected] my application.",
-     "tr": "Başvurumu reddettiler."
+     "tr": "Başvurumu reddettiler.",
+     "also": [
+      "refused",
+      "declined"
+     ]
     },
     {
      "en": "He [rejected] our advice.",
-     "tr": "Tavsiyemizi reddetti."
+     "tr": "Tavsiyemizi reddetti.",
+     "also": [
+      "refused",
+      "ignored"
+     ]
     }
    ],
    "also": [
     "refuse",
-    "refused",
-    "decline",
-    "declined"
+    "decline"
    ],
    "confusable": [
     "decline",
@@ -6216,11 +6534,17 @@
    "examples": [
     {
      "en": "He [frequently] travels for work.",
-     "tr": "İş için sık sık seyahat eder."
+     "tr": "İş için sık sık seyahat eder.",
+     "also": [
+      "often"
+     ]
     },
     {
      "en": "This question is [frequently] asked.",
-     "tr": "Bu soru sık sorulur."
+     "tr": "Bu soru sık sorulur.",
+     "also": [
+      "often"
+     ]
     }
    ],
    "also": [
@@ -6241,11 +6565,17 @@
    "examples": [
     {
      "en": "It's an [attractive] offer.",
-     "tr": "Çekici bir teklif."
+     "tr": "Çekici bir teklif.",
+     "also": [
+      "appealing"
+     ]
     },
     {
      "en": "She has an [attractive] smile.",
-     "tr": "Çekici bir gülümsemesi var."
+     "tr": "Çekici bir gülümsemesi var.",
+     "also": [
+      "appealing"
+     ]
     }
    ],
    "also": [
@@ -6317,11 +6647,17 @@
    "examples": [
     {
      "en": "I [attached] the file to the email.",
-     "tr": "Dosyayı e-postaya ekledim."
+     "tr": "Dosyayı e-postaya ekledim.",
+     "also": [
+      "added"
+     ]
     },
     {
      "en": "[Attach] a photo to the form.",
-     "tr": "Forma bir fotoğraf iliştir."
+     "tr": "Forma bir fotoğraf iliştir.",
+     "also": [
+      "add"
+     ]
     }
    ],
    "pair": {
@@ -6329,8 +6665,7 @@
     "tr": "E-postaya bir fotoğraf ekledim."
    },
    "also": [
-    "add",
-    "added"
+    "add"
    ],
    "confusable": [
     "combine",
@@ -6350,20 +6685,23 @@
    "examples": [
     {
      "en": "He [acknowledged] that he was late.",
-     "tr": "Geç kaldığını kabul etti."
+     "tr": "Geç kaldığını kabul etti.",
+     "also": [
+      "admitted"
+     ]
     },
     {
      "en": "She never [acknowledges] her mistakes.",
-     "tr": "Hatalarını asla kabul etmez."
+     "tr": "Hatalarını asla kabul etmez.",
+     "also": [
+      "admits",
+      "accepts"
+     ]
     }
    ],
    "also": [
     "admit",
-    "admitted",
-    "admits",
-    "accept",
-    "accepted",
-    "accepts"
+    "accept"
    ],
    "confusable": [
     "admit",
@@ -6389,7 +6727,10 @@
     },
     {
      "en": "The view was our [reward].",
-     "tr": "Ödülümüz manzaraydı."
+     "tr": "Ödülümüz manzaraydı.",
+     "also": [
+      "prize"
+     ]
     }
    ],
    "also": [
@@ -6741,11 +7082,19 @@
    "examples": [
     {
      "en": "I love the [smell] of coffee.",
-     "tr": "Kahve kokusuna bayılırım."
+     "tr": "Kahve kokusuna bayılırım.",
+     "also": [
+      "scent",
+      "aroma"
+     ]
     },
     {
      "en": "There is a strange [smell] in here.",
-     "tr": "Burada garip bir koku var."
+     "tr": "Burada garip bir koku var.",
+     "also": [
+      "odor",
+      "scent"
+     ]
     }
    ],
    "also": [
@@ -6791,11 +7140,19 @@
    "examples": [
     {
      "en": "It was [merely] a joke.",
-     "tr": "Yalnızca bir şakaydı."
+     "tr": "Yalnızca bir şakaydı.",
+     "also": [
+      "only",
+      "just"
+     ]
     },
     {
      "en": "I'm [merely] asking a question.",
-     "tr": "Yalnızca bir soru soruyorum."
+     "tr": "Yalnızca bir soru soruyorum.",
+     "also": [
+      "only",
+      "just"
+     ]
     }
    ],
    "also": [
@@ -6844,11 +7201,17 @@
    "examples": [
     {
      "en": "The desert is [vast].",
-     "tr": "Çöl uçsuz bucaksız."
+     "tr": "Çöl uçsuz bucaksız.",
+     "also": [
+      "huge"
+     ]
     },
     {
      "en": "They own a [vast] area of land.",
-     "tr": "Çok büyük bir araziye sahipler."
+     "tr": "Çok büyük bir araziye sahipler.",
+     "also": [
+      "huge"
+     ]
     }
    ],
    "also": [
@@ -6895,16 +7258,23 @@
    "examples": [
     {
      "en": "She [slipped] on the ice.",
-     "tr": "Buzda kaydı."
+     "tr": "Buzda kaydı.",
+     "also": [
+      "slid",
+      "fell"
+     ]
     },
     {
      "en": "Be careful not to [slip].",
-     "tr": "Kaymamaya dikkat et."
+     "tr": "Kaymamaya dikkat et.",
+     "also": [
+      "fall",
+      "slide"
+     ]
     }
    ],
    "also": [
-    "slide",
-    "slid"
+    "slide"
    ],
    "confusable": [],
    "wrong": [
@@ -7154,11 +7524,17 @@
    "examples": [
     {
      "en": "That's an [unusual] name.",
-     "tr": "Alışılmadık bir isim."
+     "tr": "Alışılmadık bir isim.",
+     "also": [
+      "uncommon"
+     ]
     },
     {
      "en": "It's [unusual] for him to be late.",
-     "tr": "Onun geç kalması alışılmadık bir şey."
+     "tr": "Onun geç kalması alışılmadık bir şey.",
+     "also": [
+      "uncommon"
+     ]
     }
    ],
    "also": [
@@ -7212,12 +7588,21 @@
    "examples": [
     {
      "en": "He studied [abroad].",
-     "tr": "Yurt dışında okudu."
+     "tr": "Yurt dışında okudu.",
+     "also": [
+      "overseas"
+     ]
     },
     {
      "en": "We go [abroad] every summer.",
-     "tr": "Her yaz yurt dışına gideriz."
+     "tr": "Her yaz yurt dışına gideriz.",
+     "also": [
+      "overseas"
+     ]
     }
+   ],
+   "also": [
+    "overseas"
    ],
    "confusable": [],
    "wrong": [
@@ -7245,9 +7630,6 @@
     "en": "She is capable [of] winning.",
     "tr": "Kazanabilecek durumda."
    },
-   "also": [
-    "competent"
-   ],
    "confusable": [],
    "wrong": [
     "değerli",
@@ -7337,11 +7719,21 @@
    "examples": [
     {
      "en": "It takes [approximately] an hour.",
-     "tr": "Yaklaşık bir saat sürüyor."
+     "tr": "Yaklaşık bir saat sürüyor.",
+     "also": [
+      "about",
+      "around",
+      "roughly"
+     ]
     },
     {
      "en": "[Approximately] 50 people came.",
-     "tr": "Yaklaşık 50 kişi geldi."
+     "tr": "Yaklaşık 50 kişi geldi.",
+     "also": [
+      "about",
+      "around",
+      "roughly"
+     ]
     }
    ],
    "also": [
@@ -7439,11 +7831,17 @@
    "examples": [
     {
      "en": "We don't have [sufficient] time.",
-     "tr": "Yeterli zamanımız yok."
+     "tr": "Yeterli zamanımız yok.",
+     "also": [
+      "enough"
+     ]
     },
     {
      "en": "One example is [sufficient].",
-     "tr": "Bir örnek yeterli."
+     "tr": "Bir örnek yeterli.",
+     "also": [
+      "enough"
+     ]
     }
    ],
    "also": [
@@ -7515,16 +7913,18 @@
    "examples": [
     {
      "en": "They [abandoned] the old car.",
-     "tr": "Eski arabayı terk ettiler."
+     "tr": "Eski arabayı terk ettiler.",
+     "also": [
+      "left"
+     ]
     },
     {
      "en": "He would never [abandon] his family.",
-     "tr": "Ailesini asla terk etmez."
+     "tr": "Ailesini asla terk etmez.",
+     "also": [
+      "leave"
+     ]
     }
-   ],
-   "also": [
-    "leave",
-    "left"
    ],
    "confusable": [
     "avoid",
@@ -7554,10 +7954,7 @@
    ],
    "pair": {
     "en": "They ate [in] silence.",
-    "tr": "Sessizce yemek yediler.",
-    "accept": [
-     "with"
-    ]
+    "tr": "Sessizce yemek yediler."
    },
    "confusable": [
     "comfort",
@@ -7577,11 +7974,19 @@
    "examples": [
     {
      "en": "The city is growing [rapidly].",
-     "tr": "Şehir hızla büyüyor."
+     "tr": "Şehir hızla büyüyor.",
+     "also": [
+      "quickly",
+      "fast"
+     ]
     },
     {
      "en": "Technology changes [rapidly].",
-     "tr": "Teknoloji hızla değişiyor."
+     "tr": "Teknoloji hızla değişiyor.",
+     "also": [
+      "quickly",
+      "fast"
+     ]
     }
    ],
    "also": [
@@ -7812,11 +8217,17 @@
    "examples": [
     {
      "en": "I [persuaded] him to come.",
-     "tr": "Onu gelmeye ikna ettim."
+     "tr": "Onu gelmeye ikna ettim.",
+     "also": [
+      "convinced"
+     ]
     },
     {
      "en": "You can't [persuade] her to change.",
-     "tr": "Onu değişmeye ikna edemezsin."
+     "tr": "Onu değişmeye ikna edemezsin.",
+     "also": [
+      "convince"
+     ]
     }
    ],
    "pair": {
@@ -7824,7 +8235,6 @@
     "tr": "Beni gelmeye ikna etti."
    },
    "also": [
-    "convinced",
     "convince"
    ],
    "confusable": [
@@ -7845,11 +8255,17 @@
    "examples": [
     {
      "en": "I [rarely] eat meat.",
-     "tr": "Nadiren et yerim."
+     "tr": "Nadiren et yerim.",
+     "also": [
+      "seldom"
+     ]
     },
     {
      "en": "He is [rarely] at home.",
-     "tr": "Nadiren evdedir."
+     "tr": "Nadiren evdedir.",
+     "also": [
+      "seldom"
+     ]
     }
    ],
    "also": [
@@ -7873,11 +8289,17 @@
    "examples": [
     {
      "en": "You [scared] me!",
-     "tr": "Beni korkuttun!"
+     "tr": "Beni korkuttun!",
+     "also": [
+      "frightened"
+     ]
     },
     {
      "en": "Loud noises [scare] the baby.",
-     "tr": "Yüksek sesler bebeği korkutuyor."
+     "tr": "Yüksek sesler bebeği korkutuyor.",
+     "also": [
+      "frighten"
+     ]
     }
    ],
    "pair": {
@@ -7886,8 +8308,7 @@
     "hint": "scare"
    },
    "also": [
-    "frighten",
-    "frightened"
+    "frighten"
    ],
    "confusable": [
     "hurt",
@@ -7970,9 +8391,6 @@
     "en": "He apologized [for] being late.",
     "tr": "Geç kaldığı için özür diledi."
    },
-   "also": [
-    "sorry"
-   ],
    "confusable": [],
    "wrong": [
     "tereddüt etmek",

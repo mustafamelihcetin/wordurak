@@ -382,9 +382,9 @@ public sealed class SessionTests : IDisposable
     {
         var entry = Put("suppose", 3);
         _session.Submit("guess");
-        var second = _session.Submit("think");
+        var second = _session.Submit("assume");
         Assert.Equal((false, "Bu da olur, ama aradığım başka bir kelime."), (second.IsFinal, second.Message));
-        Assert.Equal("think", entry.WrongTry);
+        Assert.Equal("assume", entry.WrongTry);
         Assert.Equal("Oldu.", _session.Submit("suppose").Message);
         Assert.Equal(3, entry.Step);
     }

@@ -140,6 +140,20 @@ public sealed class ProgressStoreTests : IDisposable
     }
 
     [Fact]
+    public async Task Dosya_kisa_sure_kilitliyse_beklenir_ve_okunur()
+    {
+        _store.Save(WithStep(2));
+        var locked = File.Open(Main, FileMode.Open, FileAccess.Read, FileShare.None);
+        var release = Task.Run(async () =>
+        {
+            await Task.Delay(700);
+            locked.Dispose();
+        });
+        Assert.Equal(2, new ProgressStore(_folder, _clock).Load().Words["discuss"].Step);
+        await release;
+    }
+
+    [Fact]
     public void Dosya_kilitliyse_bos_baslamak_yerine_hata_verir()
     {
         _store.Save(WithStep(2));

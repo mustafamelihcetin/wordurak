@@ -37,8 +37,7 @@ public sealed record AnswerCheck(Verdict Verdict, string Message, IReadOnlyList<
         if (exercise.Gap?.Accept is { } accept && accept.Select(Normalize).Contains(typed))
             return new(Verdict.Right, $"“{typed}” da olur, yaygını “{exercise.Answer}”.", []);
 
-        // Eş sorulurken aranan kelimenin kendisi değildir; anlamdaşları konu dışıdır.
-        if (!exercise.AsksPair && exercise.Word.Also is { } also && also.Select(Normalize).Contains(typed))
+        if (exercise.Also.Select(Normalize).Contains(typed))
         {
             var pattern = string.Join(' ', accepted[0].Select((letter, i) => i == 0 ? letter : '_'));
             return new(Verdict.Also, "Bu da olur, ama aradığım başka bir kelime.", [], pattern);

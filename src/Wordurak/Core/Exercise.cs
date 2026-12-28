@@ -40,6 +40,12 @@ public sealed record Exercise(Word Word, int Step, bool Exam = false)
 
     public string Answer => Gap?.Answer ?? Word.Text;
 
+    /// <summary>
+    /// Anlamca doğru ama aranmayan yanıtlar. Cümle ile kelimenin listesi birbirinin yerine geçmez: sorry,
+    /// "özür dilemek" için akla gelir ama "He never ____ to her" boşluğuna uymaz.
+    /// </summary>
+    public IReadOnlyList<string> Also => (Gap is null ? Word.Also : Gap.Also) ?? [];
+
     public string FirstLetter => Word.Text[0] + "…";
 
     public bool StripIsTurkish => Shape is 2 or 3 or 6;

@@ -26,6 +26,7 @@ public sealed class Session
     private readonly Action<Progress> _save;
     private readonly TimeProvider _clock;
     private bool _unsaved;
+    private (DateTimeOffset Clock, long Timestamp)? _lastLook;
 
     /// <param name="save">İlerlemeyi diske yazar; dönmeden yazmış olmalıdır.</param>
     public Session(WordBook book, Progress progress, Action<Progress> save, TimeProvider clock)
@@ -116,7 +117,7 @@ public sealed class Session
             return false;
 
         var now = _clock.GetUtcNow();
-        Scheduler.PullBackFromFuture(_progress, now);
+        FollowClock(now);
         if (AwaitsReply && now - _progress.CurrentSince < ShortestDisplay)
             return false;
 
@@ -137,7 +138,7 @@ public sealed class Session
         if (AwaitsReply)
             return;
         var now = _clock.GetUtcNow();
-        Scheduler.PullBackFromFuture(_progress, now);
+        FollowClock(now);
         var next = touring
             ? NextInTour(Extensions)
             : Scheduler.Next(_book, _progress, now, _clock.LocalTimeZone, Extensions);
@@ -225,7 +226,8 @@ public sealed class Session
     /// <summary>Seviye ölçümünde doğru bilinen kelime. Yola girmiş kelimenin yeri değişmez.</summary>
     public void SkipAhead(Word word)
     {
-        if (_progress.Words.TryAdd(word.Text, Scheduler.KnownBefore(_clock.GetUtcNow(), _clock.LocalTimeZone)))
+        FollowClock(_clock.GetUtcNow());
+        if (_progress.Words.TryAdd(word.Text, Scheduler.KnownBefore(_progress.SteadyTime, _clock.LocalTimeZone)))
             Save();
     }
 
@@ -260,7 +262,9 @@ public sealed class Session
     private Outcome Finish(bool passed, string message, bool showNote)
     {
         var entry = Entry;
-        Scheduler.Apply(entry, passed, _clock.GetUtcNow(), _clock.LocalTimeZone);
+        FollowClock(_clock.GetUtcNow());
+        Scheduler.Apply(entry, passed, _progress.SteadyTime, _clock.LocalTimeZone);
+        FollowClock(_clock.GetUtcNow());
         _progress.CurrentWord = null;
         _progress.PracticedCount = _progress.PracticedOn == Today ? _progress.PracticedCount + 1 : 1;
         _progress.PracticedOn = Today;
@@ -279,8 +283,19 @@ public sealed class Session
         // 2. adıma yeni geçen kelimenin vakti saatle, harfleri yanlış dizilenin yarına verilir.
         if (Current!.Step == 1 && entry.Step == 2)
             return "Sırada: harflerinden kurmak.";
-        var days = Scheduler.LocalDay(entry.Due, _clock.LocalTimeZone).DayNumber - Today.DayNumber;
+        var days = Scheduler.LocalDay(entry.Due, _clock.LocalTimeZone).DayNumber
+            - Scheduler.LocalDay(entry.WaitFrom, _clock.LocalTimeZone).DayNumber;
         return days == 1 ? "Yarın yeniden sorarım." : $"{days} gün sonra yeniden sorarım.";
+    }
+
+    private void FollowClock(DateTimeOffset now)
+    {
+        // Geçen süre sayacı, saat elle değiştirilince oynamaz.
+        var jumped = _lastLook is { } last
+            && ((now - last.Clock) - _clock.GetElapsedTime(last.Timestamp)).Duration() > TimeSpan.FromMinutes(1);
+        _lastLook = (now, _clock.GetTimestamp());
+        if (Scheduler.FollowClock(_progress, now, _clock.LocalTimeZone, jumped))
+            Save();
     }
 
     private void Save()

@@ -84,15 +84,36 @@ public sealed class AnswerCheckTests
     {
         foreach (var word in _book.Words)
         {
-            foreach (var also in word.Also ?? [])
+            foreach (var step in new[] { 3, 4, 5, 6, 7 })
             {
-                foreach (var step in word.Pair is null ? new[] { 3, 4, 5, 6, 7 } : [3, 4, 6, 7])
+                foreach (var also in new Exercise(word, step).Also)
                 {
                     var check = Check(word.Text, step, also);
                     Assert.Equal((Verdict.Also, "Bu da olur, ama aradığım başka bir kelime."), (check.Verdict, check.Message));
                     var answer = new Exercise(word, step).Answer;
                     Assert.Equal(answer.Length, check.Pattern.Split(' ').Length);
                 }
+            }
+        }
+    }
+
+    [Fact]
+    public void Anlamdas_yanit_yalniz_kendi_sorusunda_gecerlidir()
+    {
+        Assert.Equal("Bu değil.", Check("apologize", 4, "sorry").Message); // He never sorry to her
+        Assert.Equal(Verdict.Wrong, Check("silence", 5, "with").Verdict); // with silence
+
+        foreach (var word in _book.Words)
+        {
+            var first = word.Pair is null ? word.Examples[0].Also : null;
+            var lists = new Dictionary<int, IReadOnlyList<string>?>
+            {
+                [3] = word.Also, [4] = word.Examples[1].Also, [5] = first, [6] = word.Also, [7] = word.Examples[1].Also,
+            };
+            foreach (var other in lists.Values.SelectMany(l => l ?? []).Distinct())
+            {
+                foreach (var (step, own) in lists)
+                    Assert.Equal(own?.Contains(other) == true, Check(word.Text, step, other).Verdict == Verdict.Also);
             }
         }
     }

@@ -5,7 +5,8 @@ namespace Wordurak.Core;
 /// <param name="En">Yanıtın köşeli ayraçla işaretlendiği cümle: "They [discussed] it."</param>
 /// <param name="Hint">Boşluğun yanında yalın hâli verilen kelime; yalnız bazı eşlerde vardır.</param>
 /// <param name="Accept">Yaygını işaretli olan yanıtın yanında, doğru sayılan öteki yanıtlar.</param>
-public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOnlyList<string>? Accept = null)
+/// <param name="Also">Bu cümlenin boşluğunda anlamca doğru ama aranmayan yanıtlar.</param>
+public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOnlyList<string>? Accept = null, IReadOnlyList<string>? Also = null)
 {
     public string Before => En[..En.IndexOf('[')];
     public string Answer => En[(En.IndexOf('[') + 1)..En.IndexOf(']')];
@@ -15,7 +16,7 @@ public sealed record Sentence(string En, string Tr, string? Hint = null, IReadOn
 
 /// <param name="Pair">Kelimenin yanında gelen ilgeci ya da biçimi soran cümle; her kelimede yoktur.</param>
 /// <param name="Confusable">Karışmasın diye aynı günlerde tanıtılmayan kelimeler. Yanıt denetiminde yeri yoktur.</param>
-/// <param name="Also">Kelimenin kendisi sorulurken anlamca doğru ama aranmayan yanıtlar.</param>
+/// <param name="Also">Yalnız Türkçesinden yazılırken anlamca doğru ama aranmayan yanıtlar.</param>
 /// <param name="Wrong">Seçeneklerdeki yanlış anlamlar.</param>
 public sealed record Word(
     [property: System.Text.Json.Serialization.JsonPropertyName("word")] string Text,

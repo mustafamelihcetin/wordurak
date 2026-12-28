@@ -95,6 +95,50 @@ public sealed class FullscreenWatchTests
         }
     }
 
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void Baslikli_kaplatilmis_tam_ekran_oyun_Windows_soyleyince_hatirlanir(int state)
+    {
+        var captioned = Game with { Bounds = new(-8, -8, 1928, 1088), Maximized = true, HasCaption = true };
+        See(captioned, state);
+        for (var i = 0; i < 60; i++)
+        {
+            _clock.Advance(TimeSpan.FromSeconds(1));
+            Assert.True(See(Editor));
+        }
+
+        // Öne gelip Windows artık tam ekran demiyorsa sıradan pencereye dönmüştür.
+        See(captioned);
+        _clock.Advance(TimeSpan.FromSeconds(3));
+        Assert.False(See(captioned));
+        Assert.False(See(Editor));
+    }
+
+    [Fact]
+    public void Tam_ekran_durumu_gecikmeyle_dusunce_kaplatilmis_tarayici_gizli_tutmaz()
+    {
+        var browser = Game with { Handle = 400, ProcessName = "browser.exe", Maximized = true, HasCaption = true };
+        See(Game, state: 3);
+        _open.Remove(Game.Handle);
+        Assert.True(See(browser, state: 3));
+        See(browser);
+        _clock.Advance(TimeSpan.FromSeconds(3));
+        Assert.False(See(browser));
+        Assert.False(See(Editor));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void Kilit_ve_sunum_durumunda_kaplatilmis_pencere_hatirlanmaz(int state)
+    {
+        See(Game with { Maximized = true, HasCaption = true }, state);
+        See(Editor);
+        _clock.Advance(TimeSpan.FromSeconds(3));
+        Assert.False(See(Editor));
+    }
+
     [Fact]
     public void Iki_ekranda_iki_tam_ekrandan_biri_kapaninca_gizli_kalir()
     {

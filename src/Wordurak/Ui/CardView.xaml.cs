@@ -70,6 +70,7 @@ internal partial class CardView : UserControl
         _exercise = exercise;
         _isDone = false;
         _changedAt = Environment.TickCount64;
+        Focusable = false;
         MinHeight = Math.Max(MinHeight, UsualHeight);
 
         var isGuess = exercise.Kind == ExerciseKind.Guess;
@@ -126,6 +127,7 @@ internal partial class CardView : UserControl
     {
         _isDone = true;
         _changedAt = Environment.TickCount64;
+        Focusable = false;
         Heading.Text = rest.Message;
         SoundButton.Visibility = Visibility.Collapsed;
         SentenceText.Visibility = Visibility.Collapsed;
@@ -154,14 +156,18 @@ internal partial class CardView : UserControl
     /// <summary>Yalnız kart zaten etkinken çağrılır.</summary>
     public void FocusAnswer()
     {
-        if (_isDone)
-        {
-            DefaultButton.Focusable = true;
-            DefaultButton.Focus();
-        }
-        else
-            AnswerBox.Focus();
+        FocusTarget.Focusable = true;
+        FocusTarget.Focus();
     }
+
+    /// <summary>
+    /// Tıklanarak yanıtlanan soruda kartın kendisi: Esc karta gelsin, öteki tuşlar kullanıcının önceki
+    /// penceresine kaçmasın, art arda basılan Enter da bir seçeneği seçmesin.
+    /// </summary>
+    internal Control FocusTarget =>
+        _isDone && DefaultButton.Visibility == Visibility.Visible ? DefaultButton
+        : !_isDone && _exercise.Kind == ExerciseKind.Type ? AnswerBox
+        : this;
 
     /// <summary>
     /// "Devam"a çift tıklanınca ikinci tık, aynı yere gelen yeni düğmeye ("Bilmiyorum, göster") basardı.

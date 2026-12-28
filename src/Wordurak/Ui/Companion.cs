@@ -184,11 +184,11 @@ internal sealed class Companion : IDisposable
         ShowQuestion();
         if (!_card.IsActive)
             return;
-        // Yazarak gelen yazmayı sürdürsün; tıklanan sorularda odağın kartta işi yoktur.
-        if (_session.Current?.Kind == ExerciseKind.Type)
-            StartTyping();
-        else
-            _card.EndTyping();
+        // Klavyeyle gelen kartta kalır: Esc ya da başka pencereye tıklamak kapatır.
+        StartTyping();
+        // Yazılmayan soru fareyle yanıtlanır; imleç bir kez gelince kart yine imleçle kapanır.
+        if (_session.Current?.Kind != ExerciseKind.Type)
+            _hover.UnpinWhenPointerReturns();
     }
 
     private void ArrangeCard()

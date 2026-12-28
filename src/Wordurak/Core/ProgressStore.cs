@@ -7,6 +7,10 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
 {
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
+    // En çok 4,75 saniye bekler.
+    private const int LoadAttempts = 20;
+    private static readonly TimeSpan LoadRetryDelay = TimeSpan.FromMilliseconds(250);
+
     private readonly string _file = Path.Combine(folder, "progress.json");
     private readonly string _backup = Path.Combine(folder, "progress.backup.json");
     private readonly string _temp = Path.Combine(folder, "progress.tmp");
@@ -14,12 +18,23 @@ public sealed class ProgressStore(string folder, TimeProvider clock)
     /// <summary>
     /// Kayıt yoksa ya da ikisi de kullanılamıyorsa boş ilerleme döner. Bozuk dosyalar ve başka şema
     /// sürümüyle yazılmış olanlar adı değiştirilerek saklanır.
-    /// Dosya okunamıyorsa (kilitli, izin yok) hata fırlatır: boş başlamak sağlam kaydın üstüne yazardı.
+    /// Dosya okunamıyorsa (açılışta virüs tarayıcısı ya da eşitleme tutuyor olabilir) kısa süre bekler,
+    /// sonra hata fırlatır: boş başlamak sağlam kaydın üstüne yazardı.
     /// </summary>
     public Progress Load()
     {
-        Directory.CreateDirectory(folder);
-        return Read(_file) ?? Read(_backup) ?? new Progress();
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                Directory.CreateDirectory(folder);
+                return Read(_file) ?? Read(_backup) ?? new Progress();
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException && attempt < LoadAttempts)
+            {
+                Thread.Sleep(LoadRetryDelay);
+            }
+        }
     }
 
     public void Save(Progress progress)

@@ -15,6 +15,15 @@ public sealed class Progress
     public string? CurrentWord { get; set; }
     public DateTimeOffset CurrentSince { get; set; }
 
+    /// <summary>
+    /// Saat geri alınmış olsa da geriye gitmeyen zaman. Olağan durumda şu andır; saat geri giderse kaldığı
+    /// yerden ilerler, saat düzelince yeniden şu ana eşitlenir.
+    /// </summary>
+    public DateTimeOffset SteadyTime { get; set; }
+
+    /// <summary>Saate en son bakıldığında gösterdiği.</summary>
+    public DateTimeOffset LastClock { get; set; }
+
     /// <summary>Son alıştırma yapılan yerel gün ve o gün yapılan alıştırma sayısı.</summary>
     public DateOnly PracticedOn { get; set; }
     public int PracticedCount { get; set; }
@@ -41,6 +50,21 @@ public sealed class WordProgress
     public DateTimeOffset? Introduced { get; set; }
     public DateTimeOffset LastShown { get; set; }
     public DateTimeOffset Due { get; set; }
+
+    /// <summary>Şimdiki beklemenin başladığı an.</summary>
+    public DateTimeOffset WaitFrom { get; set; }
+
+    /// <summary>
+    /// Gün olarak verilen beklemenin bittiği yerel gün. <see cref="Due"/> tek başına yetmez: batıya giden
+    /// kullanıcıda o an, bir önceki güne düşer.
+    /// </summary>
+    public DateOnly? DueOn { get; set; }
+
+    /// <summary>
+    /// Yalnız saat beklemenin başından geriyse dolu: saat hiç düzelmezse kelimenin geleceği an.
+    /// <see cref="Due"/> değişmez, saat düzelince o geçerlidir.
+    /// </summary>
+    public DateTimeOffset? DueIfClockStaysBehind { get; set; }
 
     public bool Learned { get; set; }
 
